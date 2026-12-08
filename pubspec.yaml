@@ -1,0 +1,88 @@
+name: muktipath
+description: "Soberly — Your Path to Freedom. An offline-first, multilingual companion app for substance use prevention, awareness, and recovery."
+version: 1.0.0+1
+publish_to: 'none'
+
+environment:
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management & DI
+  flutter_riverpod: ^2.6.1
+
+  # Database & Storage
+  drift: ^2.35.4
+  sqlite3_flutter_libs: ^0.5.42
+  path_provider: ^2.1.4
+  path: ^1.9.0
+  shared_preferences: ^2.3.2
+
+  # Routing
+  go_router: ^14.8.1
+
+  # UI & Visuals
+  fl_chart: ^0.68.0
+
+  # Utilities
+  url_launcher: ^6.3.0
+  share_plus: ^10.0.0
+  connectivity_plus: ^6.0.5
+  http: ^1.2.2
+  intl: ^0.20.3
+  webview_flutter: ^4.10.0
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  crypto: ^3.0.8
+  flutter_timezone: ^5.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.17.1
+  drift_dev: ^2.35.3
+
+flutter:
+  uses-material-design: true
+  generate: true
+
+  assets:
+    - assets/data/
+    - assets/fonts/
+    - assets/images/mascot/
+    - assets/day-one-v2.html
+
+  fonts:
+    - family: NotoSansDevanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari-Regular.ttf
+        - asset: assets/fonts/NotoSansDevanagari-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/NotoSansDevanagari-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/NotoSansDevanagari-Bold.ttf
+          weight: 700
+    - family: PlayfairDisplay
+      fonts:
+        - asset: assets/fonts/PlayfairDisplay-Regular.ttf
+        - asset: assets/fonts/PlayfairDisplay-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/PlayfairDisplay-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/PlayfairDisplay-Bold.ttf
+          weight: 700
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700

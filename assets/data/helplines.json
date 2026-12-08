@@ -1,0 +1,29 @@
+{
+  "verified": true,
+  "source": "spec/07-architecture.md §Finalized Decisions; verified in VMSBUTU brief",
+  "helplines": [
+    {
+      "id": "mosje",
+      "number": "1800-11-0031",
+      "title_en": "National Drug De-addiction Helpline",
+      "title_hi": "राष्ट्रीय नशा मुक्ति हेल्पलाइन",
+      "subtitle_en": "Ministry of Social Justice & Empowerment",
+      "subtitle_hi": "सामाजिक न्याय एवं शक्ति मंत्रालय",
+      "isNational": true
+    },
+    {
+      "id": "telemanas",
+      "number": "14416",
+      "title_en": "Tele-MANAS Mental Health Helpline",
+      "title_hi": "टेली-मानस मानसिक स्वास्थ्य हेल्पलाइन",
+      "isNational": true
+    },
+    {
+      "id": "national",
+      "number": "112",
+      "title_en": "National Emergency",
+      "title_hi": "राष्ट्रीय आपातकाल",
+      "isNational": true
+    }
+  ]
+}

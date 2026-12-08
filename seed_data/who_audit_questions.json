@@ -1,0 +1,125 @@
+{
+  "instrument": "AUDIT",
+  "version": "2001",
+  "description_en": "WHO Alcohol Use Disorders Identification Test",
+  "description_hi": "WHO शराब उपयोग विकार पहचान टेस्ट",
+  "questions": [
+    {
+      "id": "q1",
+      "text_en": "How often do you have a drink containing alcohol?",
+      "text_hi": "आप कितनी बार शराब युक्त पेय लेते हैं?",
+      "type": "single_select",
+      "options_en": ["Never", "Monthly or less", "2-4 times a month", "2-3 times a week", "4 or more times a week"],
+      "options_hi": ["कभी नहीं", "महीने में एक बार या उससे कम", "महीने में 2-4 बार", "हफ्ते में 2-3 बार", "हफ्ते में 4 या अधिक बार"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q2",
+      "text_en": "How many drinks containing alcohol do you have on a typical day when you are drinking?",
+      "text_hi": "जब आप पीते हैं, तो एक सामान्य दिन में आप कितने शराब युक्त पेय लेते हैं?",
+      "type": "single_select",
+      "options_en": ["1 or 2", "3 or 4", "5 or 6", "7 to 9", "10 or more"],
+      "options_hi": ["1 या 2", "3 या 4", "5 या 6", "7 से 9", "10 या अधिक"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q3",
+      "text_en": "How often do you have six or more drinks on one occasion?",
+      "text_hi": "आप कितनी बार एक ही मौके पर 6 या अधिक पेय लेते हैं?",
+      "type": "single_select",
+      "options_en": ["Never", "Less than monthly", "Monthly", "Weekly", "Daily or almost daily"],
+      "options_hi": ["कभी नहीं", "महीने में एक बार से कम", "महीने में एक बार", "हफ्ते में एक बार", "दैनिक या लगभग दैनिक"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q4",
+      "text_en": "How often during the last year have you found that you were not able to stop drinking once you had started?",
+      "text_hi": "पिछले वर्ष में कितनी बार ऐसा हुआ कि एक बार शुरू करने के बाद आप पीना बंद नहीं कर पाए?",
+      "type": "single_select",
+      "options_en": ["Never", "Less than monthly", "Monthly", "Weekly", "Daily or almost daily"],
+      "options_hi": ["कभी नहीं", "महीने में एक बार से कम", "महीने में एक बार", "हफ्ते में एक बार", "दैनिक या लगभग दैनिक"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q5",
+      "text_en": "How often during the last year have you failed to do what was normally expected of you because of drinking?",
+      "text_hi": "पिछले वर्ष में कितनी बार शराब के कारण आप वह नहीं कर पाए जो सामान्यतः आपसे अपेक्षित था?",
+      "type": "single_select",
+      "options_en": ["Never", "Less than monthly", "Monthly", "Weekly", "Daily or almost daily"],
+      "options_hi": ["कभी नहीं", "महीने में एक बार से कम", "महीने में एक बार", "हफ्ते में एक बार", "दैनिक या लगभग दैनिक"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q6",
+      "text_en": "How often during the last year have you needed a first drink in the morning to get yourself going after a heavy drinking session?",
+      "text_hi": "पिछले वर्ष में कितनी बार भारी पीने के बाद सुबह पहली ड्रिंक की आवश्यकता हुई ताकि आप चल सकें?",
+      "type": "single_select",
+      "options_en": ["Never", "Less than monthly", "Monthly", "Weekly", "Daily or almost daily"],
+      "options_hi": ["कभी नहीं", "महीने में एक बार से कम", "महीने में एक बार", "हफ्ते में एक बार", "दैनिक या लगभग दैनिक"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q7",
+      "text_en": "How often during the last year have you had a feeling of guilt or remorse after drinking?",
+      "text_hi": "पिछले वर्ष में कितनी बार पीने के बाद आपको अपराधबोध या पछतावा महसूस हुआ?",
+      "type": "single_select",
+      "options_en": ["Never", "Less than monthly", "Monthly", "Weekly", "Daily or almost daily"],
+      "options_hi": ["कभी नहीं", "महीने में एक बार से कम", "महीने में एक बार", "हफ्ते में एक बार", "दैनिक या लगभग दैनिक"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q8",
+      "text_en": "How often during the last year have you been unable to remember what happened the night before because you had been drinking?",
+      "text_hi": "पिछले वर्ष में कितनी बार शराब के कारण आप पिछली रात क्या हुआ याद नहीं रख पाए?",
+      "type": "single_select",
+      "options_en": ["Never", "Less than monthly", "Monthly", "Weekly", "Daily or almost daily"],
+      "options_hi": ["कभी नहीं", "महीने में एक बार से कम", "महीने में एक बार", "हफ्ते में एक बार", "दैनिक या लगभग दैनिक"],
+      "scores": [0, 1, 2, 3, 4]
+    },
+    {
+      "id": "q9",
+      "text_en": "Have you or someone else been injured as a result of your drinking?",
+      "text_hi": "क्या आप या कोई और आपके पीने के कारण घायल हुए हैं?",
+      "type": "single_select",
+      "options_en": ["No", "Yes, but not in the last year", "Yes, during the last year"],
+      "options_hi": ["नहीं", "हाँ, लेकिन पिछले वर्ष में नहीं", "हाँ, पिछले वर्ष में"],
+      "scores": [0, 2, 4]
+    },
+    {
+      "id": "q10",
+      "text_en": "Has a relative, friend, doctor, or other health worker been concerned about your drinking or suggested you cut down?",
+      "text_hi": "क्या किसी रिश्तेदार, मित्र, डॉक्टर या स्वास्थ्यकर्मी ने आपके पीने को लेकर चिंता जताई या कटौती का सुझाव दिया?",
+      "type": "single_select",
+      "options_en": ["No", "Yes, but not in the last year", "Yes, during the last year"],
+      "options_hi": ["नहीं", "हाँ, लेकिन पिछले वर्ष में नहीं", "हाँ, पिछले वर्ष में"],
+      "scores": [0, 2, 4]
+    }
+  ],
+  "scoring": {
+    "total_range": [0, 40],
+    "bands": {
+      "low": [0, 7],
+      "moderate": [8, 15],
+      "high": [16, 19],
+      "very_high": [20, 40]
+    },
+    "guidance": {
+      "low": {
+        "en": "Your score suggests low-risk drinking. Continue to monitor your alcohol intake.",
+        "hi": "आपका स्कोर कम जोखिम वाले पीने का संकेत देता है। अपने शराब सेवन पर नजर रखें।"
+      },
+      "moderate": {
+        "en": "Your score suggests hazardous drinking. Consider cutting down and seek professional guidance if needed.",
+        "hi": "आपका स्कोर जोखिमपूर्ण पीने का संकेत देता है। कटौती करने पर विचार करें और आवश्यकता हो तो पेशेवर मार्गदर्शन लें।"
+      },
+      "high": {
+        "en": "Your score suggests harmful drinking. Professional help is strongly recommended.",
+        "hi": "आपका स्कोर हानिकारक पीने का संकेत देता है। पेशेवर सहायता की दृढ़ता से सिफारिश की जाती है।"
+      },
+      "very_high": {
+        "en": "Your score suggests possible alcohol dependence. Please consult a healthcare professional or contact the helpline.",
+        "hi": "आपका स्कोर संभावित शराब निर्भरता का संकेत देता है। कृपया किसी स्वास्थ्य पेशेवर से परामर्श करें या हेल्पलाइन से संपर्क करें।"
+      }
+    }
+  }
+}

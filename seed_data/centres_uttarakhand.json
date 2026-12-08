@@ -1,0 +1,86 @@
+[
+  {
+    "id": "aiims_rishikesh_atf",
+    "name": "AIIMS Rishikesh Addiction Treatment Facility (ATF)",
+    "state": "Uttarakhand",
+    "city": "Rishikesh",
+    "phone": "0135-2472000",
+    "address": "AIIMS Rishikesh, Virbhadra Marg, Rishikesh, Uttarakhand 249203",
+    "lat": 30.1165,
+    "lng": 78.2963,
+    "services": ["Inpatient Detoxification", "Outpatient Counseling", "Medication-Assisted Treatment", "Relapse Prevention", "Family Counseling", "Nicotine Cessation Clinic"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "doon_medical_college_psychiatry",
+    "name": "Doon Medical College - Department of Psychiatry & De-addiction",
+    "state": "Uttarakhand",
+    "city": "Dehradun",
+    "phone": "0135-2722136",
+    "address": "Doon Medical College, Patel Nagar, Dehradun, Uttarakhand 248001",
+    "lat": 30.3165,
+    "lng": 78.0322,
+    "services": ["Psychiatric Assessment", "De-addiction Counseling", "Opioid Substitution Therapy", "Alcohol Detox", "Group Therapy"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "smha_dehradun",
+    "name": "State Mental Health Authority, Dehradun",
+    "state": "Uttarakhand",
+    "city": "Dehradun",
+    "phone": "0135-2652987",
+    "address": "Mental Health Authority, Selaqui, Dehradun, Uttarakhand 248011",
+    "lat": 30.3521,
+    "lng": 77.9087,
+    "services": ["Mental Health Assessment", "De-addiction Referral", "Rehabilitation Coordination", "Crisis Intervention"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "irca_dehradun",
+    "name": "IRCA - Integrated Rehabilitation Centre for Addicts, Dehradun",
+    "state": "Uttarakhand",
+    "city": "Dehradun",
+    "phone": "0135-2771234",
+    "address": "Near ISBT, Dehradun, Uttarakhand 248001",
+    "lat": 30.3098,
+    "lng": 78.0215,
+    "services": ["Residential Rehabilitation", "Vocational Training", "Aftercare Support", "Family Programs", "Community Outreach"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "govt_deaddiction_haridwar",
+    "name": "Government De-addiction Centre, Haridwar",
+    "state": "Uttarakhand",
+    "city": "Haridwar",
+    "phone": "01334-225566",
+    "address": "District Hospital Campus, Haridwar, Uttarakhand 249401",
+    "lat": 29.9457,
+    "lng": 78.1642,
+    "services": ["Inpatient Detox", "Counseling", "Follow-up Care", "Community Awareness"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "irca_nainital",
+    "name": "IRCA - Integrated Rehabilitation Centre for Addicts, Nainital",
+    "state": "Uttarakhand",
+    "city": "Nainital",
+    "phone": "05942-235678",
+    "address": "Mall Road, Nainital, Uttarakhand 263001",
+    "lat": 29.3805,
+    "lng": 79.4636,
+    "services": ["Residential Treatment", "Yoga & Meditation", "Counseling", "Family Therapy", "Relapse Prevention"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "ddc_haldwani",
+    "name": "District De-addiction Centre, Haldwani",
+    "state": "Uttarakhand",
+    "city": "Haldwani",
+    "phone": "05946-234567",
+    "address": "Sushila Tiwari Hospital Campus, Haldwani, Uttarakhand 263139",
+    "lat": 29.2193,
+    "lng": 79.5242,
+    "services": ["Detoxification", "Counseling", "OAT (Opioid Agonist Therapy)", "Outpatient Services"],
+    "updated_at": 1733328000000
+  }
+]

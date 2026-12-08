@@ -1,0 +1,114 @@
+{
+  "instrument": "ASSIST",
+  "version": "3.1",
+  "description_en": "WHO Alcohol, Smoking and Substance Involvement Screening Test",
+  "description_hi": "WHO शराब, धूम्रपान और मादक पदार्थ भागीदारी स्क्रीनिंग टेस्ट",
+  "questions": [
+    {
+      "id": "q1",
+      "substance": "tobacco",
+      "text_en": "In your life, which of the following substances have you ever used? (Tick all that apply): Tobacco products (cigarettes, chewing tobacco, cigars, etc.)",
+      "text_hi": "अपने जीवन में, क्या आपने निम्न में से किसी मादक पदार्थ का उपयोग किया है? (सभी लागू को चुनें): तंबाकू उत्पाद (सिगरेट, चबाने वाला तंबाकू, सिगार, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q2",
+      "substance": "alcohol",
+      "text_en": "Alcoholic beverages (beer, wine, spirits, etc.)",
+      "text_hi": "मादक पेय (बीयर, वाइन, स्पिरिट्स, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q3",
+      "substance": "cannabis",
+      "text_en": "Cannabis (marijuana, hashish, ganja, bhang, etc.)",
+      "text_hi": "कैनबिस (गांजा, भांग, हशीश, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q4",
+      "substance": "cocaine",
+      "text_en": "Cocaine (coke, crack, etc.)",
+      "text_hi": "कोकीन (कोक, क्रैक, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q5",
+      "substance": "amphetamine",
+      "text_en": "Amphetamine-type stimulants (methamphetamine, speed, ice, etc.)",
+      "text_hi": "एम्फेटामाइन-प्रकार के उत्तेजक (मेथाम्फेटामाइन, स्पीड, आइस, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q6",
+      "substance": "sedative",
+      "text_en": "Sedatives or Sleeping Pills (benzodiazepines, etc.)",
+      "text_hi": "शामक या नींद की गोलियाँ (बेंजोडायजेपाइन्स, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q7",
+      "substance": "hallucinogen",
+      "text_en": "Hallucinogens (LSD, acid, mushrooms, etc.)",
+      "text_hi": "मतिभ्रमक (LSD, एसिड, मशरूम, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q8",
+      "substance": "inhalant",
+      "text_en": "Inhalants (nitrous oxide, glue, petrol, paint thinner, etc.)",
+      "text_hi": "इनहेलेंट्स (नाइट्रस ऑक्साइड, गोंद, पेट्रोल, पेंट थिनर, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q9",
+      "substance": "opioid",
+      "text_en": "Opioids (heroin, morphine, codeine, tramadol, etc.)",
+      "text_hi": "ओपिओइड्स (हेरोइन, मॉर्फिन, कोडीन, ट्रामाडोल, आदि)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    },
+    {
+      "id": "q10",
+      "substance": "other",
+      "text_en": "Other substances (specify)",
+      "text_hi": "अन्य मादक पदार्थ (निर्दिष्ट करें)",
+      "type": "multi_select",
+      "options_en": ["Never used", "Used but not in last 3 months", "Used in last 3 months"],
+      "options_hi": ["कभी उपयोग नहीं किया", "उपयोग किया लेकिन पिछले 3 महीनों में नहीं", "पिछले 3 महीनों में उपयोग किया"]
+    }
+  ],
+  "scoring": {
+    "substances": ["tobacco", "alcohol", "cannabis", "cocaine", "amphetamine", "sedative", "hallucinogen", "inhalant", "opioid", "other"],
+    "questions_per_substance": 7,
+    "bands": {
+      "tobacco": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "alcohol": { "low": [0, 10], "moderate": [11, 26], "high": [27, 100] },
+      "cannabis": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "cocaine": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "amphetamine": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "sedative": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "hallucinogen": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "inhalant": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "opioid": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] },
+      "other": { "low": [0, 3], "moderate": [4, 26], "high": [27, 100] }
+    }
+  }
+}

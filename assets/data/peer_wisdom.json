@@ -1,0 +1,49 @@
+{
+  "wisdom": [
+    {
+      "id": "wisdom_001",
+      "text": "The craving is not a command. It is a wave. You are allowed to let it pass.",
+      "author_alias": "Arjun",
+      "clean_days": 187,
+      "locale": "en",
+      "tags": ["cravings", "mindset"],
+      "upvotes": 42
+    },
+    {
+      "id": "wisdom_002",
+      "text": "Eleven relapses taught me more than one clean year of pretending I was fine.",
+      "author_alias": "Sunil",
+      "clean_days": 1100,
+      "locale": "en",
+      "tags": ["relapse", "honesty"],
+      "upvotes": 67
+    },
+    {
+      "id": "wisdom_003",
+      "text": "You do not have to tell everyone. You have to tell one person who will still be there tomorrow.",
+      "author_alias": "Meena",
+      "clean_days": 420,
+      "locale": "en",
+      "tags": ["support", "family"],
+      "upvotes": 88
+    },
+    {
+      "id": "wisdom_004",
+      "text": "तीव्र इच्छा कुछ मिनटों की होती है, और हर बार टालने से वह थोड़ी कमज़ोर होती जाती है।",
+      "author_alias": "प्रिया",
+      "clean_days": 40,
+      "locale": "hi",
+      "tags": ["cravings", "mindset"],
+      "upvotes": 31
+    },
+    {
+      "id": "wisdom_005",
+      "text": "डाँटने से बच्चा ठीक नहीं होता। सुनने से रास्ता खुलता है।",
+      "author_alias": "रमेश",
+      "clean_days": 730,
+      "locale": "hi",
+      "tags": ["family", "support"],
+      "upvotes": 54
+    }
+  ]
+}

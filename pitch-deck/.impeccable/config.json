@@ -1,0 +1,23 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-07T07:34:30.483Z",
+        "reason": "User confirmed: Inter is the app's brand font (theme.dart uses GoogleFonts.inter), used for visual consistency between app and pitch deck"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T07:35:05.087Z",
+        "reason": "Intentional: pitch deck uses clay card components matching the app's claymorphism design system; nesting represents layered visual hierarchy, not noise"
+      }
+    ]
+  }
+}

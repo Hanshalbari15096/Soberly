@@ -1,0 +1,86 @@
+[
+  {
+    "id": "aiims_nddtc_ghaziabad",
+    "name": "AIIMS New Delhi - National Drug Dependence Treatment Centre (NDDTC)",
+    "state": "Delhi NCR",
+    "city": "Ghaziabad",
+    "phone": "0120-2470000",
+    "address": "AIIMS NDDTC, Sector 24, Kaushambi, Ghaziabad, Uttar Pradesh 201010",
+    "lat": 28.6256,
+    "lng": 77.3765,
+    "services": ["Comprehensive Assessment", "Inpatient/Outpatient Detox", "Medication-Assisted Treatment", "Opioid Substitution Therapy", "Alcohol/Tobacco Cessation", "Research & Training"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "pgimer_chandigarh",
+    "name": "PGIMER Chandigarh - Drug De-addiction & Treatment Centre",
+    "state": "Chandigarh",
+    "city": "Chandigarh",
+    "phone": "0172-2756560",
+    "address": "PGIMER, Sector 12, Chandigarh 160012",
+    "lat": 30.7415,
+    "lng": 76.7681,
+    "services": ["Psychiatric Assessment", "De-addiction Programs", "Family Counseling", "Relapse Prevention", "Community Outreach"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "nimhans_bengaluru",
+    "name": "NIMHANS Bengaluru - Centre for Addiction Medicine",
+    "state": "Karnataka",
+    "city": "Bengaluru",
+    "phone": "080-26995000",
+    "address": "NIMHANS, Hosur Road, Bengaluru, Karnataka 560029",
+    "lat": 12.9431,
+    "lng": 77.5997,
+    "services": ["Multidisciplinary Assessment", "Inpatient Detox", "OAT", "Behavioral Therapy", "Nicotine Cessation", "Adolescent Addiction Services"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "atf_ahmedabad",
+    "name": "Civil Hospital Ahmedabad - Addiction Treatment Facility",
+    "state": "Gujarat",
+    "city": "Ahmedabad",
+    "phone": "079-22683721",
+    "address": "Civil Hospital Campus, Asarwa, Ahmedabad, Gujarat 380016",
+    "lat": 23.0225,
+    "lng": 72.5714,
+    "services": ["Detoxification", "Counseling", "Rehabilitation", "Vocational Training", "Follow-up Care"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "atf_surat",
+    "name": "New Civil Hospital Surat - Addiction Treatment Facility",
+    "state": "Gujarat",
+    "city": "Surat",
+    "phone": "0261-2244157",
+    "address": "New Civil Hospital, Majura Gate, Surat, Gujarat 395001",
+    "lat": 21.1702,
+    "lng": 72.8311,
+    "services": ["Inpatient Detox", "Opioid Substitution", "Counseling", "Community Programs"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "atf_vadodara",
+    "name": "SSG Hospital Vadodara - Addiction Treatment Facility",
+    "state": "Gujarat",
+    "city": "Vadodara",
+    "phone": "0265-2422345",
+    "address": "SSG Hospital, Vadodara, Gujarat 390001",
+    "lat": 22.3072,
+    "lng": 73.1812,
+    "services": ["Detoxification", "Counseling", "Family Therapy", "Aftercare"],
+    "updated_at": 1733328000000
+  },
+  {
+    "id": "riatc_lucknow",
+    "name": "RIATC - Regional Institute of Addiction Treatment & Counselling, Lucknow",
+    "state": "Uttar Pradesh",
+    "city": "Lucknow",
+    "phone": "0522-2625555",
+    "address": "RIATC, Chinhat, Lucknow, Uttar Pradesh 226028",
+    "lat": 26.8467,
+    "lng": 80.9462,
+    "services": ["Comprehensive Treatment", "Detoxification", "Rehabilitation", "Training & Research", "Community Services"],
+    "updated_at": 1733328000000
+  }
+]

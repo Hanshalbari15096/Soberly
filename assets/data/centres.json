@@ -1,0 +1,54 @@
+{
+  "centres": [
+    {
+      "id": "aiims_rishikesh",
+      "name_en": "AIIMS Rishikesh — De-addiction Centre",
+      "name_hi": "एम्स ऋषिकेश — नशा मुक्ति केंद्र",
+      "phone": "+91-135-2462911",
+      "address_en": "AIIMS, Virbhadra Marg, Rishikesh, Uttarakhand 249203",
+      "address_hi": "एम्स, वीरभद्र मार्ग, ऋषिकेश, उत्तराखंड 249203",
+      "state": "Uttarakhand",
+      "type": "Government"
+    },
+    {
+      "id": "doon_medical",
+      "name_en": "Doon Medical College — Psychiatry Dept",
+      "name_hi": "दून मेडिकल कॉलेज — मनोचिकित्सा विभाग",
+      "phone": "+91-135-2763510",
+      "address_en": "Dehradun, Uttarakhand 248001",
+      "address_hi": "देहरादून, उत्तराखंड 248001",
+      "state": "Uttarakhand",
+      "type": "Government"
+    },
+    {
+      "id": "irca_dehradun",
+      "name_en": "IRCA Dehradun — Integrated Rehab Centre",
+      "name_hi": "आईआरसीए देहरादून — एकीकृत पुनर्वास केंद्र",
+      "phone": "+91-135-2721871",
+      "address_en": "Near ISBT, Dehradun, Uttarakhand",
+      "address_hi": "निकट आईएसबीटी, देहरादून, उत्तराखंड",
+      "state": "Uttarakhand",
+      "type": "NGO"
+    },
+    {
+      "id": "naco_delhi",
+      "name_en": "NACO Delhi — National ATF Centre",
+      "name_hi": "NACO दिल्ली — राष्ट्रीय ATF केंद्र",
+      "phone": "1800-11-0031",
+      "address_en": "Ministry of Health, New Delhi",
+      "address_hi": "स्वास्थ्य मंत्रालय, नई दिल्ली",
+      "state": "Delhi",
+      "type": "Government"
+    },
+    {
+      "id": "nimhans_bangalore",
+      "name_en": "NIMHANS Bangalore — De-addiction Unit",
+      "name_hi": "निमहन्स बेंगलुरु — नशा मुक्ति इकाई",
+      "phone": "+91-80-26995000",
+      "address_en": "Hosur Road, Bengaluru, Karnataka 560029",
+      "address_hi": "होसुर रोड, बेंगलुरु, कर्नाटक 560029",
+      "state": "Karnataka",
+      "type": "Government"
+    }
+  ]
+}

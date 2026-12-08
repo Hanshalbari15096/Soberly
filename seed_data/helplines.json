@@ -1,0 +1,42 @@
+[
+  {
+    "id": "mosje_national",
+    "name_en": "National Drug De-addiction Helpline (MoSJE)",
+    "name_hi": "राष्ट्रीय नशा मुक्ति हेल्पलाइन (सामाजिक न्याय एवं अधिकारिता मंत्रालय)",
+    "phone": "1800110031",
+    "display_phone": "1800-11-0031",
+    "type": "toll_free_24x7",
+    "description_en": "Ministry of Social Justice & Empowerment official 24x7 toll-free helpline.",
+    "description_hi": "भारत सरकार के सामाजिक न्याय एवं अधिकारिता मंत्रालय द्वारा संचालित 24x7 निःशुल्क हेल्पलाइन।"
+  },
+  {
+    "id": "tele_manas",
+    "name_en": "Tele-MANAS Mental Health & Crisis Helpline",
+    "name_hi": "टेली-मानस मानसिक स्वास्थ्य एवं संकट हेल्पलाइन",
+    "phone": "14416",
+    "display_phone": "14416 / 1800-891-4416",
+    "type": "toll_free_24x7",
+    "description_en": "National Tele Mental Health Programme of India, providing free counseling in multiple languages.",
+    "description_hi": "भारत का राष्ट्रीय टेली मानसिक स्वास्थ्य कार्यक्रम, विभिन्न भारतीय भाषाओं में निःशुल्क परामर्श प्रदान करता है।"
+  },
+  {
+    "id": "national_emergency",
+    "name_en": "National Emergency Response (Police / Ambulance)",
+    "name_hi": "राष्ट्रीय आपातकालीन प्रतिक्रिया (पुलिस / एम्बुलेंस)",
+    "phone": "112",
+    "display_phone": "112",
+    "type": "emergency_services",
+    "description_en": "All-in-one emergency number for immediate medical or police assistance.",
+    "description_hi": "तत्काल चिकित्सा या पुलिस सहायता हेतु सर्व-समावेशी आपातकालीन नंबर।"
+  },
+  {
+    "id": "kiran_mental_health",
+    "name_en": "Kiran Mental Health Helpline",
+    "name_hi": "किरण मानसिक स्वास्थ्य हेल्पलाइन",
+    "phone": "18005990019",
+    "display_phone": "1800-599-0019",
+    "type": "toll_free_24x7",
+    "description_en": "Helpline dedicated to mental health rehabilitation and psychological crisis support.",
+    "description_hi": "मानसिक स्वास्थ्य पुनर्वास एवं मनोवैज्ञानिक संकट में सहायता हेतु समर्पित हेल्पलाइन।"
+  }
+]

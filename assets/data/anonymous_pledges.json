@@ -1,0 +1,32 @@
+{
+  "pledges": [
+    {
+      "id": "pledge_001",
+      "text": "I choose recovery today. Tomorrow I will choose it again.",
+      "locale": "en",
+      "created_at": "2026-12-05T07:20:00Z",
+      "reactions": ["💪", "🙏"]
+    },
+    {
+      "id": "pledge_002",
+      "text": "My daughter deserves the real me.",
+      "locale": "en",
+      "created_at": "2026-12-04T19:05:00Z",
+      "reactions": ["❤️"]
+    },
+    {
+      "id": "pledge_003",
+      "text": "मैं आज अपने परिवार के साथ ईमानदार रहूँगा।",
+      "locale": "hi",
+      "created_at": "2026-12-05T06:40:00Z",
+      "reactions": ["🙏", "💪"]
+    },
+    {
+      "id": "pledge_004",
+      "text": "एक दिन एक बार में। बस आज का दिन।",
+      "locale": "hi",
+      "created_at": "2026-12-03T12:10:00Z",
+      "reactions": ["❤️", "💪"]
+    }
+  ]
+}

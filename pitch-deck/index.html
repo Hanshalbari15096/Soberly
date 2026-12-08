@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>MuktiPath — Pitch</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #f8fafa;
+        --surface: #ffffff;
+        --ink: #1a1f21;
+        --ink-2: #5c6366;
+        --teal: #0e7c7b;
+        --teal-2: #14a3a1;
+        --teal-soft: #d1f0ef;
+        --amber: #ffb340;
+        --amber-soft: #fff0d4;
+        --coral: #e85d4a;
+        --coral-ink: #c8442e;
+        --coral-soft: #fdedeb;
+        --green: #2e7d32;
+        --clay-dark: #bec5c9;
+        --font: "Inter", system-ui, sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1920px; height: 1080px;
+        overflow: hidden; background: var(--bg);
+        font-family: var(--font); color: var(--ink);
+      }
+
+      /* Shared scene shell */
+      [data-composition-id] {
+        position: absolute; inset: 0;
+        width: 1920px; height: 1080px;
+        overflow: hidden; background: var(--bg);
+        display: flex;
+      }
+      .stage {
+        position: relative; width: 100%; height: 100%;
+        padding: 96px 140px;
+        display: flex; flex-direction: column;
+      }
+      /* Soft clay blob for the bright moment */
+      .blob {
+        position: absolute; border-radius: 46%;
+        filter: none;
+      }
+      .kicker {
+        font-size: 30px; font-weight: 700; letter-spacing: 0.02em;
+        color: var(--teal); text-transform: uppercase;
+      }
+      .h-title { font-weight: 800; letter-spacing: -0.02em; line-height: 1.02; }
+      .lead { font-size: 46px; line-height: 1.35; color: var(--ink-2); font-weight: 400; }
+      .muted { color: var(--ink-2); }
+      .tag-row { display: flex; gap: 14px; flex-wrap: wrap; }
+      .tag {
+        font-size: 28px; font-weight: 600; color: var(--teal);
+        background: var(--teal-soft); padding: 12px 24px; border-radius: 999px;
+      }
+      .tag.amber { color: #8a5a00; background: var(--amber-soft); }
+      .tag.coral { color: var(--coral-ink); background: #fde3df; }
+
+      /* Clay card */
+      .clay {
+        background: var(--surface);
+        border-radius: 30px;
+        box-shadow:
+          inset 0 -3px 0 0 rgba(255,255,255,0.9),
+          inset 0 3px 0 0 rgba(190,197,201,0.55),
+          0 22px 40px -20px rgba(14,124,123,0.28);
+      }
+      .clay.deep {
+        box-shadow:
+          inset 0 -4px 0 0 rgba(255,255,255,0.9),
+          inset 0 4px 0 0 rgba(190,197,201,0.6),
+          0 30px 60px -24px rgba(26,31,33,0.35);
+      }
+
+      /* Slide accent bar (the one bright element) */
+      .accent-bar { width: 90px; height: 10px; border-radius: 999px; background: var(--teal); }
+
+      .slide-foot {
+        position: absolute; left: 140px; right: 140px; bottom: 48px;
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 28px; color: var(--ink-2); font-weight: 500;
+      }
+      .slide-foot .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--teal); display: inline-block; margin-right: 12px; vertical-align: middle; }
+      .slide-foot .num { color: var(--teal); font-weight: 700; }
+
+      /* ---- Demo phone: sliding screens + tap feedback ---- */
+      .phone-frame {
+        width: 400px; height: 660px; padding: 14px; margin: 0 auto;
+        background: #101617; border-radius: 46px;
+        box-shadow: 0 44px 80px -34px rgba(26,31,33,0.5), inset 0 0 0 2px rgba(255,255,255,0.06);
+      }
+      .phone-window { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: var(--bg); }
+      .phone-track { position: absolute; inset: 0; display: flex; width: 1600px; will-change: transform; }
+      .screen { flex: 0 0 400px; height: 100%; display: flex; flex-direction: column; background: var(--bg); }
+      .screen-head {
+        padding: 18px 22px 15px; background: var(--teal); color: #fff;
+        font-size: 24px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+      }
+      .screen-head.amber { background: var(--amber); color: #4a3200; }
+      .screen-head.sos { background: var(--coral); }
+      .screen-body { padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 13px; flex: 1; }
+      .pill { position: relative; border-radius: 16px; padding: 14px 16px; font-size: 21px; font-weight: 700; text-align: center; }
+      .pill.primary { background: var(--teal); color: #fff; }
+      .pill.amber { background: var(--amber); color: #4a3200; }
+      .pill.ghost { background: var(--teal-soft); color: var(--teal); }
+      .pill.sos { background: var(--coral); color: #fff; }
+      .tap {
+        position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+        border-radius: 50%; background: rgba(14,124,123,0.42);
+        border: 2px solid rgba(255,255,255,0.95); opacity: 0; z-index: 8; pointer-events: none;
+      }
+      .tap .ring { position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--teal); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <!-- ============ SLIDES (top-level scenes) ============ -->
+
+    <!-- 1 · COVER -->
+    <div data-hf-id="hf-ebm1" id="scene-cover" data-composition-id="cover" data-start="0" data-duration="12" data-width="1920" data-height="1080" data-label="Cover" data-track-kind="graphics">
+      <div data-hf-id="hf-rg33" class="stage" style="justify-content:center; align-items:center; text-align:center;">
+        <div data-hf-id="hf-0b9s" class="blob" id="cv-blob" style="width:620px; height:620px; background:var(--teal-soft); top:220px; left:650px; opacity:0.55;"></div>
+        <div data-hf-id="hf-hv3p" class="blob" id="cv-blob2" style="width:300px; height:300px; background:var(--amber-soft); top:560px; left:1200px; opacity:0.7; border-radius:50%;"></div>
+        <div data-hf-id="hf-0ito" id="cv-wrap" style="position:relative; z-index:2; display:flex; flex-direction:column; align-items:center; gap:28px;">
+          <div data-hf-id="hf-vrlw" class="accent-bar" id="cv-bar" style="transform-origin:center;"></div>
+          <div data-hf-id="hf-m0vh" id="cv-logo" style="display:flex; align-items:center; gap:22px;">
+            <div data-hf-id="hf-x20h" style="width:84px; height:84px; border-radius:26px; background:var(--teal); display:flex; align-items:center; justify-content:center;">
+              <div data-hf-id="hf-6m2b" style="width:34px; height:34px; border-radius:50%; background:var(--amber); box-shadow:0 0 0 10px rgba(255,179,64,0.25);"></div>
+            </div>
+            <div data-hf-id="hf-zn6w" style="font-size:84px; font-weight:800; letter-spacing:-0.03em;">MuktiPath</div>
+          </div>
+          <div data-hf-id="hf-6n78" id="cv-tag" style="font-size:58px; font-weight:700; color:var(--ink); opacity:0; letter-spacing:-0.01em;">Your path to freedom</div>
+          <div data-hf-id="hf-80zm" id="cv-sub" style="font-size:38px; color:var(--ink-2); font-weight:500; max-width:1100px; opacity:0; line-height:1.4;">
+            An offline-first companion for prevention, assessment and recovery from substance use — works with no internet.
+          </div>
+          <div data-hf-id="hf-dyvm" id="cv-meta" class="tag-row" style="margin-top:12px; opacity:0;">
+            <div data-hf-id="hf-580k" class="tag">Offline-first</div>
+            <div data-hf-id="hf-7mve" class="tag amber">Hindi + English</div>
+            <div data-hf-id="hf-nv1u" class="tag coral">AI companion “Mitr”</div>
+          </div>
+        </div>
+      </div>
+      <div data-hf-id="hf-dkuu" class="slide-foot" id="cv-foot" style="opacity:0;"><span data-hf-id="hf-ztcm"><span data-hf-id="hf-9gry" class="dot"></span>VMSBUTU · Nasha Mukti Hackathon</span><span data-hf-id="hf-cshg" class="num">01</span></div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          tl.fromTo("#cv-blob", { scale: 0.9, y: 40 }, { scale: 1, y: 0, duration: 1.1, ease: "power3.out" }, 0.1);
+          tl.fromTo("#cv-blob2", { scale: 0.7 }, { scale: 1, duration: 1.2, ease: "power3.out" }, 0.25);
+          tl.fromTo("#cv-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power4.out" }, 0.5);
+          tl.to("#cv-logo", { opacity: 1, duration: 0.6, ease: "power2.out" }, 0.8);
+          tl.fromTo("#cv-logo", { y: 24 }, { y: 0, duration: 0.6, ease: "power2.out" }, 0.8);
+          tl.to("#cv-tag", { opacity: 1, duration: 0.5 }, 1.3);
+          tl.fromTo("#cv-tag", { y: 18 }, { y: 0, duration: 0.5, ease: "power2.out" }, 1.3);
+          tl.to("#cv-sub", { opacity: 1, duration: 0.5 }, 1.8);
+          tl.to("#cv-meta", { opacity: 1, duration: 0.5 }, 2.3);
+          tl.to("#cv-foot", { opacity: 1, duration: 0.4 }, 2.6);
+          // ambient drift (single non-looping tween)
+          tl.to("#cv-blob", { x: 40, duration: 8, ease: "sine.inOut" }, 3.0);
+          tl.to("#cv-blob2", { x: -30, y: 20, duration: 8, ease: "sine.inOut" }, 3.0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["cover"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+
+    <!-- 2 · PROBLEM -->
+    <div data-hf-id="hf-rmee" id="scene-problem" data-composition-id="problem" data-start="12" data-duration="12" data-width="1920" data-height="1080" data-label="Problem" data-track-kind="graphics">
+      <div data-hf-id="hf-tan6" class="stage">
+        <div data-hf-id="hf-t4gb" id="pb-kicker" class="kicker" style="opacity:0;">The problem</div>
+        <div data-hf-id="hf-lfgk" id="pb-title" class="h-title" style="font-size:88px; max-width:1150px; margin-top:18px; opacity:0;">
+          Getting help often means <span data-hf-id="hf-0nvt" style="color:var(--coral);">being online, wealthy, or far away.</span>
+        </div>
+        <div data-hf-id="hf-kgj2" id="pb-grid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-top:56px;">
+          <div data-hf-id="hf-dejy" class="clay" id="pb-c1" style="padding:40px; opacity:0;">
+            <div data-hf-id="hf-s7xb" style="font-size:64px; font-weight:800; color:var(--coral);">2.1M</div>
+            <div data-hf-id="hf-43km" style="font-size:30px; color:var(--ink-2); margin-top:14px; line-height:1.4;">young Indians using a substance, per national surveys.</div>
+          </div>
+          <div data-hf-id="hf-t9nb" class="clay" id="pb-c2" style="padding:40px; opacity:0;">
+            <div data-hf-id="hf-h9y2" style="font-size:64px; font-weight:800; color:var(--teal);">1 in 4</div>
+            <div data-hf-id="hf-dgvm" style="font-size:30px; color:var(--ink-2); margin-top:14px; line-height:1.4;">need care in rural & small towns with almost no services.</div>
+          </div>
+          <div data-hf-id="hf-cwl4" class="clay" id="pb-c3" style="padding:40px; opacity:0;">
+            <div data-hf-id="hf-yq2y" style="font-size:64px; font-weight:800; color:var(--ink);">0</div>
+            <div data-hf-id="hf-3015" style="font-size:30px; color:var(--ink-2); margin-top:14px; line-height:1.4;">apps that carry real support offline — without a data plan.</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-f6gp" id="pb-line" style="font-size:44px; font-weight:700; margin-top:52px; max-width:1400px; line-height:1.3; opacity:0;">
+          The help that exists is <span data-hf-id="hf-oym6" style="color:var(--teal);">cloud-dependent, English-first and clinical.</span>
+        </div>
+      </div>
+      <div data-hf-id="hf-aoy7" class="slide-foot" id="pb-foot" style="opacity:0;"><span data-hf-id="hf-p0n4"><span data-hf-id="hf-zcc2" class="dot"></span>Problem</span><span data-hf-id="hf-blkd" class="num">02</span></div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          tl.to("#pb-kicker", { opacity: 1, duration: 0.3 }, 0.2);
+          tl.fromTo("#pb-title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.5);
+          tl.to("#pb-c1", { opacity: 1, duration: 0.4 }, 1.2);
+          tl.fromTo("#pb-c1", { y: 30 }, { y: 0, duration: 0.4, ease: "power2.out" }, 1.2);
+          tl.to("#pb-c2", { opacity: 1, duration: 0.4 }, 1.6);
+          tl.fromTo("#pb-c2", { y: 30 }, { y: 0, duration: 0.4, ease: "power2.out" }, 1.6);
+          tl.to("#pb-c3", { opacity: 1, duration: 0.4 }, 2.0);
+          tl.fromTo("#pb-c3", { y: 30 }, { y: 0, duration: 0.4, ease: "power2.out" }, 2.0);
+          tl.to("#pb-line", { opacity: 1, duration: 0.5 }, 2.8);
+          tl.fromTo("#pb-line", { x: -20 }, { x: 0, duration: 0.5, ease: "power2.out" }, 2.8);
+          tl.to("#pb-foot", { opacity: 1, duration: 0.3 }, 3.2);
+          tl.to("#pb-grid", { y: -14, duration: 8, ease: "sine.inOut" }, 3.4);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["problem"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+
+    <!-- 3 · SOLUTION -->
+    <div data-hf-id="hf-0hvr" id="scene-solution" data-composition-id="solution" data-start="24" data-duration="12" data-width="1920" data-height="1080" data-label="Solution" data-track-kind="graphics">
+      <div data-hf-id="hf-xa86" class="stage">
+        <div data-hf-id="hf-ce8w" id="so-kicker" class="kicker" style="opacity:0;">MuktiPath</div>
+        <div data-hf-id="hf-aviu" id="so-title" class="h-title" style="font-size:78px; max-width:1500px; margin-top:16px; opacity:0;">
+          One app for every stage of the journey.
+        </div>
+        <div data-hf-id="hf-c5t4" style="display:flex; gap:30px; margin-top:60px;">
+          <div data-hf-id="hf-iu6c" class="clay deep" id="so-a" style="flex:1; padding:44px; opacity:0; align-self:stretch;">
+            <div data-hf-id="hf-5eok" style="font-size:34px; font-weight:700; color:var(--teal);">Prevent</div>
+            <div data-hf-id="hf-wyhq" style="font-size:29px; color:var(--ink-2); margin-top:14px; line-height:1.45;">WHO ASSIST / AUDIT self-screening, myth-busting, bilingual learning content — for students and the curious.</div>
+          </div>
+          <div data-hf-id="hf-r1s5" class="clay deep" id="so-b" style="flex:1; padding:44px; opacity:0; align-self:stretch;">
+            <div data-hf-id="hf-bojn" style="font-size:34px; font-weight:700; color:var(--amber);">Assess</div>
+            <div data-hf-id="hf-lz2w" style="font-size:29px; color:var(--ink-2); margin-top:14px; line-height:1.45;">Standardised risk bands, offline treatment-centre locator, one-tap SOS helplines for families and supporters.</div>
+          </div>
+          <div data-hf-id="hf-fntq" class="clay deep" id="so-c" style="flex:1; padding:44px; opacity:0; align-self:stretch;">
+            <div data-hf-id="hf-sodd" style="font-size:34px; font-weight:700; color:var(--coral);">Recover</div>
+            <div data-hf-id="hf-yx3e" style="font-size:29px; color:var(--ink-2); margin-top:14px; line-height:1.45;">Streak & money-saved trackers, craving logs, the “Mitr” companion and an explainable relapse-risk nudge.</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-maov" id="so-note" class="tag-row" style="margin-top:44px; opacity:0;">
+          <div data-hf-id="hf-lr3o" class="tag">Prevention</div>
+          <div data-hf-id="hf-1j9v" class="tag amber">Treatment</div>
+          <div data-hf-id="hf-j8j0" class="tag coral">Recovery</div>
+          <div data-hf-id="hf-mrb9" class="tag" style="background:transparent; color:var(--ink-2);">· one app, three audiences</div>
+        </div>
+      </div>
+      <div data-hf-id="hf-b3mf" class="slide-foot" id="so-foot" style="opacity:0;"><span data-hf-id="hf-t4p6"><span data-hf-id="hf-zqn3" class="dot"></span>Solution</span><span data-hf-id="hf-bzve" class="num">03</span></div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          tl.to("#so-kicker", { opacity: 1, duration: 0.3 }, 0.2);
+          tl.fromTo("#so-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 0.4);
+          tl.fromTo("#so-a", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.1);
+          tl.fromTo("#so-b", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.45);
+          tl.fromTo("#so-c", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.8);
+          tl.to("#so-note", { opacity: 1, duration: 0.45 }, 2.5);
+          tl.to("#so-foot", { opacity: 1, duration: 0.3 }, 2.9);
+          tl.to(".clay.deep", { y: -10, duration: 8, ease: "sine.inOut" }, 3.2);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["solution"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+
+        <!-- 4 · DEMO -->
+    <div data-hf-id="hf-7yyw" id="scene-demo" data-composition-id="demo" data-start="36" data-duration="12" data-width="1920" data-height="1080" data-label="Demo" data-track-kind="graphics">
+      <div data-hf-id="hf-ii9y" class="stage" style="display:flex; flex-direction:row; align-items:center; gap:70px;">
+        <div data-hf-id="hf-lq8s" style="flex:1.15;">
+          <div data-hf-id="hf-sf69" id="dm-kicker" class="kicker" style="opacity:0;">The journey</div>
+          <div data-hf-id="hf-7ebl" id="dm-title" class="h-title" style="font-size:72px; max-width:800px; margin-top:16px; opacity:0;">
+            Four taps from panic to plan.
+          </div>
+          <div data-hf-id="hf-0w6y" id="dm-steps" style="margin-top:44px; display:flex; flex-direction:column; gap:22px;">
+            <div data-hf-id="hf-5bel" class="clay" id="dm-s1" style="padding:26px 34px; display:flex; align-items:center; gap:24px; opacity:0;">
+              <div data-hf-id="hf-ay8u" style="width:56px; height:56px; border-radius:18px; background:var(--teal-soft); color:var(--teal); font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center;">1</div>
+              <div data-hf-id="hf-8e4l" style="font-size:34px; font-weight:700;">Pledge &amp; start</div>
+            </div>
+            <div data-hf-id="hf-87w2" class="clay" id="dm-s2" style="padding:26px 34px; display:flex; align-items:center; gap:24px; opacity:0;">
+              <div data-hf-id="hf-xtom" style="width:56px; height:56px; border-radius:18px; background:var(--amber-soft); color:#8a5a00; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center;">2</div>
+              <div data-hf-id="hf-kt89" style="font-size:34px; font-weight:700;">Log a craving</div>
+            </div>
+            <div data-hf-id="hf-8p53" class="clay" id="dm-s3" style="padding:26px 34px; display:flex; align-items:center; gap:24px; opacity:0;">
+              <div data-hf-id="hf-xfdl" style="width:56px; height:56px; border-radius:18px; background:var(--amber-soft); color:#8a5a00; font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center;">3</div>
+              <div data-hf-id="hf-m5s0" style="font-size:34px; font-weight:700;">Mitr talks you through it</div>
+            </div>
+            <div data-hf-id="hf-uj4c" class="clay" id="dm-s4" style="padding:26px 34px; display:flex; align-items:center; gap:24px; opacity:0;">
+              <div data-hf-id="hf-g8rs" style="width:56px; height:56px; border-radius:18px; background:#fde3df; color:var(--coral-ink); font-size:32px; font-weight:800; display:flex; align-items:center; justify-content:center;">4</div>
+              <div data-hf-id="hf-gwdh" style="font-size:34px; font-weight:700;">SOS + nearest centre</div>
+            </div>
+          </div>
+        </div>
+
+        <div data-hf-id="hf-9x18" id="dm-phone" style="flex:0.85; opacity:0;">
+          <div class="phone-frame" id="dm-frame">
+            <div class="phone-window">
+              <div class="phone-track" id="dm-track">
+
+                <!-- A · recovery home -->
+                <div class="screen" id="dm-a">
+                  <div class="screen-head"><span>Recovery</span><span style="font-weight:500; font-size:19px; opacity:0.85;">Day 12</span></div>
+                  <div class="screen-body">
+                    <div style="font-size:21px; color:var(--ink-2);">Sobriety streak</div>
+                    <div style="font-size:58px; font-weight:800; color:var(--teal); line-height:1;">12 days</div>
+                    <div style="font-size:21px; color:var(--ink-2);">₹ 648 saved · 60 cigarettes avoided</div>
+                    <div style="height:10px; border-radius:999px; background:var(--teal-soft); overflow:hidden;">
+                      <div id="dm-bar" style="height:100%; width:62%; border-radius:999px; background:var(--teal);"></div>
+                    </div>
+                    <div class="pill primary" id="dm-logbtn" style="margin-top:6px;">Log a craving
+                      <div class="tap" id="tap-a" style="top:50%; left:50%;"><span class="ring"></span></div>
+                    </div>
+                    <div class="pill ghost">60-sec breathing</div>
+                    <div style="margin-top:auto; font-size:19px; color:var(--ink-2);">Offline · nothing leaves this phone</div>
+                  </div>
+                </div>
+
+                <!-- B · craving log -->
+                <div class="screen" id="dm-b">
+                  <div class="screen-head amber"><span>Log craving</span><span style="font-size:20px; opacity:0.8;">✕</span></div>
+                  <div class="screen-body">
+                    <div style="font-size:21px; color:var(--ink-2);">How strong is the urge?</div>
+                    <div style="display:flex; gap:10px;">
+                      <div class="pill ghost" style="flex:1; font-size:19px;">Mild</div>
+                      <div class="pill amber" style="flex:1; font-size:19px;">Strong</div>
+                      <div class="pill ghost" style="flex:1; font-size:19px;">Intense</div>
+                    </div>
+                    <div style="font-size:21px; color:var(--ink-2);">Trigger</div>
+                    <div class="pill ghost" style="text-align:left; font-weight:600;">After lunch with friends</div>
+                    <div style="font-size:21px; color:var(--ink-2);">What helped</div>
+                    <div class="pill ghost" style="text-align:left; font-weight:600;">Walked for five minutes</div>
+                    <div style="margin-top:auto;">
+                      <div class="pill amber" id="dm-savebtn">Save entry
+                        <div class="tap" id="tap-b" style="top:50%; left:50%;"><span class="ring"></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- C · Mitr -->
+                <div class="screen" id="dm-c">
+                  <div class="screen-head"><span>Mitr</span><span style="font-weight:500; font-size:19px; opacity:0.85;">offline</span></div>
+                  <div class="screen-body">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                      <div class="pill ghost" id="dm-chip" style="font-size:18px;">I have a craving
+                        <div class="tap" id="tap-c" style="top:50%; left:50%;"><span class="ring"></span></div>
+                      </div>
+                    </div>
+                    <div id="dm-reply" class="clay" style="padding:16px; border-radius:18px; background:var(--teal-soft); font-size:21px; line-height:1.4; opacity:0;">
+                      The urge will pass in a few minutes. Try 4-7-8 breathing — I’ll stay right here with you. 🐿️
+                    </div>
+                    <div id="dm-user" style="text-align:right; opacity:0;">
+                      <div class="pill primary" style="display:inline-block; font-size:19px;">I’m trying it</div>
+                    </div>
+                    <div style="margin-top:auto;">
+                      <div class="pill sos" id="dm-sosbtn">SOS · 1800-11-0031
+                        <div class="tap" id="tap-d" style="top:50%; left:50%;"><span class="ring"></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- D · SOS + centre -->
+                <div class="screen" id="dm-d">
+                  <div class="screen-head sos"><span>Emergency support</span><span style="font-size:19px; opacity:0.85;">24×7</span></div>
+                  <div class="screen-body">
+                    <div class="clay" style="padding:16px; border-radius:18px; background:#fff;">
+                      <div style="font-size:19px; color:var(--ink-2);">National drug de-addiction helpline</div>
+                      <div style="font-size:38px; font-weight:800; color:var(--coral-ink); line-height:1.15;">1800-11-0031</div>
+                    </div>
+                    <div class="clay" style="padding:16px; border-radius:18px; background:#fff;">
+                      <div style="font-size:19px; color:var(--ink-2);">Nearest centre · 6 km</div>
+                      <div style="font-size:22px; font-weight:700; margin-top:4px;">AIIMS Rishikesh</div>
+                      <div style="font-size:18px; color:var(--ink-2); margin-top:2px;">Government de-addiction centre</div>
+                    </div>
+                    <div class="pill primary" style="margin-top:auto;">Call now</div>
+                    <div style="font-size:18px; color:var(--ink-2); text-align:center;">Works with no internet</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-hf-id="hf-8lp4" class="slide-foot" id="dm-foot" style="opacity:0;"><span data-hf-id="hf-9lw0"><span data-hf-id="hf-04y4" class="dot"></span>Demo · shown in airplane mode</span><span data-hf-id="hf-dzej" class="num">04</span></div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+
+          // A tap: press-in dot, expanding ring, then fade. Reused on every control.
+          function tap(sel, at) {
+            tl.fromTo(sel, { opacity: 0, scale: 0.5 },
+              { opacity: 1, scale: 1, duration: 0.14, ease: "power2.out" }, at);
+            tl.fromTo(sel + " .ring", { opacity: 0.8, scale: 1 },
+              { opacity: 0, scale: 3.1, duration: 0.6, ease: "power2.out" }, at);
+            tl.to(sel, { opacity: 0, duration: 0.22, ease: "power1.in" }, at + 0.34);
+          }
+
+          // Screen-to-screen push, like a real navigation stack.
+          function push(to, at) {
+            tl.to("#dm-track", { x: to, duration: 0.62, ease: "power3.inOut" }, at);
+          }
+
+          // Press feedback on the tapped control itself.
+          function press(sel, at) {
+            tl.to(sel, { scale: 0.955, duration: 0.1, ease: "power2.out" }, at);
+            tl.to(sel, { scale: 1, duration: 0.28, ease: "back.out(2.2)" }, at + 0.1);
+          }
+
+          tl.to("#dm-kicker", { opacity: 1, duration: 0.3 }, 0.2);
+          tl.fromTo("#dm-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.4);
+
+          // Phone rises in; the screen it lands on is already alive.
+          tl.to("#dm-phone", { opacity: 1, duration: 0.35 }, 0.7);
+          tl.fromTo("#dm-frame", { y: 34, scale: 0.965 }, { y: 0, scale: 1, duration: 0.7, ease: "power3.out" }, 0.7);
+          tl.fromTo("#dm-bar", { scaleX: 0.2, transformOrigin: "left center" }, { scaleX: 1, duration: 0.9, ease: "power3.out" }, 1.0);
+
+          // 1 · pledge done — home is up
+          tl.to("#dm-s1", { opacity: 1, duration: 0.35 }, 1.0);
+          tl.fromTo("#dm-s1", { x: -20 }, { x: 0, duration: 0.35, ease: "power2.out" }, 1.0);
+
+          // 2 · tap "Log a craving" → craving sheet
+          tl.to("#dm-s2", { opacity: 1, duration: 0.35 }, 1.7);
+          tl.fromTo("#dm-s2", { x: -20 }, { x: 0, duration: 0.35, ease: "power2.out" }, 1.7);
+          tap("#tap-a", 1.75);
+          press("#dm-logbtn", 1.75);
+          push(-400, 2.0);
+
+          // 3 · tap "Save entry" → Mitr
+          tl.to("#dm-s3", { opacity: 1, duration: 0.35 }, 2.5);
+          tl.fromTo("#dm-s3", { x: -20 }, { x: 0, duration: 0.35, ease: "power2.out" }, 2.5);
+          tap("#tap-b", 2.6);
+          press("#dm-savebtn", 2.6);
+          push(-800, 2.85);
+
+          // 4 · tap a suggestion → Mitr answers
+          tl.to("#dm-s4", { opacity: 1, duration: 0.35 }, 3.35);
+          tl.fromTo("#dm-s4", { x: -20 }, { x: 0, duration: 0.35, ease: "power2.out" }, 3.35);
+          tap("#tap-c", 3.45);
+          press("#dm-chip", 3.45);
+          tl.fromTo("#dm-reply", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.7);
+          tl.fromTo("#dm-user", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 4.05);
+
+          // 5 · tap SOS → emergency screen
+          tap("#tap-d", 4.6);
+          press("#dm-sosbtn", 4.6);
+          push(-1200, 4.85);
+          tl.to("#dm-foot", { opacity: 1, duration: 0.3 }, 5.2);
+
+          // Ambient life after the walkthrough.
+          tl.to("#dm-frame", { y: -12, duration: 6, ease: "sine.inOut" }, 5.4);
+
+          window.__timelines = window.__timelines || {};
+          window.__timelines["demo"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+<!-- 5 · ARCHITECTURE -->
+    <div data-hf-id="hf-t711" id="scene-architecture" data-composition-id="architecture" data-start="48" data-duration="12" data-width="1920" data-height="1080" data-label="Architecture" data-track-kind="graphics">
+      <div data-hf-id="hf-xoj7" class="stage">
+        <div data-hf-id="hf-gsu9" id="ac-kicker" class="kicker" style="opacity:0;">Offline-first</div>
+        <div data-hf-id="hf-d5jl" id="ac-title" class="h-title" style="font-size:74px; margin-top:16px; opacity:0;">Local is the source of truth. The network is a bonus.</div>
+        <div data-hf-id="hf-zoo5" style="display:flex; gap:36px; margin-top:56px; align-items:stretch;">
+          <div data-hf-id="hf-ox3o" class="clay deep" id="ac-local" style="flex:1; padding:44px; opacity:0;">
+            <div data-hf-id="hf-qjkd" style="font-size:32px; font-weight:800; color:var(--teal);">On the phone</div>
+            <div data-hf-id="hf-lfz2" style="margin-top:26px; display:flex; flex-direction:column; gap:18px;">
+              <div data-hf-id="hf-zkhh" class="clay" style="padding:22px; border-radius:20px; background:var(--teal-soft); font-size:29px; font-weight:600;">SQLite (drift) · trackers, chat, pledges</div>
+              <div data-hf-id="hf-e0yx" class="clay" style="padding:22px; border-radius:20px; background:var(--amber-soft); font-size:29px; font-weight:600; color:#6b4500;">Mitr offline intent engine + crisis detector</div>
+              <div data-hf-id="hf-hyam" class="clay" style="padding:22px; border-radius:20px; background:#fde3df; font-size:29px; font-weight:600; color:var(--coral);">Bundled content, centres & WHO ASSIST</div>
+            </div>
+          </div>
+          <div data-hf-id="hf-omvt" id="ac-link" style="display:flex; flex-direction:column; align-items:center; justify-content:center; opacity:0; min-width:120px;">
+            <div data-hf-id="hf-cj1f" style="font-size:30px; font-weight:700; color:var(--ink-2);">↔</div>
+            <div data-hf-id="hf-n6tw" style="font-size:24px; color:var(--ink-2); margin-top:10px; text-align:center; max-width:200px; line-height:1.35;">only when<br data-hf-id="hf-x5px"/>online</div>
+          </div>
+          <div data-hf-id="hf-4rfs" class="clay" id="ac-cloud" style="flex:1; padding:44px; opacity:0; align-self:stretch;">
+            <div data-hf-id="hf-yika" style="font-size:32px; font-weight:800; color:var(--ink);">When online</div>
+            <div data-hf-id="hf-o1s2" style="margin-top:26px; display:flex; flex-direction:column; gap:18px;">
+              <div data-hf-id="hf-fncj" class="clay" style="padding:22px; border-radius:20px; background:var(--teal-soft); font-size:29px; font-weight:600;">“Mitr” Llama 3.3 companion</div>
+              <div data-hf-id="hf-csix" class="clay" style="padding:22px; border-radius:20px; background:var(--amber-soft); font-size:29px; font-weight:600; color:#6b4500;">Centre map tiles & downloads</div>
+            </div>
+            <div data-hf-id="hf-hp8h" style="margin-top:24px; font-size:26px; color:var(--ink-2); line-height:1.4;">Enhancement only — the app works the same without it.</div>
+          </div>
+        </div>
+      </div>
+      <div data-hf-id="hf-li19" class="slide-foot" id="ac-foot" style="opacity:0;"><span data-hf-id="hf-psqe"><span data-hf-id="hf-0j95" class="dot"></span>Architecture</span><span data-hf-id="hf-edpk" class="num">05</span></div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          tl.to("#ac-kicker", { opacity: 1, duration: 0.3 }, 0.2);
+          tl.fromTo("#ac-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.4);
+          tl.to("#ac-local", { opacity: 1, duration: 0.5 }, 1.0); tl.fromTo("#ac-local", { y: 30 }, { y: 0, duration: 0.5, ease: "power3.out" }, 1.0);
+          tl.to("#ac-link", { opacity: 1, duration: 0.4 }, 1.7);
+          tl.fromTo("#ac-link", { scaleX: 0.4 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 1.7);
+          tl.to("#ac-cloud", { opacity: 1, duration: 0.5 }, 2.1); tl.fromTo("#ac-cloud", { y: 30 }, { y: 0, duration: 0.5, ease: "power3.out" }, 2.1);
+          tl.to("#ac-foot", { opacity: 1, duration: 0.3 }, 2.8);
+          tl.to("#ac-link", { x: 10, duration: 4, yoyo: true, repeat: 2, ease: "sine.inOut" }, 3.2);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["architecture"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+
+    <!-- 6 · AI SAFETY -->
+    <div data-hf-id="hf-bk3o" id="scene-ai-safety" data-composition-id="ai-safety" data-start="60" data-duration="12" data-width="1920" data-height="1080" data-label="AI safety" data-track-kind="graphics">
+      <div data-hf-id="hf-y2u8" class="stage">
+        <div data-hf-id="hf-rer1" id="as-kicker" class="kicker" style="opacity:0;">Trust & safety</div>
+        <div data-hf-id="hf-yc3q" id="as-title" class="h-title" style="font-size:72px; margin-top:16px; max-width:1500px; opacity:0;">AI that protects, not preaches.</div>
+        <div data-hf-id="hf-5dj6" style="display:flex; gap:28px; margin-top:56px;">
+          <div data-hf-id="hf-qt66" class="clay deep" id="as-a" style="flex:1; padding:40px; opacity:0; align-self:stretch;">
+            <div data-hf-id="hf-s83o" style="font-size:30px; font-weight:800; color:var(--coral);">Crisis-first</div>
+            <div data-hf-id="hf-kj61" style="font-size:28px; color:var(--ink-2); margin-top:14px; line-height:1.45;">The crisis detector runs <b data-hf-id="hf-ehn8" style="color:var(--ink)">before</b> any reply. Worrying language surfaces an SOS card with helplines — it can’t be bypassed or made model-dependent.</div>
+          </div>
+          <div data-hf-id="hf-63jn" class="clay deep" id="as-b" style="flex:1; padding:40px; opacity:0; align-self:stretch;">
+            <div data-hf-id="hf-adpr" style="font-size:30px; font-weight:800; color:var(--teal);">Explainable risk</div>
+            <div data-hf-id="hf-rxbe" style="font-size:28px; color:var(--ink-2); margin-top:14px; line-height:1.45;">Relapse-risk nudges are rule-based, from the user’s own trackers. Every score says <i data-hf-id="hf-qpie">why</i> — no black box.</div>
+          </div>
+          <div data-hf-id="hf-2frg" class="clay deep" id="as-c" style="flex:1; padding:40px; opacity:0; align-self:stretch;">
+            <div data-hf-id="hf-irkm" style="font-size:30px; font-weight:800; color:var(--green);">Private by design</div>
+            <div data-hf-id="hf-8vbl" style="font-size:28px; color:var(--ink-2); margin-top:14px; line-height:1.45;">No accounts, no cloud, no telemetry. Health data never leaves the device. Non-clinical: we defer to professionals.</div>
+          </div>
+        </div>
+      </div>
+      <div data-hf-id="hf-lxrx" class="slide-foot" id="as-foot" style="opacity:0;"><span data-hf-id="hf-vlzd"><span data-hf-id="hf-0xk6" class="dot"></span>AI safety & privacy</span><span data-hf-id="hf-d6sh" class="num">06</span></div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          tl.to("#as-kicker", { opacity: 1, duration: 0.3 }, 0.2);
+          tl.fromTo("#as-title", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 0.4);
+          tl.fromTo("#as-a", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.1);
+          tl.fromTo("#as-b", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.45);
+          tl.fromTo("#as-c", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.8);
+          tl.to("#as-foot", { opacity: 1, duration: 0.3 }, 2.5);
+          tl.to("#as-a", { y: -10, duration: 8, ease: "sine.inOut" }, 2.8);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["ai-safety"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+
+    <!-- 7 · IMPACT -->
+    <div data-hf-id="hf-l2x8" id="scene-impact" data-composition-id="impact" data-start="72" data-duration="12" data-width="1920" data-height="1080" data-label="Impact" data-track-kind="graphics">
+      <div data-hf-id="hf-dc0a" class="stage" style="justify-content:center;">
+        <div data-hf-id="hf-c9hv" id="im-kicker" class="kicker" style="opacity:0;">Made for India & Uttarakhand</div>
+        <div data-hf-id="hf-qxoz" id="im-title" class="h-title" style="font-size:96px; max-width:1400px; margin-top:22px; opacity:0;">
+          Support that fits in your pocket — <span data-hf-id="hf-2vql" style="color:var(--teal);">even without internet.</span>
+        </div>
+        <div data-hf-id="hf-1mpt" id="im-row" style="display:flex; gap:26px; margin-top:52px;">
+          <div data-hf-id="hf-g77v" class="clay" id="im-1" style="flex:1; padding:38px; opacity:0;">
+            <div data-hf-id="hf-tydx" style="font-size:54px; font-weight:800; color:var(--teal);">15 Dec</div>
+            <div data-hf-id="hf-8ugk" style="font-size:28px; color:var(--ink-2); margin-top:12px;">Institute round — full offline demo on a real phone.</div>
+          </div>
+          <div data-hf-id="hf-lo9m" class="clay" id="im-2" style="flex:1; padding:38px; opacity:0;">
+            <div data-hf-id="hf-15xo" style="font-size:54px; font-weight:800; color:var(--amber);">3 audiences</div>
+            <div data-hf-id="hf-uroc" style="font-size:28px; color:var(--ink-2); margin-top:12px;">Prevention, treatment and recovery in one app.</div>
+          </div>
+          <div data-hf-id="hf-x53h" class="clay" id="im-3" style="flex:1; padding:38px; opacity:0;">
+            <div data-hf-id="hf-i83a" style="font-size:54px; font-weight:800; color:var(--coral);">0 data sent</div>
+            <div data-hf-id="hf-nbl7" style="font-size:28px; color:var(--ink-2); margin-top:12px;">Privacy-first, from day one.</div>
+          </div>
+        </div>
+        <div data-hf-id="hf-qkmj" id="im-close" class="tag-row" style="margin-top:44px; opacity:0;">
+          <div data-hf-id="hf-i4nd" class="tag amber" style="font-size:32px; padding:16px 32px;">Nasha Mukti, ek kadam</div>
+        </div>
+      </div>
+      <div data-hf-id="hf-vj8n" class="slide-foot" id="im-foot" style="opacity:0;"><span data-hf-id="hf-iqln"><span data-hf-id="hf-1bv7" class="dot"></span>Impact & roadmap · IIIT Vadodara</span><span data-hf-id="hf-dl3i" class="num">07</span></div>
+      <script>
+        (function () {
+          var tl = gsap.timeline({ paused: true });
+          tl.to("#im-kicker", { opacity: 1, duration: 0.3 }, 0.2);
+          tl.fromTo("#im-title", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.4);
+          tl.fromTo("#im-1", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.2);
+          tl.fromTo("#im-2", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.55);
+          tl.fromTo("#im-3", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 1.9);
+          tl.to("#im-close", { opacity: 1, duration: 0.5 }, 2.7);
+          tl.fromTo("#im-close .tag", { scale: 0.9 }, { scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 2.7);
+          tl.to("#im-foot", { opacity: 1, duration: 0.3 }, 3.1);
+          tl.to("#im-row", { y: -12, duration: 8, ease: "sine.inOut" }, 3.4);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["impact"] = tl;
+          tl.seek(0);
+        })();
+      </script>
+    </div>
+
+    <!-- ============ SLIDESHOW ISLAND ============ -->
+    <script type="application/hyperframes-slideshow+json">
+      {
+        "slides": [
+          { "sceneId": "cover", "notes": "Land on the name and the offline promise. This is the belonging app." },
+          { "sceneId": "problem", "notes": "The gap: help is online, English-first and clinical. One point per card." },
+          { "sceneId": "solution", "notes": "One app, three audiences: Prevent, Assess, Recover." },
+          { "sceneId": "demo", "notes": "The 5-tap journey shown on a phone, in airplane mode." },
+          { "sceneId": "architecture", "notes": "Local SQLite is source of truth; network is enhancement-only." },
+          { "sceneId": "ai-safety", "notes": "Crisis detector runs first, explainable risk, nothing leaves the device." },
+          { "sceneId": "impact", "notes": "Made for India and Uttarakhand. Close on the tagline." }
+        ]
+      }
+    </script>
+  </body>
+</html>

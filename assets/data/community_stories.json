@@ -1,0 +1,54 @@
+{
+  "stories": [
+    {
+      "id": "story_arjun_180",
+      "title": "Six months ago I could not look at myself in the mirror",
+      "content": "I started using at nineteen, mostly to fit in. For years I told myself I could stop whenever I wanted. The first week without it was the hardest thing I have ever done - I could not sleep, could not sit still, could not stop sweating.\n\nWhat helped was small and boring: I told one person the truth, I went to a counsellor at the district de-addiction centre, and I wrote down every single day I stayed clean. Some days the only thing I wrote was a number. That was enough.\n\nSix months in, I still get cravings, usually around 7 pm on Fridays. I have a plan for that hour now - I walk, I call my brother, I do not keep money in my wallet on Fridays. I am not cured. I am just further along than I was.",
+      "author_alias": "Arjun",
+      "clean_days": 187,
+      "category": "earlyRecovery",
+      "locale": "en",
+      "created_at": "2026-11-18T09:30:00Z"
+    },
+    {
+      "id": "story_meena_family",
+      "title": "I was the sister who stopped answering the phone",
+      "content": "Nobody talks about what it does to the family. For four years I screened every call because I was afraid it was about him again. I stopped going out. I stopped sleeping properly. I was not the one using, but I was sick too.\n\nThe turning point was a family counselling session. The counsellor said something I still think about: 'You cannot pour from an empty glass, and love is not the same as rescuing.' I learned to say no to money requests. I learned to say yes to my own life.\n\nHe is in recovery now, and so am I. We are both still learning what a normal relationship looks like.",
+      "author_alias": "Meena",
+      "clean_days": 420,
+      "category": "familySupport",
+      "locale": "en",
+      "created_at": "2026-10-02T14:15:00Z"
+    },
+    {
+      "id": "story_sunil_three_years",
+      "title": "Three years, and the thing that finally worked",
+      "content": "I tried quitting eleven times. Every time I made it about willpower, and every time willpower ran out.\n\nThe twelfth time I did three things differently. I changed my phone number. I stopped meeting the two friends I always used with. And I accepted that I needed medical help for the withdrawal, which is not weakness - it is how the body works.\n\nThree years later what I remember most is not the craving. It is the ordinary things I got back: waking up without a headache, my daughter letting me hold her hand, a salary that stays in my account.",
+      "author_alias": "Sunil",
+      "clean_days": 1100,
+      "category": "longTerm",
+      "locale": "en",
+      "created_at": "2026-09-12T08:00:00Z"
+    },
+    {
+      "id": "story_priya_first_month",
+      "title": "पहला महीना सबसे मुश्किल था",
+      "content": "मैंने पहली बार तब छोड़ने की ठानी जब मेरी नौकरी जाने लगी। पहले हफ़्ते में मुझे लगा कि मैं पागल हो जाऊँगी - नींद नहीं आती थी, हाथ काँपते थे, बात-बात पर गुस्सा आता था।\n\nमैंने जिला नशा मुक्ति केंद्र में डॉक्टर से मिला। उन्होंने कहा कि यह शरीर की प्रतिक्रिया है, मेरी कमज़ोरी नहीं। यह सुनकर बहुत हल्का लगा।\n\nआज चालीस दिन हो गए हैं। हर दिन एक जैसा नहीं होता, लेकिन अब मुझे पता है कि तीव्र इच्छा कुछ मिनटों में अपने आप कम हो जाती है। मैं बस उन मिनटों में कुछ और करने की कोशिश करती हूँ।",
+      "author_alias": "प्रिया",
+      "clean_days": 40,
+      "category": "earlyRecovery",
+      "locale": "hi",
+      "created_at": "2026-11-28T11:45:00Z"
+    },
+    {
+      "id": "story_ramesh_father",
+      "title": "एक पिता की डायरी",
+      "content": "मेरा बेटा अब ठीक है, लेकिन उन दो सालों में मैंने जो सीखा वह किसी किताब में नहीं मिलता।\n\nमैंने उसे डाँटकर ठीक करने की कोशिश की, पैसे देकर, शर्मिंदा करके, रिश्तेदारों से छिपाकर। कुछ काम नहीं आया। जिस दिन मैंने पहली बार बिना गुस्सा किए उससे पूछा कि वह कैसा है, उस दिन कुछ बदला।\n\nआज मैं कहना चाहता हूँ - माता-पिता को भी मदद चाहिए। अकेले सब कुछ सहना बहादुरी नहीं है।",
+      "author_alias": "रमेश",
+      "clean_days": 730,
+      "category": "familySupport",
+      "locale": "hi",
+      "created_at": "2026-08-20T16:30:00Z"
+    }
+  ]
+}

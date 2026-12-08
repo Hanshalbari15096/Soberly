@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "locales": ["en", "hi"],
+  "intents": {
+    "craving_urge": {
+      "en": [
+        "That urge feels intense right now — you're noticing it, which is already a win. Want to try the 60-second breathing exercise?",
+        "Cravings are like waves: they peak and crash. You don't have to fight it, just ride it out. I'm here with you.",
+        "The urge will pass. In the meantime, what's one small thing you can do right now — sip water, stretch, text a friend?",
+        "You've handled cravings before. What worked last time? Let's use that playbook."
+      ],
+      "hi": [
+        "यह लालसा अभी तेज़ लग रही है — आपने इसे देखा, यह अपने आप में एक जीत है। 60-सेकंड का श्वास व्यायाम आज़माएँ?",
+        "लालसा लहरों की तरह है: उठती है और गिरती भी है। आपको इससे लड़ने की ज़रूरत नहीं, बस इसे पार करें। मैं आपके साथ हूँ।",
+        "यह लालसा गुज़र जाएगी। तब तक एक छोटा सा काम करें — पानी पिएँ, खिंचाव लें, किसी दोस्त को संदेश भेजें।",
+        "आपने पहले भी लालसा को संभाला है। पिछली बार क्या काम आया था? वही तरीका फिर आज़माते हैं।"
+      ]
+    },
+    "relapse_guilt": {
+      "en": [
+        "A slip doesn't erase your progress. One moment doesn't define your journey. What matters is what you do next.",
+        "Guilt is heavy, but it's not a useful fuel. Let's put it down and look at what triggered this — so you can plan for next time.",
+        "Recovery isn't a straight line. You're human. Let's reset the clock and keep moving forward."
+      ],
+      "hi": [
+        "एक फिसलन आपकी प्रगति नहीं मिटाती। एक पल आपकी यात्रा तय नहीं करता। मायने यह रखता है कि आप आगे क्या करते हैं।",
+        "अपराध-भार भारी है, पर यह उपयोगी ईंधन नहीं। इसे रख दें और देखें कि क्या ट्रिगर हुआ — ताकि अगली बार आप तैयार रहें।",
+        "रिकवरी सीधी रेखा नहीं है। आप इंसान हैं। चलिए घड़ी को रीसेट करके आगे बढ़ते हैं।"
+      ]
+    },
+    "boredom": {
+      "en": [
+        "Boredom is a sneaky trigger. Your brain wants dopamine — give it a healthy hit: walk, music, a quick game, or learn something for 5 minutes.",
+        "When was the last time you did something just for fun? Not 'productive' — just fun. That's the antidote."
+      ],
+      "hi": [
+        "ऊब एक चालाक ट्रिगर है। आपका दिमाग डोपामाइन चाहता है — इसे एक स्वस्थ डोज़ दें: टहलें, संगीत सुनें, एक त्वरित खेल, या 5 मिनट कुछ नया सीखें।",
+        "आखिरी बार कब आपने कुछ सिर्फ मज़े के लिए किया था? 'उत्पादक' नहीं — बस मज़ा। यही तोड़ है।"
+      ]
+    },
+    "stress": {
+      "en": [
+        "Stress makes the urge louder. Let's lower the volume: 4-7-8 breathing (inhale 4, hold 7, exhale 8) — three rounds right now.",
+        "What's the one thing you can control right now? Do that. The rest can wait."
+      ],
+      "hi": [
+        "तनाव लालसा को तेज़ कर देता है। आवाज़ कम करें: 4-7-8 श्वास (4 सेकंड साँस लें, 7 रोकें, 8 छोड़ें) — अभी तीन चक्र।",
+        "अभी आप कौन सी एक चीज़ नियंत्रित कर सकते हैं? वही करें। बाकी इंतज़ार कर सकती है।"
+      ]
+    },
+    "motivation": {
+      "en": [
+        "You've come this far. That streak? Proof you can do hard things. One more day. You've got this.",
+        "Remember why you started. That reason is still valid. Let it pull you forward today."
+      ],
+      "hi": [
+        "आप यहाँ तक आए हैं। वह सिलसिला? सबूत कि आप कठिन काम कर सकते हैं। बस एक और दिन। आप कर सकते हैं।",
+        "याद रखें आपने क्यों शुरू किया था। वह वजह अब भी सही है। आज उसे आपको आगे खींचने दें।"
+      ]
+    },
+    "check_in": {
+      "en": [
+        "Hey! How's the day treating you? Any cravings, wins, or just vibes?",
+        "Quick check-in: streak intact? Mood? Need anything — breathing, a distraction, or just someone to listen?"
+      ],
+      "hi": [
+        "अरे! दिन कैसा जा रहा है? कोई लालसा, जीत, या बस हाल-चाल?",
+        "त्वरित जाँच: सिलसिला बरकरार? मूड? कुछ चाहिए — श्वास, ध्यान भटकाना, या बस कोई सुनने वाला?"
+      ]
+    }
+  },
+  "fallback": {
+    "en": [
+      "I'm listening. Tell me more — what's on your mind?",
+      "That's interesting. How does that feel right now?",
+      "I'm here with you. What would help most in this moment?"
+    ],
+    "hi": [
+      "मैं सुन रहा हूँ। और बताएँ — मन में क्या है?",
+      "यह दिलचस्प है। अभी कैसा लग रहा है?",
+      "मैं आपके साथ हूँ। इस पल सबसे ज़्यादा क्या मदद करेगा?"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+[
+  {
+    "id": "pledge_1",
+    "alias": "Rahul",
+    "location": "Dehradun, Uttarakhand",
+    "pledge_text": "I pledge to live each day free from alcohol, for my daughter and for myself.",
+    "made_at": 1733328000000
+  },
+  {
+    "id": "pledge_2",
+    "alias": "Anjali",
+    "location": "Rishikesh, Uttarakhand",
+    "pledge_text": "नशा नहीं, जीवन चुनती हूँ। हर साँस कीमती है।",
+    "made_at": 1733241600000
+  },
+  {
+    "id": "pledge_3",
+    "alias": "Vikash",
+    "location": "Haridwar, Uttarakhand",
+    "pledge_text": "Quitting tobacco today. My lungs deserve clean air. 1 day at a time.",
+    "made_at": 1733155200000
+  },
+  {
+    "id": "pledge_4",
+    "alias": "Priya",
+    "location": "Delhi NCR",
+    "pledge_text": "I choose clarity over chaos. No more substances. My future self will thank me.",
+    "made_at": 1733068800000
+  },
+  {
+    "id": "pledge_5",
+    "alias": "Amit",
+    "location": "Chandigarh",
+    "pledge_text": "30 days clean today. The journey continues. Gratitude to everyone who believed in me.",
+    "made_at": 1732982400000
+  },
+  {
+    "id": "pledge_6",
+    "alias": "Sunita",
+    "location": "Nainital, Uttarakhand",
+    "pledge_text": "For my son, for my family — I commit to recovery. One breath at a time.",
+    "made_at": 1732896000000
+  },
+  {
+    "id": "pledge_7",
+    "alias": "Rajesh",
+    "location": "Haldwani, Uttarakhand",
+    "pledge_text": "नशामुक्त जीवन, मेरा अधिकार है। आज से, हर दिन।",
+    "made_at": 1732809600000
+  },
+  {
+    "id": "pledge_8",
+    "alias": "Kavita",
+    "location": "Gurugram, Haryana",
+    "pledge_text": "Breaking the cycle. My children deserve a present parent. Day 1 starts now.",
+    "made_at": 1732723200000
+  },
+  {
+    "id": "pledge_9",
+    "alias": "Mohan",
+    "location": "Ahmedabad, Gujarat",
+    "pledge_text": "Tobacco-free since Diwali. The money saved buys my wife's smile. Worth every craving fought.",
+    "made_at": 1732636800000
+  },
+  {
+    "id": "pledge_10",
+    "alias": "Deepak",
+    "location": "Bengaluru, Karnataka",
+    "pledge_text": "Alcohol-free life is my new normal. The ASSIST test woke me up. Grateful for this app.",
+    "made_at": 1732550400000
+  },
+  {
+    "id": "pledge_11",
+    "alias": "Neha",
+    "location": "Surat, Gujarat",
+    "pledge_text": "I promise myself: no more hiding, no more shame. Recovery is my rebellion.",
+    "made_at": 1732464000000
+  },
+  {
+    "id": "pledge_12",
+    "alias": "Sanjay",
+    "location": "Vadodara, Gujarat",
+    "pledge_text": "From the streets to stability. 4 years clean. If I can do it, you can too. Call 1800-11-0031.",
+    "made_at": 1732377600000
+  },
+  {
+    "id": "pledge_13",
+    "alias": "Lakshmi",
+    "location": "Lucknow, Uttar Pradesh",
+    "pledge_text": "My pledge: honesty with myself, compassion for my struggle, courage for each new day.",
+    "made_at": 1732291200000
+  },
+  {
+    "id": "pledge_14",
+    "alias": "Arjun",
+    "location": "Pune, Maharashtra",
+    "pledge_text": "Cannabis-free and counting. My mind is clearer, my dreams are bigger. Join me?",
+    "made_at": 1732204800000
+  },
+  {
+    "id": "pledge_15",
+    "alias": "Meera",
+    "location": "Mumbai, Maharashtra",
+    "pledge_text": "I choose life. I choose health. I choose freedom from substances. Today and every day.",
+    "made_at": 1732118400000
+  },
+  {
+    "id": "pledge_16",
+    "alias": "Kiran",
+    "location": "Kolkata, West Bengal",
+    "pledge_text": "नशा छोड़ना आसान नहीं, पर नामुमकिन भी नहीं। मेरा संकल्प: एक दिन एक बार।",
+    "made_at": 1732032000000
+  },
+  {
+    "id": "pledge_17",
+    "alias": "Suresh",
+    "location": "Chennai, Tamil Nadu",
+    "pledge_text": "Tele-MANAS 14416 saved me. Now I save myself daily. My pledge: pay it forward.",
+    "made_at": 1731945600000
+  },
+  {
+    "id": "pledge_18",
+    "alias": "Geeta",
+    "location": "Jaipur, Rajasthan",
+    "pledge_text": "6 months nicotine-free! The health timeline in this app kept me motivated. You got this!",
+    "made_at": 1731859200000
+  },
+  {
+    "id": "pledge_19",
+    "alias": "Ravi",
+    "location": "Hyderabad, Telangana",
+    "pledge_text": "Recovery isn't linear. Some days are hard. But I show up for myself anyway. That's my pledge.",
+    "made_at": 1731772800000
+  },
+  {
+    "id": "pledge_20",
+    "alias": "Pooja",
+    "location": "Bhopal, Madhya Pradesh",
+    "pledge_text": "To every woman fighting silently: you are stronger than your addiction. I believe in us.",
+    "made_at": 1731686400000
+  },
+  {
+    "id": "pledge_21",
+    "alias": "Anonymous",
+    "location": "Dehradun, Uttarakhand",
+    "pledge_text": "One day at a time. That's all any of us can do. Today, I choose freedom.",
+    "made_at": 1731600000000
+  },
+  {
+    "id": "pledge_22",
+    "alias": "Anonymous",
+    "location": "Rishikesh, Uttarakhand",
+    "pledge_text": "गंगा मैया की कसम — नशामुक्त जीवन। हर डुबकी एक नई शुरुआत।",
+    "made_at": 1731513600000
+  }
+]

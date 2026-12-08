@@ -1,0 +1,756 @@
+{
+  "@@locale": "en",
+  "appTitle": "Soberly",
+  "appTagline": "Your Path to Freedom",
+  "offlineChip": "Operating 100% Offline ✓",
+  "onlineChip": "Online Mode Active",
+  "langHindi": "हिन्दी",
+  "langEnglish": "English",
+  "selectLanguage": "Choose Your Language",
+  "continueButton": "Continue",
+  "personaTitle": "Who are you here for?",
+  "personaRecovery": "For Myself",
+  "personaRecoverySub": "I want to recover, track my progress, and get daily support",
+  "personaAwareness": "To Learn & Understand",
+  "personaAwarenessSub": "I want information, self-assessment, and awareness",
+  "personaSupporter": "To Help Someone Else",
+  "personaSupporterSub": "I want resources and guidance to support a friend or family member",
+  "privacyTitle": "Your Privacy is Absolute",
+  "privacyBody": "Soberly works completely offline. Your health data, craving logs, questionnaire answers, and chat conversations stay strictly on your phone. Nothing is uploaded to any server.",
+  "privacyAcknowledge": "I Understand & Agree",
+  "tabHome": "Home",
+  "tabTrackers": "Trackers",
+  "tabLibrary": "Library",
+  "tabMitr": "Mitr AI",
+  "mitrTitle": "Mitr AI",
+  "homeGreetingMorning": "Good morning",
+  "homeGreetingAfternoon": "Good afternoon",
+  "homeGreetingEvening": "Good evening",
+  "homeSubtitle": "Every day clean is a victory. You're doing great.",
+  "quickActions": "Quick Actions",
+  "dailyTip": "Quote of the Day",
+  "dailyTipBody": "One day at a time, every clean choice builds the life you deserve.",
+  "mitrTalkTitle": "Talk to Mitr",
+  "mitrTalkSubtitle": "Your AI companion for cravings, motivation & coping",
+  "mitrIntroBody": "Your AI companion for cravings, motivation & coping. Works offline — no judgment, just support.",
+  "mitrSuggestionCraving": "I have a craving",
+  "mitrSuggestionMotivation": "I need motivation",
+  "mitrSuggestionCheckIn": "Just checking in",
+  "mitrSuggestionBoredom": "I'm bored",
+  "mitrSuggestionStress": "Stress at work",
+  "streakDays": "{count, plural, =0{Day 0} =1{1 Day} other{{count} Days}}",
+  "streakClean": "Clean Streak",
+  "moneySaved": "₹{amount} Saved",
+  "cigsAvoided": "{count} Cigs Avoided",
+  "moneySavedLabel": "Money Saved",
+  "cigsAvoidedLabel": "Cigarettes Avoided",
+  "sosEmergencyTitle": "Emergency Support (24x7)",
+  "sosMosje": "National Drug De-addiction Helpline",
+  "sosTeleManas": "Tele-MANAS Mental Health Helpline",
+  "sosCallNow": "Call Now",
+  "pledgeTitle": "Digital Pledge",
+  "pledgeSubtitle": "Anonymous commitments. Share yours, inspire others.",
+  "takePledge": "Take the Pledge",
+  "shareCertificate": "Share Certificate",
+  "logCraving": "Log Craving",
+  "cravingsToday": "Cravings Today",
+  "copingExercise": "60-sec Breathing",
+  "whoAssessTitle": "WHO Standard Self-Assessment",
+  "whoAssistDesc": "ASSIST: Comprehensive substance involvement screening",
+  "whoAuditDesc": "AUDIT: Alcohol use disorders screening",
+  "startAssessment": "Start Assessment",
+  "centresTitle": "Treatment Centres",
+  "centresSubtitle": "Verified government & NGO de-addiction facilities",
+  "filterState": "Filter by State",
+  "communityTitle": "Community Stories",
+  "communityPledgeWall": "Anonymous Pledge Wall",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsAppearance": "Appearance",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsEmergencyContacts": "Emergency Contacts",
+  "settingsEmergencyEmpty": "No contacts yet. Add someone you trust.",
+  "settingsAddContact": "Add contact",
+  "contactName": "Name",
+  "contactPhone": "Phone number",
+  "contactAdded": "Emergency contact added",
+  "settingsData": "Your Data",
+  "settingsDataBody": "Everything you enter stays on this phone. Soberly has no servers to upload to.",
+  "settingsDeleteAll": "Delete all data",
+  "settingsDeleteAllBody": "This permanently deletes your pledge, trackers, cravings, assessments and chats from this phone. It cannot be undone.",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "settingsAbout": "About",
+  "settingsVersion": "Version {version}",
+  "add": "Add",
+  "settingsContactRemove": "Remove",
+  "streakTableTitle": "Last 3 months",
+  "streakLegendClean": "No smoke",
+  "streakLegendSmoke": "Smoked",
+  "streakTableHint": "Tap a recent day to mark it. Green means you stayed clean.",
+  "streakMarkWindow": "You can mark today or the last 7 days.",
+  "streakMarkedSmoke": "Marked as a smoking day.",
+  "streakMarkedClean": "Marked as a clean day.",
+  "homeDaysClean": "Days Clean",
+  "homeStreakLabel": "Streak",
+  "homeManageTitle": "Care & Support",
+  "riskCheck": "Relapse Risk",
+  "dayOneTitle": "Daily Journey",
+  "dayOneSubtitle": "Watch the fog lift as your streak grows.",
+  "pushupTitle": "10 Push-ups",
+  "pushupSubtitle": "A 60-second craving crusher. {count} done today.",
+  "@pushupSubtitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pushupCta": "Do 10 now",
+  "pushupDone": "Nice. {count} push-ups today.",
+  "@pushupDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pressBackToExit": "Press back again to exit",
+  "communityScreenTitle": "Community",
+  "communityTabStories": "Stories",
+  "communityTabWisdom": "Peer Wisdom",
+  "communityTabPledges": "Pledge Wall",
+  "communityStoriesHeading": "Recovery Journey Stories",
+  "communityStoriesSubtitle": "Real stories from people walking the path. You are not alone.",
+  "wisdomHeading": "Peer Wisdom",
+  "wisdomSubtitle": "Bite-sized insights from the community. Tap to read more.",
+  "pledgeHeading": "Anonymous Pledge Wall",
+  "addPledge": "Add Pledge",
+  "readMinutes": "{count} min read",
+  "@readMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "allStories": "All stories",
+  "allTopics": "All topics",
+  "emptyStoriesTitle": "No stories yet",
+  "emptyStoriesSubtitle": "Be the first to share your journey.",
+  "emptyWisdomTitle": "No wisdom yet",
+  "emptyWisdomSubtitle": "Wisdom shared by the community will appear here.",
+  "emptyPledgesTitle": "No pledges yet",
+  "emptyPledgesSubtitle": "Be the first to make a commitment.",
+  "loadErrorTitle": "Unable to load",
+  "loadErrorSubtitle": "Please try again in a moment.",
+  "libraryTitle": "Offline Library",
+  "filterAll": "All",
+  "filterAudio": "Audio",
+  "filterVideo": "Video",
+  "downloaded": "Downloaded",
+  "saveOffline": "Save offline",
+  "savedOffline": "Saved for offline use.",
+  "libraryEmptyTitle": "Nothing here yet",
+  "libraryEmptySubtitle": "Bundled guides and audio appear here.",
+  "libraryOfflineBody": "This resource is bundled with the app, so it works without a connection.",
+  "shareLabel": "Share",
+  "playLabel": "Play",
+  "mitrTypeMessage": "Type a message...",
+  "mitrSend": "Send",
+  "mitrThinking": "Mitr is thinking",
+  "mitrStatusOffline": "Offline companion",
+  "mitrStatusOnline": "Online",
+  "crisisDetected": "Crisis detected",
+  "crisisInlineBody": "Mitr detected concerning language. You're not alone — help is here.",
+  "crisisSupport": "Crisis support",
+  "mitrSuggestionHeading": "Try one of these",
+  "trackerRecovery": "Recovery",
+  "trackerNicotine": "Nicotine",
+  "trackerToday": "Today",
+  "trackerWeek": "Week",
+  "trackerHealth": "Health",
+  "quickAddTitle": "Quick Add",
+  "quickAddHint": "Tap to log 1 {unit} avoided",
+  "@quickAddHint": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "quickAddProduct": "Quick Add ({product})",
+  "@quickAddProduct": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "avoidedToday": "Avoided Today",
+  "savedToday": "Saved",
+  "logProduct": "Log {product}",
+  "@logProduct": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "productLabel": "Product",
+  "unitsLabel": "Units",
+  "logAction": "Log",
+  "todaysLogs": "Today's Logs",
+  "noLogsToday": "No logs yet today",
+  "noLogsHint": "Tap Log to add your first entry",
+  "totalAvoided": "Total Avoided",
+  "entriesLabel": "Entries",
+  "weeklyTrend": "Weekly Trend",
+  "byProduct": "By Product",
+  "yourRecovery": "Your Recovery",
+  "healthProgress": "Recovery progress",
+  "daysSmokeFree": "{count, plural, =1{1 day smoke-free} other{{count} days smoke-free}}",
+  "@daysSmokeFree": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextMilestone": "Next: {title}",
+  "@nextMilestone": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "milestones": "Milestones",
+  "whoTimelineNote": "Based on WHO tobacco quit timeline",
+  "reachedBadge": "REACHED",
+  "inDuration": "In {duration}",
+  "@inDuration": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "errorStats": "Could not load stats",
+  "errorLogs": "Could not load logs",
+  "errorChart": "Could not load chart",
+  "couldNotSaveLog": "Could not save log: {error}",
+  "@couldNotSaveLog": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "unitsAvoidedToast": "{count} {unit} avoided",
+  "@unitsAvoidedToast": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "productCigarette": "Cigarette",
+  "productVape": "Vape",
+  "productPouch": "Pouch",
+  "productsCigarettes": "Cigarettes",
+  "productsVape": "Vape",
+  "productsPouches": "Pouches",
+  "unitSticks": "sticks",
+  "unitPuffs": "puffs",
+  "unitPouches": "pouches",
+  "milestone20mTitle": "20 minutes",
+  "milestone20mDesc": "Heart rate and blood pressure drop to normal",
+  "milestone8hTitle": "8 hours",
+  "milestone8hDesc": "Carbon monoxide level in blood drops to normal",
+  "milestone24hTitle": "24 hours",
+  "milestone24hDesc": "Risk of heart attack begins to drop",
+  "milestone48hTitle": "48 hours",
+  "milestone48hDesc": "Nerve endings start regrowing; smell and taste improve",
+  "milestone72hTitle": "72 hours",
+  "milestone72hDesc": "Bronchial tubes relax; breathing becomes easier",
+  "milestone2wTitle": "2 weeks",
+  "milestone2wDesc": "Circulation improves; walking becomes easier",
+  "milestone1mTitle": "1 month",
+  "milestone1mDesc": "Lung function improves; coughing and shortness of breath decrease",
+  "milestone1yTitle": "1 year",
+  "milestone1yDesc": "Risk of coronary heart disease is half that of a smoker",
+  "sosShort": "SOS",
+  "addOneProduct": "+1 {product}",
+  "@addOneProduct": {
+    "placeholders": {
+      "product": {
+        "type": "String"
+      }
+    }
+  },
+  "statsTitle": "Stats",
+  "weeklyChart": "Weekly Chart",
+  "completedLabel": "Completed",
+  "inProgressLabel": "In progress",
+  "lockedLabel": "Locked",
+  "minsShort": "mins",
+  "hrsShort": "hrs",
+  "daysCleanLabel": "{count, plural, =1{Day Clean} other{Days Clean}}",
+  "@daysCleanLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "backLabel": "Back",
+  "closeLabel": "Close",
+  "nextLabel": "Next",
+  "previousLabel": "Previous",
+  "submitLabel": "Submit",
+  "skipLabel": "Skip",
+  "okLabel": "OK",
+  "doneLabel": "Done",
+  "skipToHome": "Skip to Home",
+  "themeSystem": "System",
+  "decreaseUnits": "Decrease units",
+  "increaseUnits": "Increase units",
+  "mitrMoreOptions": "More options",
+  "mitrClearCrisis": "Clear crisis alert",
+  "mitrOpenSos": "Emergency SOS",
+  "sosReassurance": "You are not alone. Help is available right now.",
+  "sosStrengthFooter": "Seeking help is a sign of strength, not weakness.",
+  "sosEmergencyContactsTitle": "Emergency Contacts",
+  "sosAddTrustedHint": "Add someone you trust for one-tap calling.",
+  "sosAddContactButton": "Add contact",
+  "dialFallback": "Dial {number} from your phone app.",
+  "@dialFallback": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "crisisModalTitle": "You're Not Alone",
+  "crisisModalBody": "Mitr detected that you might be in crisis. Please reach out right now — help is available 24/7.",
+  "crisisAddContactHint": "Add a trusted contact so you can reach them with one tap.",
+  "crisisAddContactButton": "Add Emergency Contact",
+  "nationalEmergency": "National Emergency",
+  "nationalEmergencySub": "Police / Ambulance / Fire",
+  "backToChat": "Back to Chat",
+  "noCentresFound": "No centres found",
+  "allStates": "All",
+  "callButton": "Call",
+  "directionsButton": "Directions",
+  "questionOf": "Question {current} of {total}",
+  "@questionOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "scoreLabel": "Score",
+  "whatThisMeans": "What this means",
+  "assessmentDisclaimer": "This is a self-screening tool, not a medical diagnosis. Please consult a healthcare professional or call SOS for guidance.",
+  "findCentres": "Find Treatment Centres",
+  "cravingStrengthTitle": "How strong is it right now?",
+  "cravingMild": "Mild",
+  "cravingSevere": "Severe",
+  "cravingTriggerTitle": "What triggered it?",
+  "cravingMoodTitle": "How are you feeling?",
+  "cravingLoggedCount": "Cravings logged today: {count}",
+  "@cravingLoggedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "triggerStress": "Stress",
+  "triggerBoredom": "Boredom",
+  "triggerSadness": "Sadness",
+  "triggerAnger": "Anger",
+  "triggerSocial": "Social",
+  "triggerAlcohol": "Alcohol",
+  "triggerSmoke": "Smoke",
+  "triggerHabit": "Habit",
+  "moodVerySad": "Very sad",
+  "moodSad": "Sad",
+  "moodNeutral": "Neutral",
+  "moodHappy": "Good",
+  "moodVeryHappy": "Very good",
+  "breatheIn": "Breathe in…",
+  "breatheOut": "Breathe out…",
+  "wellDone": "Well done!",
+  "urgeSurfing": "Urge surfing",
+  "urgeSurfingDesc": "Ride the wave. Urges pass like a wave — they peak and fall. Stay with the breath; the urge will lose its grip.",
+  "breatheAgain": "Breathe Again",
+  "stillStrugglingMitr": "Still struggling? Talk to Mitr",
+  "riskFactors": "Risk Factors",
+  "riskScoreLabel": "Risk Score: {percent}%",
+  "@riskScoreLabel": {
+    "placeholders": {
+      "percent": { "type": "int" }
+    }
+  },
+  "riskLowTitle": "Your risk is low",
+  "riskLowSubtitle": "Keep up the great work! Continue your daily check-ins and healthy habits.",
+  "tapForDetails": "Tap to learn more about this risk factor",
+  "breathingShort": "Breathing",
+  "assessmentShort": "Assessment",
+  "unableToLoadRisk": "Unable to load risk assessment",
+  "quoteOfDayTitle": "Quote of the Day",
+  "cravingTrendTitle": "Craving Trend",
+  "cravingTrendSubtitle": "Average intensity · last 7 days",
+  "cravingTrendEmptyHint": "Log a craving above to see your 7-day trend.",
+  "cravingEntriesWeek": "{count, plural, =0{No logs this week} =1{1 log this week} other{{count} logs this week}}",
+  "@cravingEntriesWeek": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "intakeAddictionHint": "Select one or more habits or add your own.",
+  "intakeHobbyHint": "Pick or add hobbies you enjoy instead.",
+  "intakeAddCustomAddiction": "Add another habit...",
+  "intakeAddCustomHobby": "Add a hobby...",
+  "intakeAddButton": "Add",
+  "intakeSelectedCount": "{count, plural, =0{None selected} =1{1 selected} other{{count} selected}}",
+  "@intakeSelectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "actionPlanTitle": "Action Plan",
+  "actionPlanSubtitle": "Small, specific steps for today — and a plan for the moments that trip you up.",
+  "actionPlanGoals": "Today's goals",
+  "actionPlanRules": "If–then rules",
+  "actionPlanClinician": "Clinician-supported plan",
+  "actionPlanMilestones": "Milestones",
+  "actionPlanEmptyGoals": "No goals yet. Add one small step you can finish today.",
+  "actionPlanEmptyRules": "An if–then rule decides ahead of time what you will do when a trigger shows up.",
+  "actionPlanEmptyClinician": "Nothing from a clinician yet. Add their instructions here so they stay in one place.",
+  "actionPlanEmptyMilestones": "No milestones yet.",
+  "actionPlanAddGoal": "Add a goal",
+  "actionPlanAddRule": "Add a rule",
+  "actionPlanAddClinicianItem": "Add plan item",
+  "actionPlanItemLabel": "Step",
+  "planKindGoal": "Goal",
+  "planKindMedication": "Medication",
+  "planKindSession": "Appointment",
+  "planKindFollowUp": "Follow-up",
+  "actionPlanGoalHint": "e.g. Walk for 10 minutes after dinner",
+  "actionPlanTriggerLabel": "If…",
+  "actionPlanTriggerHint": "e.g. I get bored after work",
+  "actionPlanResponseLabel": "…then I will",
+  "actionPlanResponseHint": "e.g. Call a friend and step outside",
+  "actionPlanClinicianName": "Clinician or centre (optional)",
+  "actionPlanDetailHint": "Notes (optional)",
+  "actionPlanSave": "Save",
+  "actionPlanProgress": "{done} of {total} done",
+  "@actionPlanProgress": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "actionPlanMarkDone": "Mark done",
+  "actionPlanMarkUndone": "Move back to open",
+  "actionPlanDelete": "Delete",
+  "actionPlanLinkedPledge": "Your pledge",
+  "actionPlanNoPledge": "Take the pledge to link it here.",
+  "actionPlanPledgeDate": "Taken on {date}",
+  "@actionPlanPledgeDate": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "actionPlanNonClinical": "This plan records your own decisions. Your clinician's instructions always take priority, and this app does not give medical advice.",
+  "actionPlanAdded": "Added to your action plan",
+  "actionPlanDeleted": "Removed",
+  "actionPlanTodayCount": "{count} open",
+  "@actionPlanTodayCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "journalTitle": "Journal",
+  "journalSubtitle": "Mood check-ins and notes, stored on this phone only.",
+  "journalNewEntry": "New entry",
+  "journalMoodToday": "How are you feeling today?",
+  "journalTitleHint": "Title (optional)",
+  "journalBodyHint": "What happened? What helped?",
+  "journalTagsLabel": "Tags",
+  "journalSave": "Save entry",
+  "journalSaved": "Entry saved",
+  "journalDeleted": "Entry deleted",
+  "journalEmptyTitle": "Nothing written yet",
+  "journalEmptyBody": "One line a day is enough. Entries never leave this phone.",
+  "journalDeleteConfirm": "Delete this entry?",
+  "journalTodayMood": "Today's mood",
+  "journalCheckInCta": "Log today's mood",
+  "journalStreak": "{count, plural, =0{No check-ins yet} =1{1 day in a row} other{{count} days in a row}}",
+  "@journalStreak": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "journalRecent": "Recent entries",
+  "journalNoMoodYet": "Not logged today",
+  "moodTrendTitle": "Mood trend",
+  "moodTrendSubtitle": "Last 30 days",
+
+  "insightsTitle": "Weekly insight",
+  "insightsMoodAvg": "Your mood averaged {score} out of 5 across {count} check-ins.",
+  "@insightsMoodAvg": {
+    "placeholders": {
+      "score": { "type": "String" },
+      "count": { "type": "int" }
+    }
+  },
+  "insightsMoodNone": "No mood check-ins this week — even one starts a trend.",
+  "insightsCravings": "You logged {count} cravings this week.",
+  "@insightsCravings": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "insightsCravingsNone": "No cravings logged this week.",
+  "insightsCoping": "You completed {count} coping sessions.",
+  "@insightsCoping": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "insightsJournalDays": "You checked in on {count} of the last 7 days.",
+  "@insightsJournalDays": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "insightsSteady": "Steady weeks like this are how recovery gets boring — in the best way.",
+  "insightsRough": "A harder week is information, not failure. Pick one small action for tomorrow.",
+  "insightsWeekOf": "This week",
+  "insightsCompareUp": "Up from {score} last week.",
+  "@insightsCompareUp": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
+  "insightsCompareDown": "Down from {score} last week.",
+  "@insightsCompareDown": {
+    "placeholders": {
+      "score": { "type": "String" }
+    }
+  },
+  "insightsCompareSame": "About the same as last week.",
+
+  "chartDays7": "7 days",
+  "chartDays30": "30 days",
+  "chartUnitsTitle": "Units avoided",
+  "chartMoodTitle": "Mood",
+
+  "homeForYou": "For you today",
+  "recRiskHighTitle": "Your signals are elevated",
+  "recRiskHighBody": "Two minutes of slow breathing now does more than a perfect plan later.",
+  "recRiskElevatedTitle": "A rougher patch",
+  "recRiskElevatedBody": "One small action from your plan is enough to change the next hour.",
+  "recTriggerTitle": "Your trigger: {trigger}",
+  "@recTriggerTitle": {
+    "placeholders": {
+      "trigger": { "type": "String" }
+    }
+  },
+  "recTriggerBody": "You have logged this most often lately. Decide now what you will do when it shows up.",
+  "recAwarenessTitle": "Ten minutes of reading",
+  "recAwarenessBody": "Understanding how cravings work makes them easier to spot before they land.",
+  "recSupporterTitle": "Supporting someone",
+  "recSupporterBody": "A short script helps: what to say, what to avoid, and when to bring in a professional.",
+  "recRecoveryTitle": "One choice at a time",
+  "recRecoveryBody": "Day {days} is built the same way as day one: one decision in front of you.",
+  "@recRecoveryBody": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "recBreathe": "Breathe for a minute",
+  "recOpenPlan": "Open my action plan",
+  "recRead": "Read something short",
+  "recJournal": "Check in with my mood",
+  "recLogCraving": "Log a craving",
+  "recCentres": "Find a centre",
+
+  "crisisFindSupport": "Find professional support",
+  "supportTitle": "Support close by",
+  "supportBody": "Saved contacts and de-addiction centres, reachable even offline.",
+
+  "communityForYou": "For you",
+  "communityEveryone": "Everyone",
+
+  "readerTab": "Read",
+  "readerSmaller": "Smaller text",
+  "readerLarger": "Larger text",
+  "readerSummary": "In short",
+  "readerPractice": "Try this now",
+  "readerOfflineNote": "Bundled with the app — readable with no network.",
+  "guidedSession": "Guided session",
+  "guidedStart": "Start session",
+  "guidedPause": "Pause",
+  "guidedResume": "Resume",
+  "guidedRestart": "Restart",
+  "guidedComplete": "Session complete",
+  "guidedOfflineNote": "On-screen guidance, no download needed.",
+  "guidedMinutes": "{count} min",
+  "@guidedMinutes": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+
+  "locatorSearchHint": "Search state, city or centre",
+  "locatorTypeLabel": "Facility type",
+  "locatorTypeGovernment": "Government",
+  "locatorTypePrivate": "Private",
+  "locatorTypeNgo": "NGO",
+  "locatorTypeOther": "Other",
+  "locatorTypeAll": "All types",
+  "locatorNoMaps": "No maps app found. Address: {address}",
+  "locatorVerified": "Verified",
+  "locatorDirectory": "Bundled listing",
+  "locatorNoMatch": "No centres match that search",
+  "locatorNote": "Listings ship inside the app. Call ahead to confirm timings and availability.",
+  "locatorResults": "{count, plural, =0{No centres} =1{1 centre} other{{count} centres}}",
+  "@locatorResults": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "@locatorNoMaps": {
+    "placeholders": {
+      "address": { "type": "String" }
+    }
+  },
+
+  "settingsPrivacy": "Privacy & lock",
+  "settingsPrivacyBody": "Everything is stored on this phone. A PIN keeps the app closed if someone else picks it up.",
+  "settingsLockEnable": "Require a PIN to open Soberly",
+  "settingsLockSetPin": "Set a 4-digit PIN",
+  "settingsLockChangePin": "Change PIN",
+  "settingsLockPinTitle": "Choose a 4-digit PIN",
+  "settingsLockPinConfirm": "Enter it again",
+  "settingsLockPinMismatch": "The two PINs do not match",
+  "settingsLockPinInvalid": "Use exactly 4 digits",
+  "settingsLockPinSaved": "PIN saved",
+  "settingsLockOff": "App lock turned off",
+  "settingsLockUnlockTitle": "Soberly is locked",
+  "settingsLockUnlockBody": "Enter your PIN to continue.",
+  "settingsLockWrongPin": "Wrong PIN. Try again.",
+  "settingsLockUnlock": "Unlock",
+  "settingsLockPinHint": "PIN",
+  "settingsReminders": "Reminders",
+  "settingsRemindersBody": "Scheduled by this device. Nothing is sent to a server, and you can switch them off any time.",
+  "settingsReminderMood": "Daily mood check-in",
+  "settingsReminderJournal": "Evening journal nudge",
+  "settingsReminderTime": "Time",
+  "settingsReminderDenied": "Android blocked notifications — allow them in system settings.",
+  "settingsReminderSaved": "Reminder updated",
+  "settingsWipeIncludes": "Deleting removes journal entries, action plans, craving and tracker logs, saved content and trusted contacts from this phone.",
+
+  "copingHubTitle": "Guided coping",
+  "copingHubSubtitle": "Pick one. Each takes about a minute and works offline.",
+  "copingBreathingTitle": "Slow breathing",
+  "copingBreathingDesc": "Even breathing settles the body first; the mind usually follows.",
+  "copingGroundingTitle": "5-4-3-2-1 grounding",
+  "copingGroundingDesc": "Name what you can see, touch and hear to step out of the urge.",
+  "copingDoneToday": "Done today",
+  "copingTimesToday": "{count, plural, =0{Not yet today} =1{Once today} other{{count} times today}}",
+  "@copingTimesToday": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "copingStart": "Start",
+  "groundingStep1": "Name 5 things you can see",
+  "groundingStep2": "Name 4 things you can touch",
+  "groundingStep3": "Name 3 things you can hear",
+  "groundingStep4": "Name 2 things you can smell",
+  "groundingStep5": "Name 1 thing you can taste",
+  "groundingDone": "You are back in the room",
+  "groundingDoneBody": "The urge may still be there — it is smaller than it was a minute ago.",
+  "groundingNext": "Next",
+  "urgeSurfingTitle": "Urge surfing",
+  "urgeSurfingIntro": "Ride the wave instead of fighting it. Cravings rise, peak and fall.",
+
+  "tabJournal": "Journal",
+  "pledgeAddedToPlan": "Pledge saved and added to your action plan",
+  "menuLabel": "Menu",
+  "drawerSectionReflect": "Reflect & Plan",
+  "drawerSectionSupport": "Support & Tools",
+  "profileTitle": "Profile",
+  "profileSubtitle": "Personal goals, reminders & privacy on this phone.",
+  "profileGoalTitle": "Personal goal",
+  "profileGoalHint": "e.g. Stay smoke-free for my family and health",
+  "profileTargetDays": "Target days",
+  "profileGoalSaved": "Goal saved",
+  "profileFocusHabits": "Habits in focus",
+  "profileHealthyHobbies": "Healthy hobbies",
+  "profileNotifications": "Notification preferences",
+  "profilePrivacySecurity": "Privacy & security",
+  "profileOfflineOnly": "All your records stay strictly on this phone.",
+  "profilePinActive": "App lock PIN active",
+  "profilePinOff": "App lock off",
+  "profileDataManagement": "Account & data management",
+  "profileManageInSettings": "Manage in Settings",
+  "costBenefitTitle": "Cost-Benefit Analysis",
+  "costBenefitSubtitle": "Weigh what staying clean gives you against what slipping costs.",
+  "cbBenefitsClean": "Benefits of staying clean",
+  "cbCostsUsing": "Costs of using or slipping",
+  "cbWhatTempts": "What pulls me back",
+  "cbHealthySwaps": "Healthy swaps that work",
+  "cbAddPrompt": "Add a point...",
+  "progressSectionTitle": "Progress",
+  "progressBestStreak": "Best streak",
+  "progressTotalDays": "Total recovery days",
+  "progressNextMilestone": "Next milestone: {days} days",
+  "@progressNextMilestone": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "progressTimeSaved": "Time / life saved",
+  "progressHoursValue": "{hours} hrs",
+  "@progressHoursValue": {
+    "placeholders": {
+      "hours": { "type": "String" }
+    }
+  },
+  "progressTopTriggers": "Trigger history (7 days)",
+  "progressNoTriggers": "No triggers logged in the last 7 days",
+  "progressRecoveryToolkit": "Recovery toolkit",
+  "todayUrgesBadge": "{count, plural, =0{0 urges today} =1{1 urge logged today} other{{count} urges logged today}}",
+  "@todayUrgesBadge": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "mascotStageCub": "Bear cub",
+  "mascotStageYoung": "Growing bear",
+  "mascotStageStrong": "Strong bear",
+  "mascotSemanticLabel": "Your Soberly bear companion ({stage}), {days, plural, =1{1 day clean} other{{days} days clean}}",
+  "@mascotSemanticLabel": {
+    "placeholders": {
+      "stage": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "filterArticles": "Articles",
+  "readArticleLink": "Read Full Article",
+  "listenAudioLink": "Listen Guided Audio",
+  "watchVideoLink": "Watch Video",
+  "openExternalNote": "Opens verified health or educational resource in browser / player.",
+  "couldNotOpenLink": "Could not open link right now. You can still use the offline summary below."
+}

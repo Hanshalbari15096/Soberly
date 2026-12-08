@@ -1,0 +1,85 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Local env secrets (keep example.env as template only)
+.env
+.env.*
+!.env.example
+!example.env
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# Widget Preview related
+.widget_preview/
+
+# Scratch space: extracted patch copies and their archives
+/_soberly_fixed/
+/*.zip
+
+# Preserved release binaries (rebuild with `flutter build apk --release`)
+/dist/
+
+# Design mockup screenshots (large binaries; kept local)
+/ui-previews/
+
+# Gradle scratch output committed by mistake previously
+/android/build/
+
+# Local agent-tooling state (caches, sessions, mail)
+/.agentsroom/
+
+# Pitch deck dependencies and generated previews
+/pitch-deck/node_modules/
+/pitch-deck/test-results/
+/pitch-deck/.thumbnails/
+.mcp.json
+.agentsroom/handoff-transcript-*.txt
+.agentsroom/handoff-summary-*.md
+.agentsroom/fork-context-*.txt
+.agentsroom/transfer-context-*.txt
+.agentsroom/handoff-context-*.txt
+.agents/mcp_config.json
+.agents/hooks.json
+.agents/agentsroom-hook.cmd
+.agents/mcp.json

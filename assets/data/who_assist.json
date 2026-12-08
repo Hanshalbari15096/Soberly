@@ -1,0 +1,81 @@
+{
+  "id": "who_assist",
+  "title": "WHO ASSIST Self-Assessment",
+  "draft": true,
+  "draftNote": "Demo subset. Full 26-item official WHO ASSIST (2002) text must be verified in hi/en before submission — see Research/who_assist_verification.md.",
+  "scoring": {
+    "bands": [
+      {
+        "min": 0,
+        "max": 4,
+        "label_en": "Low risk",
+        "label_hi": "न्यून जोखिम",
+        "tone": "low"
+      },
+      {
+        "min": 5,
+        "max": 11,
+        "label_en": "Moderate risk",
+        "label_hi": "मध्यम जोखिम",
+        "tone": "moderate"
+      },
+      {
+        "min": 12,
+        "max": 17,
+        "label_en": "High risk",
+        "label_hi": "उच्च जोखिम",
+        "tone": "high"
+      },
+      {
+        "min": 18,
+        "max": 24,
+        "label_en": "Dependence-level use",
+        "label_hi": "निर्भरता स्तरीय उपयोग",
+        "tone": "dependence"
+      }
+    ],
+    "bandNote": "Published WHO ASSIST (2002) risk bands. Guidance is informational, not a diagnosis — this app defers to professionals."
+  },
+  "questions": [
+    {
+      "id": 1,
+      "text_en": "In the past 3 months, how many times did you drink alcohol?",
+      "text_hi": "पिछले 3 महीनों में, आपने कितनी बार शराब पी?"
+    },
+    {
+      "id": 2,
+      "text_en": "How many standard drinks did you typically have on a day when you drank?",
+      "text_hi": "जब आप शराब पीते थे, तो एक दिन में आप सामान्यतः कितने पेग पीते थे?"
+    },
+    {
+      "id": 3,
+      "text_en": "How many times in the past 3 months did you drink 4 (women) / 6 (men) or more drinks on one occasion?",
+      "text_hi": "पिछले 3 महीनों में कितनी बार आपने एक बार में 4 (महिला) / 6 (पुरुष) या अधिक पेग लिए?"
+    },
+    {
+      "id": 4,
+      "text_en": "How many times in the past 3 months did you think you should cut down on alcohol?",
+      "text_hi": "पिछले 3 महीनों में कितनी बार आपने सोचा कि आपको शराब कम करनी चाहिए?"
+    },
+    {
+      "id": 5,
+      "text_en": "How many times in the past 3 months did a family member or friend express concern that you drink too much?",
+      "text_hi": "पिछले 3 महीनों में कितनी बार किसी परिचित ने चिंता जताई कि आप बहुत शराब पीते हैं?"
+    },
+    {
+      "id": 6,
+      "text_en": "How many times in the past 3 months did you have a craving to drink?",
+      "text_hi": "पिछले 3 महीनों में कितनी बार शराब पीने की लालसा हुई?"
+    },
+    {
+      "id": 7,
+      "text_en": "Have you ever used cannabis, nicotine, stimulants, opioids, or other substances in the past 3 months?",
+      "text_hi": "क्या आपने पिछले 3 महीनों में कभी गांजा, सिगरेट, उत्तेजक, ओपियोइड या अन्य पदार्थों का उपयोग किया है?"
+    },
+    {
+      "id": 8,
+      "text_en": "How much do you feel you need to cut down on your substance use in general?",
+      "text_hi": "आप समझते हैं कि आपको अपने पदार्थ उपयोग में कितनी कटौती करनी चाहिए?"
+    }
+  ]
+}
