@@ -87,6 +87,7 @@ class ChatController extends StateNotifier<ChatState> {
     OnlineMitrService? onlineService,
     bool? initialOnlineActive,
     Future<MitrContextSnapshot> Function()? contextReader,
+    this.replyDelay = const Duration(milliseconds: 1500),
   })  : _onlineService = onlineService,
         _contextReader = contextReader,
         super(ChatState(
@@ -102,6 +103,11 @@ class ChatController extends StateNotifier<ChatState> {
   /// Reads the user's own numbers from local storage. Null in tests, which
   /// keeps them from touching the database.
   final Future<MitrContextSnapshot> Function()? _contextReader;
+
+  /// Pause before an offline or local reply appears, so Mitr feels like it is
+  /// taking a moment to read instead of snapping in instantaneously. Crisis
+  /// detection never waits on this.
+  final Duration replyDelay;
 
   /// Local id for the bubble that grows while a reply is streaming in. It is
   /// never persisted; the real row replaces it once the stream finishes.
@@ -236,6 +242,8 @@ class ChatController extends StateNotifier<ChatState> {
 
     final priorMessages = List<ChatMessage>.from(state.messages);
 
+    final startedAt = DateTime.now();
+
     state = state.copyWith(
       activeSessionId: sessionId,
       messages: [...priorMessages, userMessage],
@@ -243,6 +251,8 @@ class ChatController extends StateNotifier<ChatState> {
     );
 
     if (personalReply != null) {
+      await _waitRemainingDelay(startedAt);
+      if (!mounted) return;
       await _saveReply(sessionId: sessionId, reply: personalReply);
       return;
     }
@@ -262,8 +272,19 @@ class ChatController extends StateNotifier<ChatState> {
     }
 
     // 6. Offline engine — the floor that always works, with no network.
+    await _waitRemainingDelay(startedAt);
+    if (!mounted) return;
     final reply = _intentEngine.getReply(intent, locale, turn: turn);
     await _saveReply(sessionId: sessionId, reply: reply, intent: intent);
+  }
+
+  Future<void> _waitRemainingDelay(DateTime startedAt) async {
+    if (replyDelay <= Duration.zero) return;
+    final elapsed = DateTime.now().difference(startedAt);
+    final remaining = replyDelay - elapsed;
+    if (remaining > Duration.zero) {
+      await Future<void>.delayed(remaining);
+    }
   }
 
   Future<MitrContextSnapshot> _readContext() async {

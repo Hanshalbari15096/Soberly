@@ -198,37 +198,58 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
                       builder: (context, ref, _) {
                         return ClayCard(
                           depth: ClayDepth.inset,
-                          padding: const EdgeInsets.all(20),
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Checkbox(
-                                value: privacyAccepted,
-                                onChanged: (value) {
-                                  ref.read(privacyAcceptedProvider.notifier).state = value ?? false;
-                                },
-                                activeColor: ClayTokens.primary,
-                                checkColor: ClayTokens.textOnPrimary,
-                                side: BorderSide(
-                                  color: ClayTokens.clayDark.withValues(alpha: 0.5),
-                                  width: 1.5,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 14,
+                          ),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(12),
+                            onTap: () {
+                              ref.read(privacyAcceptedProvider.notifier).state =
+                                  !privacyAccepted;
+                            },
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Checkbox(
+                                  value: privacyAccepted,
+                                  onChanged: (value) {
+                                    ref
+                                        .read(privacyAcceptedProvider.notifier)
+                                        .state = value ?? false;
+                                  },
+                                  activeColor: ClayTokens.primary,
+                                  checkColor: ClayTokens.textOnPrimary,
+                                  visualDensity: VisualDensity.compact,
+                                  side: BorderSide(
+                                    color: ClayTokens.clayDark
+                                        .withValues(alpha: 0.5),
+                                    width: 1.5,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(6),
+                                  ),
+                                  materialTapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
                                 ),
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(6),
-                                ),
-                                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              ),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  l10n.privacyAcknowledge,
-                                  style: theme.textTheme.titleMedium?.copyWith(
-                                    fontWeight: FontWeight.w600,
-                                    color: theme.colorScheme.onSurface,
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: Alignment.centerLeft,
+                                    child: Text(
+                                      l10n.privacyAcknowledge,
+                                      maxLines: 1,
+                                      style: theme.textTheme.titleSmall
+                                          ?.copyWith(
+                                        fontWeight: FontWeight.w600,
+                                        color: theme.colorScheme.onSurface,
+                                      ),
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         );
                       },

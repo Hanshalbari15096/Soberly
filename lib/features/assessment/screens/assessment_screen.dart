@@ -22,6 +22,7 @@ class AssessmentScreen extends ConsumerStatefulWidget {
 class _AssessmentScreenState extends ConsumerState<AssessmentScreen> {
   final PageController _pageController = PageController();
   int _currentPage = 0;
+  bool _advancing = false;
   Map<String, dynamic> _assist = {};
   List<dynamic> _questions = [];
 
@@ -55,14 +56,33 @@ class _AssessmentScreenState extends ConsumerState<AssessmentScreen> {
     super.dispose();
   }
 
-  void _next() {
+  Future<void> _selectAnswer(int questionId, int value, int pageIndex) async {
+    if (_advancing || _currentPage != pageIndex) return;
+    setState(() {
+      _answers[questionId] = value;
+      _advancing = true;
+    });
+    // Brief visual beat so the user sees their chosen option highlight before
+    // sliding to the next question (or submitting on the final one).
+    await Future<void>.delayed(const Duration(milliseconds: 150));
+    if (!mounted) return;
+    try {
+      await _next();
+    } finally {
+      if (mounted) {
+        setState(() => _advancing = false);
+      }
+    }
+  }
+
+  Future<void> _next() async {
     if (_currentPage < _questions.length - 1) {
-      _pageController.nextPage(
+      await _pageController.nextPage(
         duration: const Duration(milliseconds: 250),
         curve: Curves.easeOut,
       );
     } else {
-      _submit();
+      await _submit();
     }
   }
 
@@ -181,9 +201,9 @@ class _AssessmentScreenState extends ConsumerState<AssessmentScreen> {
                     total: _questions.length,
                     question: q,
                     currentAnswer: _answers[q['id']],
-                    onAnswer: (v) => setState(() => _answers[q['id']] = v),
+                    onAnswer: (v) =>
+                        _selectAnswer(q['id'] as int, v, index),
                     onPrevious: index > 0 ? _previous : null,
-                    onNext: _next,
                   );
                 },
               ),
@@ -202,7 +222,6 @@ class _QuestionPage extends StatelessWidget {
     required this.question,
     required this.currentAnswer,
     required this.onAnswer,
-    required this.onNext,
     this.onPrevious,
   });
 
@@ -211,7 +230,6 @@ class _QuestionPage extends StatelessWidget {
   final Map<String, dynamic> question;
   final int? currentAnswer;
   final ValueChanged<int> onAnswer;
-  final VoidCallback onNext;
   final VoidCallback? onPrevious;
 
   @override
@@ -225,63 +243,54 @@ class _QuestionPage extends StatelessWidget {
         question['text_en'] as String? ??
         'Question';
 
-    return Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.questionOf(index + 1, total),
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.primary,
-              fontWeight: FontWeight.w600,
-            ),
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        padding: const EdgeInsets.all(20),
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            minHeight: (constraints.maxHeight - 40).clamp(0, double.infinity),
           ),
-          const SizedBox(height: 8),
-          Text(
-            qText,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const Spacer(),
-          // 4-point scale (demo ASSIST uses 0..3 per item)
-          _ScaleOptions(
-            currentAnswer: currentAnswer,
-            onAnswer: onAnswer,
-            l10n: l10n,
-            theme: theme,
-          ),
-          const SizedBox(height: 24),
-          Row(
-            children: [
-              if (onPrevious != null) ...[
-                Expanded(
-                  child: ClayButton(
+          child: IntrinsicHeight(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.questionOf(index + 1, total),
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  qText,
+                  style: theme.textTheme.headlineSmall?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const Spacer(),
+                const SizedBox(height: 16),
+                // 4-point scale (demo ASSIST uses 0..3 per item)
+                _ScaleOptions(
+                  currentAnswer: currentAnswer,
+                  onAnswer: onAnswer,
+                  l10n: l10n,
+                  theme: theme,
+                ),
+                if (onPrevious != null) ...[
+                  const SizedBox(height: 20),
+                  ClayButton(
                     onPressed: onPrevious,
                     variant: ClayButtonVariant.outline,
                     size: ClayButtonSize.large,
                     isFullWidth: true,
                     child: Text(l10n.previousLabel),
                   ),
-                ),
-                const SizedBox(width: 12),
+                ],
               ],
-              Expanded(
-                flex: 2,
-                child: ClayButton(
-                  onPressed: currentAnswer == null ? null : onNext,
-                  variant: ClayButtonVariant.primary,
-                  size: ClayButtonSize.large,
-                  isFullWidth: true,
-                  child: Text(
-                    index == total - 1 ? l10n.submitLabel : l10n.nextLabel,
-                  ),
-                ),
-              ),
-            ],
+            ),
           ),
-        ],
+        ),
       ),
     );
   }

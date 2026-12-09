@@ -192,19 +192,36 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                           breathController: _breathController,
                           onSuggestionTap: _onContextChipTap,
                         )
-                      : ListView.builder(
-                          controller: _scrollController,
-                          padding: const EdgeInsets.fromLTRB(
-                            Space.gutter,
-                            Space.md,
-                            Space.gutter,
-                            Space.sm,
-                          ),
-                          itemCount: chatState.messages.length,
-                          itemBuilder: (context, index) => _ChatBubble(
-                            message: chatState.messages[index],
-                            isLast: index == chatState.messages.length - 1,
-                          ),
+                      : Builder(
+                          builder: (context) {
+                            final showThinking = chatState.isTyping &&
+                                !chatState.messages.any((m) => m.id < 0);
+                            final count = chatState.messages.length +
+                                (showThinking ? 1 : 0);
+                            return ListView.builder(
+                              controller: _scrollController,
+                              padding: const EdgeInsets.fromLTRB(
+                                Space.gutter,
+                                Space.md,
+                                Space.gutter,
+                                Space.sm,
+                              ),
+                              itemCount: count,
+                              itemBuilder: (context, index) {
+                                if (showThinking &&
+                                    index == chatState.messages.length) {
+                                  return _TypingBubble(
+                                    label: AppLocalizations.of(context)!
+                                        .mitrThinking,
+                                  );
+                                }
+                                return _ChatBubble(
+                                  message: chatState.messages[index],
+                                  isLast: index == count - 1,
+                                );
+                              },
+                            );
+                          },
                         ),
                 ),
                 if (chatState.lastCrisisEvent != null)
@@ -800,6 +817,53 @@ class _InlineCrisisCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _TypingBubble extends StatelessWidget {
+  const _TypingBubble({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = AppType.brightnessOf(context);
+    final t = Tone.fromTheme(context, AccentTone.teal);
+
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Container(
+        margin: const EdgeInsets.only(top: 4, bottom: Space.xs, right: 46),
+        child: GlassPanel(
+          tint: t.fill,
+          tintOpacity: b == Brightness.dark ? 0.24 : 0.65,
+          radius: 22,
+          padding:
+              const EdgeInsets.symmetric(horizontal: Space.md, vertical: 12),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                width: 14,
+                height: 14,
+                child: CircularProgressIndicator(
+                  strokeWidth: 1.8,
+                  valueColor: AlwaysStoppedAnimation(t.deep),
+                ),
+              ),
+              const SizedBox(width: Space.xs),
+              Text(
+                '$label...',
+                style: AppType.meta(b).copyWith(
+                  color: t.ink,
+                  fontStyle: FontStyle.italic,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

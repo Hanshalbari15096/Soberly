@@ -200,7 +200,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyAcknowledge.
   ///
   /// In en, this message translates to:
-  /// **'I Understand & Agree'**
+  /// **'I agree with terms and conditions'**
   String get privacyAcknowledge;
 
   /// No description provided for @tabHome.
@@ -1058,7 +1058,7 @@ abstract class AppLocalizations {
   /// No description provided for @logAction.
   ///
   /// In en, this message translates to:
-  /// **'Log'**
+  /// **'Add'**
   String get logAction;
 
   /// No description provided for @todaysLogs.
@@ -1076,7 +1076,7 @@ abstract class AppLocalizations {
   /// No description provided for @noLogsHint.
   ///
   /// In en, this message translates to:
-  /// **'Tap Log to add your first entry'**
+  /// **'Tap Add to add your first entry'**
   String get noLogsHint;
 
   /// No description provided for @totalAvoided.
@@ -1196,7 +1196,7 @@ abstract class AppLocalizations {
   /// No description provided for @productPouch.
   ///
   /// In en, this message translates to:
-  /// **'Pouch'**
+  /// **'Tobacco'**
   String get productPouch;
 
   /// No description provided for @productsCigarettes.
@@ -1214,7 +1214,7 @@ abstract class AppLocalizations {
   /// No description provided for @productsPouches.
   ///
   /// In en, this message translates to:
-  /// **'Pouches'**
+  /// **'Tobacco'**
   String get productsPouches;
 
   /// No description provided for @unitSticks.
@@ -1232,7 +1232,7 @@ abstract class AppLocalizations {
   /// No description provided for @unitPouches.
   ///
   /// In en, this message translates to:
-  /// **'pouches'**
+  /// **'tobacco'**
   String get unitPouches;
 
   /// No description provided for @milestone20mTitle.

@@ -10,13 +10,13 @@ extension NicotineProductTypeExtension on NicotineProductType {
   String get label => switch (this) {
         NicotineProductType.cigarette => 'Cigarettes',
         NicotineProductType.vape => 'Vape (puffs)',
-        NicotineProductType.pouch => 'Pouches / Gutka',
+        NicotineProductType.pouch => 'Tobacco',
       };
 
   String get unitLabel => switch (this) {
         NicotineProductType.cigarette => 'sticks',
         NicotineProductType.vape => 'puffs',
-        NicotineProductType.pouch => 'pouches',
+        NicotineProductType.pouch => 'tobacco',
       };
 
   static NicotineProductType fromString(String value) => switch (value) {

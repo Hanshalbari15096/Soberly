@@ -14,7 +14,6 @@ import '../../mitr/mitr.dart';
 import '../../onboarding/screens/persona_screen.dart';
 import '../../trackers/trackers.dart';
 import '../providers.dart';
-import '../widgets/recommendation_card.dart';
 import '../widgets/streak_bear_mascot.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -361,10 +360,6 @@ class _HomeTab extends ConsumerWidget {
     );
 
     final quickActionsSection = <Widget>[
-      Padding(
-        padding: const EdgeInsets.only(left: 2, bottom: Space.md),
-        child: Text(l10n.quickActions, style: AppType.section(b)),
-      ),
       IntrinsicHeight(
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -447,8 +442,6 @@ class _HomeTab extends ConsumerWidget {
 
     final orderedSections = switch (persona) {
       Persona.supporter => <Widget>[
-          const RecommendationCard(),
-          const SizedBox(height: Space.lg),
           ...careSection,
           const SizedBox(height: Space.xl),
           const DailyQuoteCard(),
@@ -463,8 +456,6 @@ class _HomeTab extends ConsumerWidget {
           const _DayOneCard(),
         ],
       Persona.awareness => <Widget>[
-          const RecommendationCard(),
-          const SizedBox(height: Space.lg),
           const DailyQuoteCard(),
           const SizedBox(height: Space.lg),
           ...quickActionsSection,
@@ -479,8 +470,6 @@ class _HomeTab extends ConsumerWidget {
         ],
       _ => <Widget>[
           heroCard,
-          const SizedBox(height: Space.lg),
-          const RecommendationCard(),
           const SizedBox(height: Space.lg),
           const DailyQuoteCard(),
           const SizedBox(height: Space.xl),

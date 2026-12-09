@@ -64,7 +64,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Soberly works completely offline. Your health data, craving logs, questionnaire answers, and chat conversations stay strictly on your phone. Nothing is uploaded to any server.';
 
   @override
-  String get privacyAcknowledge => 'I Understand & Agree';
+  String get privacyAcknowledge => 'I agree with terms and conditions';
 
   @override
   String get tabHome => 'Home';
@@ -536,7 +536,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitsLabel => 'Units';
 
   @override
-  String get logAction => 'Log';
+  String get logAction => 'Add';
 
   @override
   String get todaysLogs => 'Today\'s Logs';
@@ -545,7 +545,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noLogsToday => 'No logs yet today';
 
   @override
-  String get noLogsHint => 'Tap Log to add your first entry';
+  String get noLogsHint => 'Tap Add to add your first entry';
 
   @override
   String get totalAvoided => 'Total Avoided';
@@ -621,7 +621,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productVape => 'Vape';
 
   @override
-  String get productPouch => 'Pouch';
+  String get productPouch => 'Tobacco';
 
   @override
   String get productsCigarettes => 'Cigarettes';
@@ -630,7 +630,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get productsVape => 'Vape';
 
   @override
-  String get productsPouches => 'Pouches';
+  String get productsPouches => 'Tobacco';
 
   @override
   String get unitSticks => 'sticks';
@@ -639,7 +639,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitPuffs => 'puffs';
 
   @override
-  String get unitPouches => 'pouches';
+  String get unitPouches => 'tobacco';
 
   @override
   String get milestone20mTitle => '20 minutes';

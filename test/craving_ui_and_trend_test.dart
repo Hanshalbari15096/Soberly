@@ -8,6 +8,7 @@ import 'package:muktipath/core/prefs.dart';
 import 'package:muktipath/features/craving/providers/craving_providers.dart';
 import 'package:muktipath/features/craving/screens/craving_log_screen.dart';
 import 'package:muktipath/features/home/screens/home_screen.dart';
+import 'package:muktipath/features/home/widgets/recommendation_card.dart';
 import 'package:muktipath/features/trackers/providers/tracker_providers.dart';
 import 'package:muktipath/features/trackers/screens/tracker_dashboard_screen.dart';
 import 'package:muktipath/shared/widgets/daily_quote_card.dart';
@@ -91,7 +92,7 @@ void main() {
     });
 
     testWidgets(
-        'TrackerDashboardScreen places Quote of the Day above Quick Actions and shows Craving Trend',
+        'TrackerDashboardScreen removes Quote of the Day and Quick Actions heading while keeping action tiles and Craving Trend',
         (tester) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
@@ -125,9 +126,10 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final quoteY = tester.getTopLeft(find.byType(DailyQuoteCard)).dy;
-      final quickActionsY = tester.getTopLeft(find.text('Quick Actions')).dy;
-      expect(quoteY, lessThan(quickActionsY));
+      expect(find.byType(DailyQuoteCard), findsNothing);
+      expect(find.text('Quick Actions'), findsNothing);
+      expect(find.text('Log Craving'), findsOneWidget);
+      expect(find.text('60-sec Breathing'), findsOneWidget);
 
       await tester.scrollUntilVisible(
         find.text('Craving Trend'),
@@ -144,10 +146,10 @@ void main() {
     });
 
     testWidgets(
-        'HomeScreen removes Talk to Mitr teaser and places Quote of the Day above Quick Actions',
+        'HomeScreen removes For You Today and Quick Actions heading while keeping Quote of the Day above action tiles',
         (tester) async {
-      // A tall viewport so the whole top of Home (hero, recommendation, quote,
-      // quick actions) is built at once; the assertion is about their order.
+      // A tall viewport so the whole top of Home (hero, quote, action tiles)
+      // is built at once; the assertion is about what was kept and removed.
       tester.view.physicalSize = const Size(1080, 2800);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
@@ -186,9 +188,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byType(RecommendationCard), findsNothing);
+      expect(find.text('FOR YOU TODAY'), findsNothing);
+      expect(find.text('Quick Actions'), findsNothing);
+
       final quoteY = tester.getTopLeft(find.byType(DailyQuoteCard)).dy;
-      final quickActionsY = tester.getTopLeft(find.text('Quick Actions')).dy;
-      expect(quoteY, lessThan(quickActionsY));
+      final logCravingY = tester.getTopLeft(find.text('Log Craving')).dy;
+      expect(quoteY, lessThan(logCravingY));
 
       // Verify Talk to Mitr card is removed from Home.
       expect(find.text('Talk to Mitr'), findsNothing);

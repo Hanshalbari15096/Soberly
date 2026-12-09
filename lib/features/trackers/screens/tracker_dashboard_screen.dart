@@ -221,12 +221,6 @@ class _RecoveryTab extends ConsumerWidget {
           ),
         ),
         const SizedBox(height: Space.lg),
-        const DailyQuoteCard(),
-        const SizedBox(height: Space.lg),
-        Padding(
-          padding: const EdgeInsets.only(left: 2, bottom: Space.sm),
-          child: Text(l10n.quickActions, style: AppType.section(b)),
-        ),
         IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,

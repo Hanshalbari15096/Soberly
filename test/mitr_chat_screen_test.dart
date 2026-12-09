@@ -134,7 +134,7 @@ void main() {
     expect(find.text('I feel alone'), findsOneWidget);
   });
 
-  testWidgets('a personal question renders the local streak answer',
+  testWidgets('a personal question pauses 1.5s before showing the streak answer',
       (tester) async {
     const snapshot = MitrContextSnapshot(
       streakDays: 12,
@@ -148,8 +148,16 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'how many days is my streak?');
     await tester.tap(find.byTooltip('Send'));
-    await _pumpFrames(tester);
+    await tester.pump(const Duration(milliseconds: 500));
 
+    // Still thinking before the 1.5s delay elapses.
+    expect(find.text('Mitr is thinking...'), findsOneWidget);
+    expect(find.textContaining('day 12 of your streak'), findsNothing);
+
+    await tester.pump(const Duration(milliseconds: 1200));
+    await _pumpFrames(tester, frames: 4);
+
+    expect(find.text('Mitr is thinking...'), findsNothing);
     expect(
       find.textContaining('day 12 of your streak'),
       findsOneWidget,

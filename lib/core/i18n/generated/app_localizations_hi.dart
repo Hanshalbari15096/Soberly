@@ -64,7 +64,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'Soberly पूरी तरह ऑफ़लाइन काम करता है। आपका स्वास्थ्य डेटा, लालसा लॉग, प्रश्नावली के उत्तर और बातचीत सिर्फ आपके फ़ोन में सुरक्षित रहते हैं। कोई डेटा किसी सर्वर पर नहीं भेजा जाता।';
 
   @override
-  String get privacyAcknowledge => 'मैं समझ गया और सहमत हूँ';
+  String get privacyAcknowledge => 'मैं नियम और शर्तों से सहमत हूँ';
 
   @override
   String get tabHome => 'होम';
@@ -529,7 +529,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get unitsLabel => 'इकाइयाँ';
 
   @override
-  String get logAction => 'दर्ज करें';
+  String get logAction => 'जोड़ें';
 
   @override
   String get todaysLogs => 'आज का विवरण';
@@ -538,7 +538,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get noLogsToday => 'आज अभी कोई विवरण नहीं';
 
   @override
-  String get noLogsHint => 'पहली प्रविष्टि जोड़ने के लिए दर्ज करें पर टैप करें';
+  String get noLogsHint => 'पहली प्रविष्टि जोड़ने के लिए जोड़ें पर टैप करें';
 
   @override
   String get totalAvoided => 'कुल बचाए';
@@ -608,7 +608,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get productVape => 'वेप';
 
   @override
-  String get productPouch => 'पाउच';
+  String get productPouch => 'तंबाकू';
 
   @override
   String get productsCigarettes => 'सिगरेट';
@@ -617,7 +617,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get productsVape => 'वेप';
 
   @override
-  String get productsPouches => 'पाउच';
+  String get productsPouches => 'तंबाकू';
 
   @override
   String get unitSticks => 'सिगरेट';
@@ -626,7 +626,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get unitPuffs => 'कश';
 
   @override
-  String get unitPouches => 'पाउच';
+  String get unitPouches => 'तंबाकू';
 
   @override
   String get milestone20mTitle => '20 मिनट';
