@@ -2,10 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/intent.dart';
 import '../models/crisis.dart';
 import '../models/chat_message.dart';
+import '../models/mitr_context.dart';
 import '../services/offline_intent_engine.dart';
 import '../services/online_mitr_service.dart';
 import '../services/crisis_detector.dart';
 import '../services/chat_repository.dart';
+import 'mitr_context_provider.dart';
+import 'mitr_settings_provider.dart';
 import '../../../core/providers.dart';
 
 // Engine providers
@@ -13,8 +16,16 @@ final offlineIntentEngineProvider = Provider<OfflineIntentEngine>((ref) {
   return OfflineIntentEngine.instance;
 });
 
+/// One long-lived client. It resolves the key at call time from Settings, so
+/// saving or clearing a key never rebuilds [ChatController] (which would drop
+/// the open conversation).
 final onlineMitrServiceProvider = Provider<OnlineMitrService>((ref) {
-  return OnlineMitrService();
+  return OnlineMitrService(
+    keyResolver: () {
+      final settings = ref.read(mitrSettingsProvider);
+      return settings.isUsable ? settings.apiKey : '';
+    },
+  );
 });
 
 final crisisDetectorProvider = Provider<CrisisDetectorImpl>((ref) {
@@ -75,7 +86,9 @@ class ChatController extends StateNotifier<ChatState> {
     this._crisisDetector, {
     OnlineMitrService? onlineService,
     bool? initialOnlineActive,
+    Future<MitrContextSnapshot> Function()? contextReader,
   })  : _onlineService = onlineService,
+        _contextReader = contextReader,
         super(ChatState(
           isOnlineActive:
               initialOnlineActive ?? (onlineService?.isConfigured ?? false),
@@ -85,6 +98,14 @@ class ChatController extends StateNotifier<ChatState> {
   final OfflineIntentEngine _intentEngine;
   final CrisisDetectorImpl _crisisDetector;
   final OnlineMitrService? _onlineService;
+
+  /// Reads the user's own numbers from local storage. Null in tests, which
+  /// keeps them from touching the database.
+  final Future<MitrContextSnapshot> Function()? _contextReader;
+
+  /// Local id for the bubble that grows while a reply is streaming in. It is
+  /// never persisted; the real row replaces it once the stream finishes.
+  static const int _streamingMessageId = -1;
 
   bool _initialized = false;
 
@@ -134,7 +155,8 @@ class ChatController extends StateNotifier<ChatState> {
     final sessionId =
         state.activeSessionId ?? await _repository.createSession();
 
-    // 1. Check for crisis FIRST
+    // 1. Check for crisis FIRST. This ordering is structural: no reply path
+    //    below can run before it, and nothing about it is model-dependent.
     final crisisEvent = await _crisisDetector.detect(text, locale);
     if (crisisEvent != null) {
       // Log user message with crisis flag
@@ -171,15 +193,35 @@ class ChatController extends StateNotifier<ChatState> {
       return; // Don't generate Mitr reply for crisis
     }
 
-    // 2. Classify intent
-    final intentResult = await _intentEngine.classify(text, locale);
+    // 2. A question about the user's own numbers has an exact, local answer.
+    final context = await _readContext();
+    final personalReply =
+        _intentEngine.getPersonalAnswer(text, locale, context);
 
-    // 3. Save user message
+    // 3. Classify intent
+    final intentResult = await _intentEngine.classify(text, locale);
+    final intent = intentResult.isConfident ? intentResult.intent : Intent.unknown;
+
+    // Turn = how many times this intent already came up in the transcript.
+    // Counting user rows (not reply rows) keeps the escalation correct even
+    // after the session is reloaded from the database.
+    final turn = personalReply != null
+        ? 0
+        : state.messages
+            .where((m) =>
+                m.sender == ChatSender.user && m.detectedIntent == intent)
+            .length;
+
+    // 4. Save user message. A personal question carries no intent chip — it
+    //    isn't a support category, it's a lookup. An unresolved message is
+    //    stored as `unknown` so repeated off-script turns still rotate through
+    //    the honest fallbacks instead of repeating one line.
+    final storedIntent = personalReply == null ? intent : null;
     final userMsgId = await _repository.addMessage(
       sessionId: sessionId,
       sender: ChatSender.user,
       message: text,
-      detectedIntent: intentResult.isConfident ? intentResult.intent : null,
+      detectedIntent: storedIntent,
       isCrisis: false,
     );
 
@@ -188,7 +230,7 @@ class ChatController extends StateNotifier<ChatState> {
       sessionId: sessionId,
       sender: ChatSender.user,
       message: text,
-      detectedIntent: intentResult.isConfident ? intentResult.intent : null,
+      detectedIntent: storedIntent,
       timestamp: DateTime.now(),
     );
 
@@ -200,24 +242,47 @@ class ChatController extends StateNotifier<ChatState> {
       isTyping: true,
     );
 
-    // 4. Generate Mitr reply (try online LLM when key is configured, fall back offline).
-    final intent =
-        intentResult.isConfident ? intentResult.intent : Intent.checkIn;
-    String? onlineReply;
-    if (_onlineService != null && _onlineService.isConfigured) {
-      onlineReply = await _onlineService.generateReply(
-        userMessage: text,
-        locale: locale,
-        recentMessages: priorMessages,
-      );
+    if (personalReply != null) {
+      await _saveReply(sessionId: sessionId, reply: personalReply);
+      return;
     }
-    final usedOnline = onlineReply != null && onlineReply.trim().isNotEmpty;
-    final reply = usedOnline
-        ? onlineReply.trim()
-        : _intentEngine.getReply(intent, locale);
 
+    // 5. Online LLM when the user opted in and a key is configured. Streaming
+    //    keeps the bubble alive token by token; any failure falls through.
+    //    Only this conversation is sent — no tracker, journal or assessment
+    //    data is attached, and progress questions were already answered above.
+    if (_onlineService != null && _onlineService.isConfigured) {
+      final streamed = await _streamOnlineReply(
+        sessionId: sessionId,
+        text: text,
+        locale: locale,
+        priorMessages: priorMessages,
+      );
+      if (streamed) return;
+    }
+
+    // 6. Offline engine — the floor that always works, with no network.
+    final reply = _intentEngine.getReply(intent, locale, turn: turn);
+    await _saveReply(sessionId: sessionId, reply: reply, intent: intent);
+  }
+
+  Future<MitrContextSnapshot> _readContext() async {
+    final reader = _contextReader;
+    if (reader == null) return MitrContextSnapshot.empty;
     try {
-      // Save Mitr reply
+      return await reader();
+    } catch (_) {
+      return MitrContextSnapshot.empty;
+    }
+  }
+
+  Future<void> _saveReply({
+    required int sessionId,
+    required String reply,
+    Intent? intent,
+    bool online = false,
+  }) async {
+    try {
       final mitrMsgId = await _repository.addMessage(
         sessionId: sessionId,
         sender: ChatSender.mitr,
@@ -236,15 +301,108 @@ class ChatController extends StateNotifier<ChatState> {
       state = state.copyWith(
         messages: [...state.messages, mitrMessage],
         isTyping: false,
-        isOnlineActive: usedOnline,
+        isOnlineActive: online,
       );
     } catch (e) {
       // Never leave the composer stuck on its typing indicator.
       state = state.copyWith(
         isTyping: false,
         error: e.toString(),
-        isOnlineActive: usedOnline,
+        isOnlineActive: online,
       );
+    }
+  }
+
+  /// Streams an online reply into a single growing bubble.
+  ///
+  /// Returns true when text was produced (and persisted), false when the
+  /// caller should fall back to the offline engine.
+  Future<bool> _streamOnlineReply({
+    required int sessionId,
+    required String text,
+    required String locale,
+    required List<ChatMessage> priorMessages,
+  }) async {
+    final service = _onlineService!;
+    final buffer = StringBuffer();
+    var inserted = false;
+
+    void upsertBubble(String value) {
+      final bubble = ChatMessage(
+        id: _streamingMessageId,
+        sessionId: sessionId,
+        sender: ChatSender.mitr,
+        message: value,
+        timestamp: DateTime.now(),
+      );
+      final messages = inserted
+          ? [
+              for (final message in state.messages)
+                if (message.id == _streamingMessageId) bubble else message,
+            ]
+          : [...state.messages, bubble];
+      inserted = true;
+      state = state.copyWith(messages: messages, isTyping: true);
+    }
+
+    try {
+      await for (final delta in service.streamReply(
+        userMessage: text,
+        locale: locale,
+        recentMessages: priorMessages,
+      )) {
+        buffer.write(delta);
+        upsertBubble(buffer.toString());
+      }
+    } catch (_) {
+      // Partial text is still worth keeping; an empty one falls back below.
+    }
+
+    final reply = buffer.toString().trim();
+    if (reply.isEmpty) {
+      if (inserted) {
+        state = state.copyWith(
+          messages: [
+            for (final message in state.messages)
+              if (message.id != _streamingMessageId) message,
+          ],
+        );
+      }
+      return false;
+    }
+
+    // Swap the throwaway bubble for the persisted row so the transcript
+    // survives a restart with the same text the user just read.
+    try {
+      final id = await _repository.addMessage(
+        sessionId: sessionId,
+        sender: ChatSender.mitr,
+        message: reply,
+      );
+      final persisted = ChatMessage(
+        id: id,
+        sessionId: sessionId,
+        sender: ChatSender.mitr,
+        message: reply,
+        timestamp: DateTime.now(),
+      );
+      state = state.copyWith(
+        messages: [
+          for (final message in state.messages)
+            if (message.id != _streamingMessageId) message,
+          persisted,
+        ],
+        isTyping: false,
+        isOnlineActive: true,
+      );
+      return true;
+    } catch (e) {
+      state = state.copyWith(
+        isTyping: false,
+        error: e.toString(),
+        isOnlineActive: true,
+      );
+      return true;
     }
   }
 
@@ -267,11 +425,13 @@ final chatControllerProvider =
   final intentEngine = ref.read(offlineIntentEngineProvider);
   final crisisDetector = ref.read(crisisDetectorProvider);
   final onlineService = ref.read(onlineMitrServiceProvider);
+  final contextReader = ref.read(mitrContextReaderProvider);
   return ChatController(
     repository,
     intentEngine,
     crisisDetector,
     onlineService: onlineService,
+    contextReader: contextReader.read,
   );
 });
 
@@ -281,9 +441,9 @@ final mitrInitializerProvider = FutureProvider<void>((ref) async {
   await CrisisDetectorImpl.instance.initialize();
 });
 
-/// Whether an online Mitr API key is configured (via --dart-define).
-/// Offline Mitr works without this; no user content is sent unless an online
-/// Mitr client is explicitly used.
+/// Whether online Mitr is usable right now (opted in *and* key present).
+/// Offline Mitr works without this; no user content is sent unless the user
+/// has explicitly enabled online mode in Settings.
 final mitrOnlineConfiguredProvider = Provider<bool>((ref) {
-  return ref.watch(onlineMitrServiceProvider).isConfigured;
+  return ref.watch(mitrOnlineEnabledProvider);
 });

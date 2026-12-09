@@ -323,6 +323,18 @@ abstract class AppLocalizations {
   /// **'Stress at work'**
   String get mitrSuggestionStress;
 
+  /// No description provided for @mitrSuggestionSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t sleep'**
+  String get mitrSuggestionSleep;
+
+  /// No description provided for @mitrSuggestionLonely.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel alone'**
+  String get mitrSuggestionLonely;
+
   /// No description provided for @streakDays.
   ///
   /// In en, this message translates to:
@@ -3160,6 +3172,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not open link right now. You can still use the offline summary below.'**
   String get couldNotOpenLink;
+
+  /// No description provided for @mitrIntentCraving.
+  ///
+  /// In en, this message translates to:
+  /// **'Craving'**
+  String get mitrIntentCraving;
+
+  /// No description provided for @mitrIntentRelapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Relapse / guilt'**
+  String get mitrIntentRelapse;
+
+  /// No description provided for @mitrIntentBoredom.
+  ///
+  /// In en, this message translates to:
+  /// **'Boredom'**
+  String get mitrIntentBoredom;
+
+  /// No description provided for @mitrIntentStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Stress'**
+  String get mitrIntentStress;
+
+  /// No description provided for @mitrIntentMotivation.
+  ///
+  /// In en, this message translates to:
+  /// **'Motivation'**
+  String get mitrIntentMotivation;
+
+  /// No description provided for @mitrIntentCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check-in'**
+  String get mitrIntentCheckIn;
+
+  /// No description provided for @mitrIntentSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get mitrIntentSleep;
+
+  /// No description provided for @mitrIntentLoneliness.
+  ///
+  /// In en, this message translates to:
+  /// **'Loneliness'**
+  String get mitrIntentLoneliness;
+
+  /// No description provided for @mitrIntentAnger.
+  ///
+  /// In en, this message translates to:
+  /// **'Anger'**
+  String get mitrIntentAnger;
+
+  /// No description provided for @mitrIntentFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get mitrIntentFamily;
+
+  /// No description provided for @mitrIntentGeneral.
+  ///
+  /// In en, this message translates to:
+  /// **'General'**
+  String get mitrIntentGeneral;
+
+  /// No description provided for @settingsMitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Mitr AI'**
+  String get settingsMitr;
+
+  /// No description provided for @settingsMitrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Mitr answers offline by default. You can add your own AI key for longer, free-form conversations. When online answers are on, the messages in this chat are sent to that provider; nothing else on this phone is.'**
+  String get settingsMitrBody;
+
+  /// No description provided for @settingsMitrEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Online answers'**
+  String get settingsMitrEnable;
+
+  /// No description provided for @settingsMitrKeyMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No key added — Mitr stays offline.'**
+  String get settingsMitrKeyMissing;
+
+  /// No description provided for @settingsMitrKeyPresent.
+  ///
+  /// In en, this message translates to:
+  /// **'Key saved on this phone.'**
+  String get settingsMitrKeyPresent;
+
+  /// No description provided for @settingsMitrAddKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Add key'**
+  String get settingsMitrAddKey;
+
+  /// No description provided for @settingsMitrChangeKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Change key'**
+  String get settingsMitrChangeKey;
+
+  /// No description provided for @settingsMitrRemoveKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove key'**
+  String get settingsMitrRemoveKey;
+
+  /// No description provided for @settingsMitrKeyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI provider key'**
+  String get settingsMitrKeyTitle;
+
+  /// No description provided for @settingsMitrKeyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'API key'**
+  String get settingsMitrKeyLabel;
+
+  /// No description provided for @settingsMitrKeyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'gsk_... or xai-...'**
+  String get settingsMitrKeyHint;
+
+  /// No description provided for @settingsMitrKeyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a Groq (gsk_) or xAI (xai-) key. It is kept in this phone\'s secure storage and only used for requests to that provider.'**
+  String get settingsMitrKeyHelp;
+
+  /// No description provided for @settingsMitrSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get settingsMitrSave;
+
+  /// No description provided for @settingsMitrSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Key saved. Online answers are ready.'**
+  String get settingsMitrSaved;
+
+  /// No description provided for @settingsMitrRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Key removed. Mitr is offline again.'**
+  String get settingsMitrRemoved;
+
+  /// No description provided for @settingsMitrEnableHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a key first.'**
+  String get settingsMitrEnableHint;
 }
 
 class _AppLocalizationsDelegate

@@ -89,3 +89,13 @@ Mitr reads (with consent): current persona, language, recovery streak, last N cr
 - **Online Provider**: Groq Cloud API with `llama-3.3-70b-versatile` (free tier, ultra-fast, handles Hindi/English exceptionally well).
 - **Offline Model**: Rule-based Intent Engine (zero latency, zero memory footprint, 100% stable).
 - **Crisis Trigger**: Hardcoded Regex check runs synchronously prior to any LLM/Intent invocation; triggers SOS sheet with `1800-11-0031` and `14416`.
+
+## Implementation notes (shipped build)
+
+- **Offline dialogue engine** (`lib/features/mitr/services/offline_intent_engine.dart`): 11 intents — craving, relapse/guilt, boredom, stress, motivation, check-in, sleep, loneliness, anger, family, unknown — with 2–3 escalating replies per locale in `assets/data/mitr_replies.json`. Turn memory is derived from the stored transcript, so the same intent escalates acknowledge → technique → question instead of repeating one line.
+- **Personal answers** (`personal_answer_engine.dart`): questions about the user's own streak, savings, cravings or action plan are answered exactly, from the local Drift database, on device. The guard requires a question shape (`?`, a question word, or a possessive), so "I have a craving" gets support rather than a cravings count.
+- **Unknown input** is stored as `Intent.unknown` and answered with an honest "I'm a small offline companion…" reply. It is never relabelled as a check-in, and no action chip is attached.
+- **Online mode is opt-in and off by default.** The key is pasted in Settings, kept in platform secure storage (EncryptedSharedPreferences on Android), and resolved at call time so saving a key never restarts the conversation. With no key or no opt-in there is no outbound request at all. Replies stream token by token; a missing key, offline device, timeout or HTTP error falls back to the offline engine without losing the turn.
+- **Privacy:** only the conversation itself is sent. Tracker numbers, journal entries, assessment answers and the local progress snapshot are never attached to the request — progress questions are answered locally *before* the model is called. The Settings consent copy states exactly this.
+- **Crisis path unchanged and first:** the detector runs before classification, before personal answers and before any network call.
+

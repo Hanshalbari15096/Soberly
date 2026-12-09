@@ -86,6 +86,22 @@ class _CountingOnlineService extends OnlineMitrService {
     callCount++;
     return reply;
   }
+
+  @override
+  Stream<String> streamReply({
+    required String userMessage,
+    required String locale,
+    List<ChatMessage> recentMessages = const [],
+  }) async* {
+    callCount++;
+    final text = reply;
+    if (text == null || text.isEmpty) return;
+    // Two chunks so the growing-bubble path is exercised, not just the final
+    // persisted message.
+    final split = text.length ~/ 2;
+    yield text.substring(0, split);
+    yield text.substring(split);
+  }
 }
 
 void main() {

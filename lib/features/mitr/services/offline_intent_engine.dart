@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import '../models/intent.dart';
+import '../models/mitr_context.dart';
 import '../../../core/data/data_loader.dart';
+import 'personal_answer_engine.dart';
 
 class OfflineIntentEngine implements IntentClassifier {
   OfflineIntentEngine._();
@@ -13,6 +15,8 @@ class OfflineIntentEngine implements IntentClassifier {
 
   Map<String, List<String>> _keywordMap = {};
   Map<String, Map<String, dynamic>> _replyData = {};
+  Map<String, dynamic> _fallbackData = {};
+  PersonalAnswerEngine? _personalAnswers;
   bool _initialized = false;
 
   Future<void> initialize() async {
@@ -27,6 +31,22 @@ class OfflineIntentEngine implements IntentClassifier {
     );
     _replyData = Map<String, Map<String, dynamic>>.from(
       replyData['intents'] ?? {},
+    );
+
+    // The generic fallback and the "answer my own numbers" templates live
+    // beside the intents, not inside them.
+    final fallback = replyData['fallback'];
+    _fallbackData = fallback is Map ? Map<String, dynamic>.from(fallback) : {};
+    final personal = replyData['personal'];
+    _personalAnswers = PersonalAnswerEngine(
+      personal is Map
+          ? personal.map(
+              (key, value) => MapEntry(
+                '$key',
+                value is Map ? Map<String, dynamic>.from(value) : {},
+              ),
+            )
+          : const {},
     );
 
     // Build keyword map from reply data keys
@@ -74,7 +94,6 @@ class OfflineIntentEngine implements IntentClassifier {
         'nothing to do',
         'idle',
         'killing time',
-        'lonely',
         'bore ho raha',
         'kuch nahi karna',
         'free hoon',
@@ -105,6 +124,64 @@ class OfflineIntentEngine implements IntentClassifier {
         'kyun kar raha',
         'reason',
       ],
+      Intent.sleep.key: [
+        'sleep',
+        'sleeping',
+        'insomnia',
+        "can't sleep",
+        'cant sleep',
+        'awake',
+        'sleepless',
+        'neend nahi',
+        'so nahi',
+        'नींद',
+        'जाग',
+      ],
+      Intent.loneliness.key: [
+        'lonely',
+        'alone',
+        'isolated',
+        'no one',
+        'nobody',
+        'by myself',
+        'akela',
+        'akeli',
+        'अकेला',
+        'अकेली',
+        'कोई नहीं',
+      ],
+      Intent.anger.key: [
+        'angry',
+        'anger',
+        'furious',
+        'rage',
+        'mad at',
+        'gussa',
+        'गुस्सा',
+        'क्रोध',
+      ],
+      Intent.family.key: [
+        'father',
+        'mother',
+        'parents',
+        'family',
+        'wife',
+        'husband',
+        'brother',
+        'sister',
+        'papa',
+        'mummy',
+        'pita',
+        'parivar',
+        'परिवार',
+        'पिता',
+        'माँ',
+        'मां',
+        'पत्नी',
+        'पति',
+        'भाई',
+        'बहन',
+      ],
       Intent.checkIn.key: [
         'hey',
         'hi',
@@ -123,8 +200,13 @@ class OfflineIntentEngine implements IntentClassifier {
   // Normalize text for matching
   String _normalize(String text, String locale) {
     var normalized = text.toLowerCase().trim();
-    // Remove punctuation except apostrophes in contractions
-    normalized = normalized.replaceAll(RegExp(r"[^\w\s']"), ' ');
+    // Unicode-aware: `\w` is ASCII-only in Dart, which stripped every
+    // Devanagari keyword ('नींद', 'गुस्सा') before it could be matched.
+    // `\p{M}` is required because Hindi vowel signs are combining marks.
+    normalized = normalized.replaceAll(
+      RegExp(r"[^\p{L}\p{M}\p{N}\s']", unicode: true),
+      ' ',
+    );
     normalized = normalized.replaceAll(RegExp(r'\s+'), ' ').trim();
 
     // Basic Hinglish normalization
@@ -173,6 +255,7 @@ class OfflineIntentEngine implements IntentClassifier {
     final words = normalized.split(' ');
 
     Map<String, double> scores = {};
+    final matchedByIntent = <String, List<String>>{};
 
     for (final entry in _keywordMap.entries) {
       final intentKey = entry.key;
@@ -194,14 +277,13 @@ class OfflineIntentEngine implements IntentClassifier {
           score += 1.5;
           matchedKeywords.add(keyword);
         }
-        // Partial match, but only between words of 3+ letters: with 1-letter
-        // words allowed, every keyword containing 'a' or 'i' gained spurious
-        // points and greetings outscored the real signal ('I have a craving'
-        // classified as a check-in).
+        // Partial match, but only when the *word* contains the keyword: the
+        // reverse direction let short words match any longer keyword that
+        // happened to contain them ('the' inside 'mother', 'and' inside
+        // 'husband'), which quietly invented intents. Words and keywords must
+        // also be 3+ letters so 'a' or 'hi' cannot fire inside everything.
         else if (words.any((w) =>
-            w.length >= 3 &&
-            kw.length >= 3 &&
-            (w.contains(kw) || kw.contains(w)))) {
+            w.length >= 3 && kw.length >= 3 && w.contains(kw))) {
           score += 0.5;
           matchedKeywords.add(keyword);
         }
@@ -214,6 +296,7 @@ class OfflineIntentEngine implements IntentClassifier {
 
       if (score > 0) {
         scores[intentKey] = score;
+        matchedByIntent[intentKey] = matchedKeywords;
       }
     }
 
@@ -236,26 +319,32 @@ class OfflineIntentEngine implements IntentClassifier {
         totalScore > 0 ? (maxScore / totalScore).clamp(0.0, 1.0) : 0.0;
 
     final intent = intentFromKey(topEntry.key);
-    final matched = scores[topEntry.key] != null
-        ? _keywordMap[topEntry.key]!
-            .where((k) => _containsKeyword(topEntry.key, k))
-            .toList()
-        : <String>[];
 
     return IntentResult(
       intent: confidence >= _confidenceThreshold ? intent : Intent.unknown,
       confidence: confidence,
-      matchedKeywords: matched,
+      matchedKeywords: matchedByIntent[topEntry.key] ?? const [],
     );
   }
 
-  bool _containsKeyword(String intentKey, String keyword) {
-    // Check if this keyword was likely matched
-    return true; // Simplified - in real impl, track actual matches
+  /// Answers a question about the user's own progress, or returns null.
+  ///
+  /// Runs before intent classification: "how many days is my streak" is not a
+  /// support intent, it is a question with a factual answer on this device.
+  String? getPersonalAnswer(
+    String text,
+    String locale,
+    MitrContextSnapshot context,
+  ) {
+    return _personalAnswers?.answer(text, locale, context);
   }
 
-  // Get a reply for an intent in a locale
-  String getReply(Intent intent, String locale) {
+  /// Get a reply for an intent in a locale.
+  ///
+  /// [turn] is how many times this intent has already been answered in the
+  /// conversation. Variants are ordered acknowledge -> technique -> question,
+  /// so passing the turn makes Mitr escalate instead of repeating itself.
+  String getReply(Intent intent, String locale, {int turn = 0}) {
     final intentData = _replyData[intent.key];
     if (intentData == null) return _getFallbackReply(locale);
 
@@ -264,17 +353,14 @@ class OfflineIntentEngine implements IntentClassifier {
 
     if (replies.isEmpty) return _getFallbackReply(locale);
 
-    // Simple round-robin or random selection
-    final index = DateTime.now().millisecondsSinceEpoch % replies.length;
+    final safeTurn = turn < 0 ? 0 : turn;
+    final index = safeTurn % replies.length;
     return replies[index] as String;
   }
 
   String _getFallbackReply(String locale) {
-    final fallbackData = _replyData['fallback'];
-    if (fallbackData == null) return 'I\'m here with you.';
-
     final replies =
-        (fallbackData[locale] as List?) ?? (fallbackData['en'] as List?) ?? [];
+        (_fallbackData[locale] as List?) ?? (_fallbackData['en'] as List?) ?? [];
 
     if (replies.isEmpty) return 'I\'m here with you.';
 

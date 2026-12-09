@@ -85,6 +85,28 @@ void main() {
     expect(find.text('Language'), findsOneWidget);
   });
 
+  testWidgets('online Mitr is opt-in and off until a key is added',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({PrefKeys.localeCode: 'en'});
+    final prefs = await SharedPreferences.getInstance();
+
+    await tester.pumpWidget(await _app(prefs));
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('Mitr AI'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mitr AI'), findsOneWidget);
+    expect(find.text('Online answers'), findsOneWidget);
+    // No credential, so the promise stays honest: nothing leaves the phone.
+    expect(find.text('No key added — Mitr stays offline.'), findsOneWidget);
+    expect(find.text('Add key'), findsOneWidget);
+  });
+
   testWidgets(
       'pushing SettingsScreen wraps it in an opaque GlassBackground so home text does not bleed through',
       (tester) async {

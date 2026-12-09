@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "locales": ["en", "hi"],
   "intents": {
     "craving_urge": {
@@ -20,52 +20,202 @@
       "en": [
         "A slip doesn't erase your progress. One moment doesn't define your journey. What matters is what you do next.",
         "Guilt is heavy, but it's not a useful fuel. Let's put it down and look at what triggered this — so you can plan for next time.",
-        "Recovery isn't a straight line. You're human. Let's reset the clock and keep moving forward."
+        "Recovery isn't a straight line. You're human. Let's reset the clock and keep moving forward.",
+        "Thank you for telling me honestly — that takes more courage than hiding it. What would make tomorrow a little easier?"
       ],
       "hi": [
         "एक फिसलन आपकी प्रगति नहीं मिटाती। एक पल आपकी यात्रा तय नहीं करता। मायने यह रखता है कि आप आगे क्या करते हैं।",
         "अपराध-भार भारी है, पर यह उपयोगी ईंधन नहीं। इसे रख दें और देखें कि क्या ट्रिगर हुआ — ताकि अगली बार आप तैयार रहें।",
-        "रिकवरी सीधी रेखा नहीं है। आप इंसान हैं। चलिए घड़ी को रीसेट करके आगे बढ़ते हैं।"
+        "रिकवरी सीधी रेखा नहीं है। आप इंसान हैं। चलिए घड़ी को रीसेट करके आगे बढ़ते हैं।",
+        "सच बताने के लिए धन्यवाद — छिपाने से ज़्यादा हिम्मत चाहिए। कल को थोड़ा आसान बनाने के लिए क्या कर सकते हैं?"
       ]
     },
     "boredom": {
       "en": [
         "Boredom is a sneaky trigger. Your brain wants dopamine — give it a healthy hit: walk, music, a quick game, or learn something for 5 minutes.",
-        "When was the last time you did something just for fun? Not 'productive' — just fun. That's the antidote."
+        "When was the last time you did something just for fun? Not 'productive' — just fun. That's the antidote.",
+        "Bored and restless is a real risk window. Pick one thing that takes your hands and your attention, not just your time."
       ],
       "hi": [
         "ऊब एक चालाक ट्रिगर है। आपका दिमाग डोपामाइन चाहता है — इसे एक स्वस्थ डोज़ दें: टहलें, संगीत सुनें, एक त्वरित खेल, या 5 मिनट कुछ नया सीखें।",
-        "आखिरी बार कब आपने कुछ सिर्फ मज़े के लिए किया था? 'उत्पादक' नहीं — बस मज़ा। यही तोड़ है।"
+        "आखिरी बार कब आपने कुछ सिर्फ मज़े के लिए किया था? 'उत्पादक' नहीं — बस मज़ा। यही तोड़ है।",
+        "ऊब और बेचैनी असली जोखिम का वक़्त है। ऐसा एक काम चुनें जो हाथ और ध्यान दोनों लगाए, सिर्फ समय नहीं।"
       ]
     },
     "stress": {
       "en": [
         "Stress makes the urge louder. Let's lower the volume: 4-7-8 breathing (inhale 4, hold 7, exhale 8) — three rounds right now.",
-        "What's the one thing you can control right now? Do that. The rest can wait."
+        "What's the one thing you can control right now? Do that. The rest can wait.",
+        "Let's shrink it: what is the smallest next step you can actually take in the next ten minutes?"
       ],
       "hi": [
         "तनाव लालसा को तेज़ कर देता है। आवाज़ कम करें: 4-7-8 श्वास (4 सेकंड साँस लें, 7 रोकें, 8 छोड़ें) — अभी तीन चक्र।",
-        "अभी आप कौन सी एक चीज़ नियंत्रित कर सकते हैं? वही करें। बाकी इंतज़ार कर सकती है।"
+        "अभी आप कौन सी एक चीज़ नियंत्रित कर सकते हैं? वही करें। बाकी इंतज़ार कर सकती है।",
+        "इसे छोटा करें: अगले दस मिनट में सबसे छोटा कौन सा कदम ले सकते हैं?"
       ]
     },
     "motivation": {
       "en": [
         "You've come this far. That streak? Proof you can do hard things. One more day. You've got this.",
-        "Remember why you started. That reason is still valid. Let it pull you forward today."
+        "Remember why you started. That reason is still valid. Let it pull you forward today.",
+        "Motivation runs out; routine doesn't. What's the one thing you'll do today even without feeling like it?"
       ],
       "hi": [
         "आप यहाँ तक आए हैं। वह सिलसिला? सबूत कि आप कठिन काम कर सकते हैं। बस एक और दिन। आप कर सकते हैं।",
-        "याद रखें आपने क्यों शुरू किया था। वह वजह अब भी सही है। आज उसे आपको आगे खींचने दें।"
+        "याद रखें आपने क्यों शुरू किया था। वह वजह अब भी सही है। आज उसे आपको आगे खींचने दें।",
+        "मोटिवेशन खत्म होता है, आदत नहीं। आज वह कौन सा एक काम है जो मन न होने पर भी करेंगे?"
       ]
     },
     "check_in": {
       "en": [
         "Hey! How's the day treating you? Any cravings, wins, or just vibes?",
-        "Quick check-in: streak intact? Mood? Need anything — breathing, a distraction, or just someone to listen?"
+        "Quick check-in: streak intact? Mood? Need anything — breathing, a distraction, or just someone to listen?",
+        "Good to see you. What's the honest version of how today is going?"
       ],
       "hi": [
         "अरे! दिन कैसा जा रहा है? कोई लालसा, जीत, या बस हाल-चाल?",
-        "त्वरित जाँच: सिलसिला बरकरार? मूड? कुछ चाहिए — श्वास, ध्यान भटकाना, या बस कोई सुनने वाला?"
+        "त्वरित जाँच: सिलसिला बरकरार? मूड? कुछ चाहिए — श्वास, ध्यान भटकाना, या बस कोई सुनने वाला?",
+        "आपको देखकर अच्छा लगा। आज का दिन सच में कैसा जा रहा है?"
+      ]
+    },
+    "sleep": {
+      "en": [
+        "Late nights are hard on recovery — a tired brain reaches for quick relief. What's keeping you up?",
+        "Try this: phone face-down, lights low, and three slow 4-7-8 breaths. Sleep usually follows a calmer body, not a calmer mind.",
+        "If this is most nights, it's worth mentioning to someone you trust or a doctor rather than fighting it alone."
+      ],
+      "hi": [
+        "देर रात रिकवरी के लिए कठिन होती है — थका दिमाग जल्दी राहत ढूँढता है। नींद नहीं आ रही, मन में क्या चल रहा है?",
+        "यह आज़माएँ: फ़ोन उल्टा रखें, रोशनी कम करें, और तीन बार धीमी 4-7-8 श्वास लें। शरीर शांत होगा तो नींद खुद आएगी।",
+        "अगर ऐसा अक्सर होता है, तो किसी भरोसेमंद इंसान या डॉक्टर से कहना बेहतर है — अकेले लड़ने की ज़रूरत नहीं।"
+      ]
+    },
+    "loneliness": {
+      "en": [
+        "Feeling alone is heavy, and it's one of the most common relapse triggers. You reached out here — that already counts for something.",
+        "One small move: message one person, even just 'hey, thinking of you'. Connection lowers the urge more reliably than willpower.",
+        "Is there someone in your circle — family, a friend, a support group — you could talk to today?"
+      ],
+      "hi": [
+        "अकेलापन भारी होता है, और यह रिलैप्स के सबसे आम ट्रिगर्स में से एक है। आपने यहाँ बात की — यह भी कुछ है।",
+        "एक छोटा कदम: किसी एक को संदेश भेजें, बस 'याद आ रहे हो'। जुड़ाव इच्छाशक्ति से ज़्यादा काम करता है।",
+        "क्या आज किसी अपने — परिवार, दोस्त, या सहायता समूह — से बात कर सकते हैं?"
+      ]
+    },
+    "anger": {
+      "en": [
+        "Anger and cravings share the same wiring — both spike fast and fade. You're noticing it, so you're not on autopilot.",
+        "Before anything else: five slow exhales, each longer than the inhale. Then tell me what happened.",
+        "What set it off? Naming the trigger takes some of its power away."
+      ],
+      "hi": [
+        "गुस्सा और लालसा एक ही तार से जुड़े हैं — दोनों तेज़ी से उठते और उतरते हैं। आपने इसे पहचाना, यानी आप ऑटोपायलट पर नहीं हैं।",
+        "सबसे पहले: पाँच धीमी साँस छोड़ें, हर एक साँस लेने से लंबी। फिर बताइए क्या हुआ।",
+        "किस बात ने भड़काया? ट्रिगर का नाम लेने से उसकी ताकत कुछ कम हो जाती है।"
+      ]
+    },
+    "family": {
+      "en": [
+        "Family can be the safest place and the hardest one at the same time. What happened?",
+        "You can't control what they say — only what you do next. What would you want to do differently?",
+        "If a conversation is coming up, pick one sentence you want to say and one you'll leave out. Want help shaping it?"
+      ],
+      "hi": [
+        "परिवार सबसे सुरक्षित जगह भी हो सकता है और सबसे कठिन भी। क्या हुआ?",
+        "उनकी बात आपके हाथ में नहीं है — अगला कदम आपके हाथ में है। क्या इस बार अलग करना चाहेंगे?",
+        "अगर कोई बातचीत होने वाली है, तो एक वाक्य तय करें जो कहना है और एक जो छोड़ना है। मदद करूँ?"
+      ]
+    },
+    "unknown": {
+      "en": [
+        "I'm a small offline companion, so I won't catch everything. I'm strongest on cravings, stress, boredom, sleep, loneliness, slips, and questions about your own progress — try one of those, or open SOS if it's urgent.",
+        "I didn't quite follow that. Give me a few words: a feeling, a trigger, or a question about your streak."
+      ],
+      "hi": [
+        "मैं एक छोटा ऑफ़लाइन साथी हूँ, इसलिए हर बात समझ नहीं पाता। लालसा, तनाव, ऊब, नींद, अकेलापन, फिसलन और अपनी प्रगति के सवालों में मैं बेहतर हूँ — इनमें से कुछ कहें, या ज़रूरत हो तो SOS खोलें।",
+        "यह बात मैं ठीक से नहीं समझ पाया। कुछ शब्दों में बताइए — कोई भावना, कोई ट्रिगर, या अपने सिलसिले के बारे में सवाल।"
+      ]
+    }
+  },
+  "personal": {
+    "streak": {
+      "en": [
+        "You're on day {days} of your streak. Best run so far: {best} days. Next milestone: {milestone} days — {remaining} to go.",
+        "Day {days} and still going. Your best is {best} days, so you already know you can pass this point."
+      ],
+      "hi": [
+        "आपका सिलसिला अब {days} दिन का है। अब तक का सबसे लंबा: {best} दिन। अगला पड़ाव: {milestone} दिन — {remaining} बाकी।",
+        "आज {days}वाँ दिन, और सिलसिला बना हुआ है। आपका सबसे लंबा {best} दिन रहा है, यानी यहाँ तक आप पहले भी पहुँच चुके हैं।"
+      ]
+    },
+    "money": {
+      "en": [
+        "{money} saved so far — roughly {hours} hours of your life bought back. The numbers are on your side.",
+        "You've kept about {money} in your pocket and reclaimed around {hours} hours. That's the quiet part of recovery nobody claps for."
+      ],
+      "hi": [
+        "अब तक {money} बचे हैं — यानी लगभग {hours} घंटे आपकी ज़िंदगी वापस। आँकड़े आपके पक्ष में हैं।",
+        "आपने करीब {money} बचा लिए और लगभग {hours} घंटे वापस पाए। रिकवरी का यही वह हिस्सा है जिसकी कोई तारीफ़ नहीं करता।"
+      ]
+    },
+    "cravings": {
+      "en": [
+        "You've logged {cravings} cravings today. Most common trigger lately: {trigger}. Logged cravings are easier to spot coming.",
+        "{cravings} cravings logged today. That's data, not failure — patterns are what you can actually work with."
+      ],
+      "hi": [
+        "आज आपने {cravings} लालसा दर्ज की हैं। हाल में सबसे आम ट्रिगर: {trigger}। दर्ज की गई लालसा आने से पहले दिख जाती है।",
+        "आज {cravings} लालसा दर्ज हुई हैं। यह जानकारी है, नाकामी नहीं — पैटर्न ही वह चीज़ है जिस पर काम हो सकता है।"
+      ]
+    },
+    "cravingsZero": {
+      "en": [
+        "Nothing logged today — no cravings recorded. Worth noticing, and worth saying out loud.",
+        "Zero cravings logged today. If that's accurate, take the win. If you rode one out without logging it, that counts too."
+      ],
+      "hi": [
+        "आज कुछ दर्ज नहीं है — कोई लालसा दर्ज नहीं हुई। यह ध्यान देने वाली बात है, और कहने लायक भी।",
+        "आज शून्य लालसा दर्ज हुई। अगर सच है, तो जीत मान लें। अगर बिना दर्ज किए किसी लालसा को पार किया, वह भी गिना जाएगा।"
+      ]
+    },
+    "plan": {
+      "en": [
+        "Action plan today: {done} of {total} goals done. Next one waiting: {goal}.",
+        "You've ticked {done} of {total} plan goals. The unfinished ones aren't failures — they're tomorrow's first move."
+      ],
+      "hi": [
+        "आज की योजना: {total} में से {done} लक्ष्य पूरे। अगला इंतज़ार कर रहा है: {goal}।",
+        "आपने {total} में से {done} लक्ष्य पूरे किए। बाकी नाकामी नहीं — कल का पहला कदम हैं।"
+      ]
+    },
+    "planEmpty": {
+      "en": [
+        "Your action plan is empty. Two or three if-then rules ('if I get a craving at night, I will...') make urges far easier to ride out.",
+        "No plan items yet. Even one rule written down beats ten good intentions remembered."
+      ],
+      "hi": [
+        "आपकी कार्ययोजना खाली है। दो-तीन 'अगर-तो' नियम ('अगर रात में लालसा हो, तो मैं...') लालसा संभालना बहुत आसान बना देते हैं।",
+        "अभी कोई योजना नहीं है। याद रखे हुए दस इरादों से एक लिखा हुआ नियम बेहतर है।"
+      ]
+    },
+    "summary": {
+      "en": [
+        "Day {days} clean, {money} saved, {cravings} cravings logged today. Steady is enough — you don't need a perfect day.",
+        "Here's the honest snapshot: {days} days, {money} saved, {cravings} cravings logged today. Nothing here says you're failing."
+      ],
+      "hi": [
+        "{days} दिन साफ़, {money} बचे, आज {cravings} लालसा दर्ज। स्थिर रहना ही काफ़ी है — हर दिन परफ़ेक्ट होना ज़रूरी नहीं।",
+        "सच्ची तस्वीर: {days} दिन, {money} बचे, आज {cravings} लालसा दर्ज। इसमें कुछ भी यह नहीं कहता कि आप असफल हो रहे हैं।"
+      ]
+    },
+    "fresh": {
+      "en": [
+        "You haven't set a quit date yet, so I can't show a streak. Take the pledge whenever you're ready — no pressure, and it stays on this phone.",
+        "No quit date saved yet. Until you set one I can still help with cravings and stress, just not with streak numbers."
+      ],
+      "hi": [
+        "आपने अभी छोड़ने की तारीख तय नहीं की, इसलिए सिलसिला नहीं दिखा सकता। तैयार हों तब संकल्प लें — कोई दबाव नहीं, और यह इसी फ़ोन पर रहता है।",
+        "अभी कोई तारीख दर्ज नहीं है। जब तक तय न हो, मैं लालसा और तनाव में मदद कर सकता हूँ — सिलसिले के आँकड़ों में नहीं।"
       ]
     }
   },

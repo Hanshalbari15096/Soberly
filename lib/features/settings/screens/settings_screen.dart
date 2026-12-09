@@ -18,6 +18,7 @@ import '../../action_plan/providers/action_plan_providers.dart';
 import '../../journal/providers/insights_providers.dart';
 import '../../journal/providers/journal_providers.dart';
 import '../../mitr/providers/mitr_provider.dart';
+import '../../mitr/providers/mitr_settings_provider.dart';
 import '../../onboarding/screens/persona_screen.dart';
 import '../../onboarding/screens/privacy_screen.dart';
 import '../../pledge/screens/pledge_screen.dart';
@@ -57,6 +58,7 @@ class SettingsScreen extends ConsumerWidget {
 
     await ref.read(appDatabaseProvider).wipeAllData();
     await ref.read(sharedPreferencesProvider).clear();
+    await ref.read(mitrSettingsProvider.notifier).clear();
     await ref.read(reminderServiceProvider).cancelAll();
     await ref.read(remindersProvider.notifier).reset();
 
@@ -243,6 +245,17 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 10),
           const _LockSettingsCard(),
           const SizedBox(height: 24),
+          _SectionLabel(text: l10n.settingsMitr),
+          Text(
+            l10n.settingsMitrBody,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
+              height: 1.5,
+            ),
+          ),
+          const SizedBox(height: 10),
+          const _MitrSettingsCard(),
+          const SizedBox(height: 24),
           _SectionLabel(text: l10n.settingsReminders),
           Text(
             l10n.settingsRemindersBody,
@@ -395,6 +408,167 @@ class _LockSettingsCard extends ConsumerWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Online Mitr is opt-in and off by default. With no key there is no outbound
+/// call at all, which is what keeps the "stays on this phone" promise honest.
+class _MitrSettingsCard extends ConsumerWidget {
+  const _MitrSettingsCard();
+
+  Future<void> _promptKey(
+    BuildContext context,
+    WidgetRef ref, {
+    bool enableAfterSave = false,
+  }) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final key = await showDialog<String>(
+      context: context,
+      builder: (_) => const _MitrKeyDialog(),
+    );
+    if (key == null || key.isEmpty) return;
+
+    await ref.read(mitrSettingsProvider.notifier).saveKey(key);
+    if (enableAfterSave) {
+      await ref.read(mitrSettingsProvider.notifier).setEnabled(true);
+    }
+    messenger.showSnackBar(SnackBar(content: Text(l10n.settingsMitrSaved)));
+  }
+
+  Future<void> _removeKey(BuildContext context, WidgetRef ref) async {
+    final l10n = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    await ref.read(mitrSettingsProvider.notifier).clear();
+    messenger.showSnackBar(SnackBar(content: Text(l10n.settingsMitrRemoved)));
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    final settings = ref.watch(mitrSettingsProvider);
+    final enabled = settings.isUsable;
+
+    return ClayCard(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      child: Column(
+        children: [
+          _SwitchRow(
+            icon: enabled ? Icons.cloud_done_rounded : Icons.cloud_off_rounded,
+            title: Text(
+              l10n.settingsMitrEnable,
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+            subtitle: settings.hasKey
+                ? l10n.settingsMitrKeyPresent
+                : l10n.settingsMitrKeyMissing,
+            value: enabled,
+            onChanged: (value) async {
+              if (value && !settings.hasKey) {
+                // Ask for the key first rather than switching on an empty
+                // credential — "enabled" should always mean "will work".
+                await _promptKey(context, ref, enableAfterSave: true);
+                return;
+              }
+              await ref.read(mitrSettingsProvider.notifier).setEnabled(value);
+            },
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Wrap(
+              spacing: 4,
+              children: [
+                TextButton.icon(
+                  icon: const Icon(Icons.key_rounded, size: 18),
+                  label: Text(
+                    settings.hasKey
+                        ? l10n.settingsMitrChangeKey
+                        : l10n.settingsMitrAddKey,
+                  ),
+                  onPressed: () => _promptKey(context, ref),
+                ),
+                if (settings.hasKey)
+                  TextButton.icon(
+                    icon: const Icon(Icons.delete_outline_rounded, size: 18),
+                    label: Text(l10n.settingsMitrRemoveKey),
+                    onPressed: () => _removeKey(context, ref),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The key never appears in the settings list itself — it is entered once, in a
+/// dialog, and stored in the platform keystore.
+class _MitrKeyDialog extends StatefulWidget {
+  const _MitrKeyDialog();
+
+  @override
+  State<_MitrKeyDialog> createState() => _MitrKeyDialogState();
+}
+
+class _MitrKeyDialogState extends State<_MitrKeyDialog> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
+
+    return AlertDialog(
+      title: Text(l10n.settingsMitrKeyTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          TextField(
+            controller: _controller,
+            autofocus: true,
+            obscureText: true,
+            autocorrect: false,
+            enableSuggestions: false,
+            decoration: InputDecoration(
+              labelText: l10n.settingsMitrKeyLabel,
+              hintText: l10n.settingsMitrKeyHint,
+            ),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            l10n.settingsMitrKeyHelp,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+              height: 1.4,
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        FilledButton(
+          onPressed: () {
+            final value = _controller.text.trim();
+            Navigator.of(context).pop(value.isEmpty ? null : value);
+          },
+          child: Text(l10n.settingsMitrSave),
+        ),
+      ],
     );
   }
 }

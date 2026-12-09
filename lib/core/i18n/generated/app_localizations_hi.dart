@@ -131,6 +131,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mitrSuggestionStress => 'काम का तनाव है';
 
   @override
+  String get mitrSuggestionSleep => 'नींद नहीं आ रही';
+
+  @override
+  String get mitrSuggestionLonely => 'अकेला महसूस हो रहा है';
+
+  @override
   String streakDays(num count) {
     return '$count दिन';
   }
@@ -1739,4 +1745,88 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get couldNotOpenLink =>
       'लिंक अभी नहीं खुल सका। आप नीचे ऑफ़लाइन सारांश पढ़ सकते हैं।';
+
+  @override
+  String get mitrIntentCraving => 'लालसा';
+
+  @override
+  String get mitrIntentRelapse => 'फिसलन / अपराध-भाव';
+
+  @override
+  String get mitrIntentBoredom => 'ऊब';
+
+  @override
+  String get mitrIntentStress => 'तनाव';
+
+  @override
+  String get mitrIntentMotivation => 'हौसला';
+
+  @override
+  String get mitrIntentCheckIn => 'हाल-चाल';
+
+  @override
+  String get mitrIntentSleep => 'नींद';
+
+  @override
+  String get mitrIntentLoneliness => 'अकेलापन';
+
+  @override
+  String get mitrIntentAnger => 'गुस्सा';
+
+  @override
+  String get mitrIntentFamily => 'परिवार';
+
+  @override
+  String get mitrIntentGeneral => 'सामान्य';
+
+  @override
+  String get settingsMitr => 'मित्र AI';
+
+  @override
+  String get settingsMitrBody =>
+      'मित्र डिफ़ॉल्ट रूप से ऑफ़लाइन जवाब देता है। लंबी, खुली बातचीत के लिए आप अपनी AI कुंजी जोड़ सकते हैं। ऑनलाइन जवाब चालू होने पर इस चैट के संदेश उसी सेवा को भेजे जाते हैं; इस फ़ोन की बाकी कोई जानकारी नहीं।';
+
+  @override
+  String get settingsMitrEnable => 'ऑनलाइन जवाब';
+
+  @override
+  String get settingsMitrKeyMissing =>
+      'कोई कुंजी नहीं — मित्र ऑफ़लाइन ही रहेगा।';
+
+  @override
+  String get settingsMitrKeyPresent => 'कुंजी इस फ़ोन पर सहेजी गई है।';
+
+  @override
+  String get settingsMitrAddKey => 'कुंजी जोड़ें';
+
+  @override
+  String get settingsMitrChangeKey => 'कुंजी बदलें';
+
+  @override
+  String get settingsMitrRemoveKey => 'कुंजी हटाएँ';
+
+  @override
+  String get settingsMitrKeyTitle => 'AI सेवा की कुंजी';
+
+  @override
+  String get settingsMitrKeyLabel => 'API कुंजी';
+
+  @override
+  String get settingsMitrKeyHint => 'gsk_... या xai-...';
+
+  @override
+  String get settingsMitrKeyHelp =>
+      'Groq (gsk_) या xAI (xai-) कुंजी चिपकाएँ। यह इस फ़ोन के सुरक्षित स्टोरेज में रहती है और सिर्फ़ उसी सेवा को भेजे गए अनुरोध में इस्तेमाल होती है।';
+
+  @override
+  String get settingsMitrSave => 'सहेजें';
+
+  @override
+  String get settingsMitrSaved => 'कुंजी सहेजी गई। ऑनलाइन जवाब तैयार हैं।';
+
+  @override
+  String get settingsMitrRemoved => 'कुंजी हटाई गई। मित्र फिर ऑफ़लाइन है।';
+
+  @override
+  String get settingsMitrEnableHint => 'पहले कुंजी जोड़ें।';
 }

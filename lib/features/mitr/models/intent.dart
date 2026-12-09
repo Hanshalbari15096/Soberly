@@ -5,6 +5,10 @@ enum Intent {
   stress,
   motivation,
   checkIn,
+  sleep,
+  loneliness,
+  anger,
+  family,
   unknown,
 }
 
@@ -16,6 +20,10 @@ extension IntentExtension on Intent {
     Intent.stress => 'stress',
     Intent.motivation => 'motivation',
     Intent.checkIn => 'check_in',
+    Intent.sleep => 'sleep',
+    Intent.loneliness => 'loneliness',
+    Intent.anger => 'anger',
+    Intent.family => 'family',
     Intent.unknown => 'unknown',
   };
 }
@@ -27,6 +35,10 @@ Intent intentFromKey(String key) => switch (key) {
   'stress' => Intent.stress,
   'motivation' => Intent.motivation,
   'check_in' => Intent.checkIn,
+  'sleep' => Intent.sleep,
+  'loneliness' => Intent.loneliness,
+  'anger' => Intent.anger,
+  'family' => Intent.family,
   _ => Intent.unknown,
 };
 

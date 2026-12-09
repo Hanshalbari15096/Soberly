@@ -131,6 +131,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mitrSuggestionStress => 'Stress at work';
 
   @override
+  String get mitrSuggestionSleep => 'I can\'t sleep';
+
+  @override
+  String get mitrSuggestionLonely => 'I feel alone';
+
+  @override
   String streakDays(num count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -1759,4 +1765,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get couldNotOpenLink =>
       'Could not open link right now. You can still use the offline summary below.';
+
+  @override
+  String get mitrIntentCraving => 'Craving';
+
+  @override
+  String get mitrIntentRelapse => 'Relapse / guilt';
+
+  @override
+  String get mitrIntentBoredom => 'Boredom';
+
+  @override
+  String get mitrIntentStress => 'Stress';
+
+  @override
+  String get mitrIntentMotivation => 'Motivation';
+
+  @override
+  String get mitrIntentCheckIn => 'Check-in';
+
+  @override
+  String get mitrIntentSleep => 'Sleep';
+
+  @override
+  String get mitrIntentLoneliness => 'Loneliness';
+
+  @override
+  String get mitrIntentAnger => 'Anger';
+
+  @override
+  String get mitrIntentFamily => 'Family';
+
+  @override
+  String get mitrIntentGeneral => 'General';
+
+  @override
+  String get settingsMitr => 'Mitr AI';
+
+  @override
+  String get settingsMitrBody =>
+      'Mitr answers offline by default. You can add your own AI key for longer, free-form conversations. When online answers are on, the messages in this chat are sent to that provider; nothing else on this phone is.';
+
+  @override
+  String get settingsMitrEnable => 'Online answers';
+
+  @override
+  String get settingsMitrKeyMissing => 'No key added — Mitr stays offline.';
+
+  @override
+  String get settingsMitrKeyPresent => 'Key saved on this phone.';
+
+  @override
+  String get settingsMitrAddKey => 'Add key';
+
+  @override
+  String get settingsMitrChangeKey => 'Change key';
+
+  @override
+  String get settingsMitrRemoveKey => 'Remove key';
+
+  @override
+  String get settingsMitrKeyTitle => 'AI provider key';
+
+  @override
+  String get settingsMitrKeyLabel => 'API key';
+
+  @override
+  String get settingsMitrKeyHint => 'gsk_... or xai-...';
+
+  @override
+  String get settingsMitrKeyHelp =>
+      'Paste a Groq (gsk_) or xAI (xai-) key. It is kept in this phone\'s secure storage and only used for requests to that provider.';
+
+  @override
+  String get settingsMitrSave => 'Save';
+
+  @override
+  String get settingsMitrSaved => 'Key saved. Online answers are ready.';
+
+  @override
+  String get settingsMitrRemoved => 'Key removed. Mitr is offline again.';
+
+  @override
+  String get settingsMitrEnableHint => 'Add a key first.';
 }

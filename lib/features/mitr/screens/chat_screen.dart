@@ -10,6 +10,7 @@ import '../models/crisis.dart';
 import '../models/intent.dart';
 import 'crisis_modal.dart';
 import '../providers/mitr_provider.dart';
+import '../providers/mitr_settings_provider.dart';
 
 /// Mitr — the offline companion.
 ///
@@ -34,12 +35,14 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   bool _showCrisisModal = false;
   CrisisEvent? _lastCrisisEvent;
 
-  final List<(String, Intent)> _contextChips = const [
-    ("Craving है", Intent.cravingUrge),
-    ('Motivation दो', Intent.motivation),
-    ('Help समझो', Intent.checkIn),
-    ("I'm bored", Intent.boredom),
-    ('Stress at work', Intent.stress),
+  static const List<Intent> _contextChips = [
+    Intent.cravingUrge,
+    Intent.motivation,
+    Intent.checkIn,
+    Intent.boredom,
+    Intent.stress,
+    Intent.sleep,
+    Intent.loneliness,
   ];
 
   @override
@@ -58,6 +61,17 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
         setState(() {
           _showCrisisModal = true;
           _lastCrisisEvent = next.lastCrisisEvent;
+        });
+      }
+
+      // A streamed reply grows inside one bubble, so the list only has to
+      // follow while the user is already at the bottom. If they scrolled up to
+      // re-read something, leave them there.
+      if (next.isTyping && _isNearBottom()) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted || !_scrollController.hasClients) return;
+          _scrollController
+              .jumpTo(_scrollController.position.maxScrollExtent);
         });
       }
     });
@@ -106,6 +120,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
     _scrollToBottom();
   }
 
+  /// True when the viewport is at (or within one short swipe of) the bottom.
+  /// Before the first message there is nothing to scroll, so the growing reply
+  /// should still be followed.
+  bool _isNearBottom() {
+    if (!_scrollController.hasClients) return true;
+    final position = _scrollController.position;
+    return (position.maxScrollExtent - position.pixels) < 120;
+  }
+
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
@@ -125,14 +148,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
 
   void _onContextChipTap(Intent intent) {
     final l10n = AppLocalizations.of(context)!;
-    final text = switch (intent) {
-      Intent.cravingUrge => l10n.mitrSuggestionCraving,
-      Intent.motivation => l10n.mitrSuggestionMotivation,
-      Intent.boredom => l10n.mitrSuggestionBoredom,
-      Intent.stress => l10n.mitrSuggestionStress,
-      _ => l10n.mitrSuggestionCheckIn,
-    };
-    _textController.text = text;
+    _textController.text = _suggestionLabel(l10n, intent);
     _sendMessage();
   }
 
@@ -147,6 +163,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
   @override
   Widget build(BuildContext context) {
     final chatState = ref.watch(chatControllerProvider);
+    // "Online" means the user opted in *and* a key is stored — not merely that
+    // the last reply happened to come from the model. Otherwise the badge would
+    // read "Offline" right up until the first streamed answer.
+    final onlineEnabled = ref.watch(mitrOnlineEnabledProvider);
     final canPop = context.canPop();
 
     return Scaffold(
@@ -162,7 +182,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen>
                       Space.gutter, Space.xs, Space.gutter, 0),
                   child: _MitrHeader(
                     breathController: _breathController,
-                    isOnline: chatState.isOnlineActive,
+                    isOnline: onlineEnabled || chatState.isOnlineActive,
                     onBack: canPop ? () => context.pop() : null,
                   ),
                 ),
@@ -417,6 +437,8 @@ class _EmptyState extends StatelessWidget {
           (Intent.motivation, AccentTone.teal),
           (Intent.boredom, AccentTone.sky),
           (Intent.stress, AccentTone.rose),
+          (Intent.sleep, AccentTone.sky),
+          (Intent.loneliness, AccentTone.plum),
           (Intent.checkIn, AccentTone.plum),
         ])
           Padding(
@@ -449,13 +471,7 @@ class _SuggestionRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final t = Tone.fromTheme(context, tone);
 
-    final label = switch (intent) {
-      Intent.cravingUrge => l10n.mitrSuggestionCraving,
-      Intent.motivation => l10n.mitrSuggestionMotivation,
-      Intent.boredom => l10n.mitrSuggestionBoredom,
-      Intent.stress => l10n.mitrSuggestionStress,
-      _ => l10n.mitrSuggestionCheckIn,
-    };
+    final label = _suggestionLabel(l10n, intent);
 
     return GlassPanel(
       tint: t.fill,
@@ -472,6 +488,8 @@ class _SuggestionRow extends StatelessWidget {
               Intent.motivation => Icons.bolt_rounded,
               Intent.boredom => Icons.hourglass_empty_rounded,
               Intent.stress => Icons.spa_rounded,
+              Intent.sleep => Icons.bedtime_rounded,
+              Intent.loneliness => Icons.person_outline_rounded,
               _ => Icons.check_circle_outline_rounded,
             },
             size: 17,
@@ -554,7 +572,7 @@ class _ChatBubble extends StatelessWidget {
                       message.detectedIntent != Intent.unknown) ...[
                     const SizedBox(height: Space.xs),
                     GlassChip(
-                      label: _intentLabel(message.detectedIntent!),
+                      label: _intentLabel(l10n, message.detectedIntent!),
                       tone: isUser ? AccentTone.sand : AccentTone.teal,
                     ),
                   ],
@@ -653,19 +671,38 @@ class _ChatBubble extends StatelessWidget {
         _ => null,
       };
 
-  String _intentLabel(Intent intent) => switch (intent) {
-        Intent.cravingUrge => 'Craving',
-        Intent.relapseGuilt => 'Relapse / Guilt',
-        Intent.boredom => 'Boredom',
-        Intent.stress => 'Stress',
-        Intent.motivation => 'Motivation',
-        Intent.checkIn => 'Check-in',
-        _ => 'General',
-      };
-
   String _formatTime(DateTime time) =>
       '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
 }
+
+/// Chip label for a detected intent. Every label comes from the ARB catalogue:
+/// a conversation that mixes Hindi and English UI must not leak English-only
+/// tags into the Hindi build.
+String _intentLabel(AppLocalizations l10n, Intent intent) => switch (intent) {
+      Intent.cravingUrge => l10n.mitrIntentCraving,
+      Intent.relapseGuilt => l10n.mitrIntentRelapse,
+      Intent.boredom => l10n.mitrIntentBoredom,
+      Intent.stress => l10n.mitrIntentStress,
+      Intent.motivation => l10n.mitrIntentMotivation,
+      Intent.checkIn => l10n.mitrIntentCheckIn,
+      Intent.sleep => l10n.mitrIntentSleep,
+      Intent.loneliness => l10n.mitrIntentLoneliness,
+      Intent.anger => l10n.mitrIntentAnger,
+      Intent.family => l10n.mitrIntentFamily,
+      Intent.unknown => l10n.mitrIntentGeneral,
+    };
+
+/// The sentence a suggestion chip sends on the user's behalf.
+String _suggestionLabel(AppLocalizations l10n, Intent intent) =>
+    switch (intent) {
+      Intent.cravingUrge => l10n.mitrSuggestionCraving,
+      Intent.motivation => l10n.mitrSuggestionMotivation,
+      Intent.boredom => l10n.mitrSuggestionBoredom,
+      Intent.stress => l10n.mitrSuggestionStress,
+      Intent.sleep => l10n.mitrSuggestionSleep,
+      Intent.loneliness => l10n.mitrSuggestionLonely,
+      _ => l10n.mitrSuggestionCheckIn,
+    };
 
 /// Inline crisis support. Deliberately louder than any other card, but it
 /// never replaces the modal — it is a second chance to reach the helpline.
@@ -772,11 +809,13 @@ class _InlineCrisisCard extends StatelessWidget {
 class _ContextChips extends StatelessWidget {
   const _ContextChips({required this.chips, required this.onTap});
 
-  final List<(String, Intent)> chips;
+  final List<Intent> chips;
   final void Function(Intent) onTap;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.fromLTRB(Space.gutter, 6, Space.gutter, 6),
@@ -785,9 +824,9 @@ class _ContextChips extends StatelessWidget {
           for (var index = 0; index < chips.length; index++) ...[
             if (index > 0) const SizedBox(width: 6),
             GlassChip(
-              label: chips[index].$1,
+              label: _suggestionLabel(l10n, chips[index]),
               tone: index.isEven ? AccentTone.sky : AccentTone.sand,
-              onTap: () => onTap(chips[index].$2),
+              onTap: () => onTap(chips[index]),
             ),
           ],
         ],
