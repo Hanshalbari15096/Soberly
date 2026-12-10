@@ -94,4 +94,121 @@ void main() {
       ['Push-ups & Fitness', 'Reading & Learning', 'Sketching'],
     );
   });
+
+  Future<SharedPreferences> pumpIntake(
+    WidgetTester tester,
+    Locale locale,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final router = GoRouter(
+      initialLocation: '/intake',
+      routes: [
+        GoRoute(
+          path: '/intake',
+          builder: (_, __) => const IntakeScreen(),
+        ),
+        GoRoute(
+          path: '/privacy',
+          builder: (_, __) => const Scaffold(body: Text('PRIVACY_SCREEN')),
+        ),
+      ],
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [sharedPreferencesProvider.overrideWithValue(prefs)],
+        child: MaterialApp.router(
+          theme: lightTheme,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: locale,
+          routerConfig: router,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    return prefs;
+  }
+
+  testWidgets('IntakeScreen renders fully in Hindi when Hindi is selected',
+      (tester) async {
+    final prefs = await pumpIntake(tester, const Locale('hi'));
+
+    // Step 1: every visible element is Hindi, nothing English leaks.
+    expect(find.text('चरण 1 / 4'), findsOneWidget);
+    expect(find.text('आप किन आदतों को हराना चाहते हैं?'), findsOneWidget);
+    expect(find.text('धूम्रपान / सिगरेट'), findsOneWidget);
+    expect(find.text('शराब / मदिरापान'), findsOneWidget);
+    expect(find.text('Which habits do you want to conquer?'), findsNothing);
+    expect(find.text('Smoking / Cigarettes'), findsNothing);
+    expect(find.text('Next'), findsNothing);
+    expect(find.text('आगे'), findsOneWidget);
+
+    await tester.tap(find.text('धूम्रपान / सिगरेट'));
+    await tester.pump();
+    await tester.tap(find.text('आगे'));
+    await tester.pumpAndSettle();
+
+    // Step 2: duration question + options in Hindi.
+    expect(find.text('चरण 2 / 4'), findsOneWidget);
+    expect(find.text('आप यह कितने समय से झेल रहे हैं?'), findsOneWidget);
+    expect(find.text('1 - 3 वर्ष'), findsOneWidget);
+    await tester.tap(find.text('1 - 3 वर्ष'));
+    await tester.pump();
+    await tester.tap(find.text('आगे'));
+    await tester.pumpAndSettle();
+
+    // Step 3: hobby question + option in Hindi.
+    expect(find.text('आपको कौन से स्वस्थ शौक या आदतें पसंद हैं?'),
+        findsOneWidget);
+    expect(find.text('पुश-अप्स और फिटनेस'), findsOneWidget);
+    await tester.tap(find.text('पुश-अप्स और फिटनेस'));
+    await tester.pump();
+    await tester.tap(find.text('आगे'));
+    await tester.pumpAndSettle();
+
+    // Step 4: challenge card + CTA in Hindi.
+    expect(find.text('10 पुश-अप्स क्रेविंग क्रशर चुनौती 💪'), findsOneWidget);
+    await tester.tap(find.byType(Checkbox));
+    await tester.pump();
+    await tester.tap(find.text('चुनौती स्वीकार करें और आगे बढ़ें 💪'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('PRIVACY_SCREEN'), findsOneWidget);
+    // Storage stays canonical English regardless of display language.
+    expect(
+      prefs.getStringList(PrefKeys.addictionTypesList),
+      ['Smoking / Cigarettes'],
+    );
+    expect(
+      prefs.getStringList(PrefKeys.preferredHabitsList),
+      ['Push-ups & Fitness'],
+    );
+    expect(prefs.getString(PrefKeys.startedDuration), '1 - 3 years');
+  });
+
+  testWidgets('IntakeScreen renders fully in Gujarati when Gujarati selected',
+      (tester) async {
+    await pumpIntake(tester, const Locale('gu'));
+
+    expect(find.text('પગલું 1 / 4'), findsOneWidget);
+    expect(find.text('તમે કઈ ટેવોને જીતવા માંગો છો?'), findsOneWidget);
+    expect(find.text('ધૂમ્રપાન / સિગારેટ'), findsOneWidget);
+    expect(find.text('આલ્કોહોલ / દારૂ'), findsOneWidget);
+    expect(find.text('Which habits do you want to conquer?'), findsNothing);
+    expect(find.text('Smoking / Cigarettes'), findsNothing);
+    expect(find.text('Next'), findsNothing);
+    expect(find.text('આગળ'), findsOneWidget);
+
+    await tester.tap(find.text('ધૂમ્રપાન / સિગારેટ'));
+    await tester.pump();
+    await tester.tap(find.text('આગળ'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('પગલું 2 / 4'), findsOneWidget);
+    expect(find.text('તમે આ કેટલા સમયથી સહન કરી રહ્યા છો?'), findsOneWidget);
+    expect(find.text('1 - 3 વર્ષ'), findsOneWidget);
+    expect(find.text('How long have you been dealing with this?'),
+        findsNothing);
+  });
 }

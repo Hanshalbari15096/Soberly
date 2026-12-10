@@ -189,6 +189,91 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shareCertificate => 'प्रमाणपत्र साझा करें';
 
   @override
+  String get certificateSaved =>
+      'प्रमाणपत्र सहेजा गया! अपने गैलरी में निर्यात करने के लिए शेयर पर टैप करें।';
+
+  @override
+  String get certificateSaveToDevice => 'डिवाइस में सहेजें';
+
+  @override
+  String get goToHomeLabel => 'होम पर जाएं';
+
+  @override
+  String certificateFailedShare(String error) {
+    return 'शेयर करने में विफल: $error';
+  }
+
+  @override
+  String certificateFailedSave(String error) {
+    return 'सहेजने में विफल: $error';
+  }
+
+  @override
+  String get certificateShareText => 'मेरा Soberly प्रमाणपत्र';
+
+  @override
+  String get certificateShareSubject => 'Soberly — मेरा नशा-मुक्ति संकल्प';
+
+  @override
+  String get pledgeAddedToWall => 'संकल्प दीवार में जुड़ गया! 💪';
+
+  @override
+  String get addToWall => 'दीवार में जोड़ें';
+
+  @override
+  String get newPledgeHint => 'मेरा संकल्प है कि...';
+
+  @override
+  String get pledgeSuggestionsHeading => 'या इनमें से किसी एक से शुरुआत करें:';
+
+  @override
+  String get pledgeSuggestionOneDay => 'एक समय में एक दिन';
+
+  @override
+  String get pledgeSuggestionOneDayText =>
+      'एक समय में एक दिन। आज मैं रिकवरी चुनता हूँ।';
+
+  @override
+  String get pledgeSuggestionRecovery => 'मैं रिकवरी चुनता हूँ';
+
+  @override
+  String get pledgeSuggestionRecoveryText =>
+      'आज और हर आने वाले दिन मैं रिकवरी चुनता हूँ।';
+
+  @override
+  String get pledgeSuggestionFamily => 'अपने परिवार के लिए';
+
+  @override
+  String get pledgeSuggestionFamilyText =>
+      'मेरा परिवार असली मुझे हकदार है। आज मैं उन्हें चुनता हूँ।';
+
+  @override
+  String get pledgeSuggestionForgive => 'मैं खुद को माफ करता हूँ';
+
+  @override
+  String get pledgeSuggestionForgiveText =>
+      'मैं कल के लिए खुद को माफ करता हूँ। आज एक नया मौका है।';
+
+  @override
+  String get wisdomUpvotes => 'अपवोट';
+
+  @override
+  String get wisdomCleanTime => 'साफ़ समय';
+
+  @override
+  String get shareStory => 'कहानी शेयर करें';
+
+  @override
+  String shareWisdomText(String text, String author, int days) {
+    return '$text\n\n— $author, $days दिन साफ़\nSoberly से शेयर किया गया';
+  }
+
+  @override
+  String shareStoryText(String title, String content) {
+    return '$title\n\n$content\n\n— Soberly से शेयर किया गया';
+  }
+
+  @override
   String get logCraving => 'लालसा दर्ज करें';
 
   @override
@@ -972,6 +1057,96 @@ class AppLocalizationsHi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String intakeStepOf(int current, int total) {
+    return 'चरण $current / $total';
+  }
+
+  @override
+  String get intakeAcceptChallengeContinue =>
+      'चुनौती स्वीकार करें और आगे बढ़ें 💪';
+
+  @override
+  String get intakeAddictionQuestion => 'आप किन आदतों को हराना चाहते हैं?';
+
+  @override
+  String get intakeDurationQuestion => 'आप यह कितने समय से झेल रहे हैं?';
+
+  @override
+  String get intakeDurationHint =>
+      'आपके समय-क्रम को समझने से हमें वापसी के जोखिम के संकेत बेहतर बनाने में मदद मिलती है।';
+
+  @override
+  String get intakeHobbyQuestion => 'आपको कौन से स्वस्थ शौक या आदतें पसंद हैं?';
+
+  @override
+  String get intakeChallengeTitle => '10 पुश-अप्स क्रेविंग क्रशर चुनौती 💪';
+
+  @override
+  String get intakeChallengeBody =>
+      'जब भी तलब उठे, नीचे गिरकर इसके बजाय 10 पुश-अप्स करें। शारीरिक मेहनत आपके तंत्रिका तंत्र में प्राकृतिक एंडोर्फिन भर देती है और 60 सेकंड से भी कम में तलब खत्म कर देती है।';
+
+  @override
+  String get intakeChallengeAccept =>
+      'मुझे 10 पुश-अप्स क्रेविंग क्रशर चुनौती स्वीकार है!';
+
+  @override
+  String get intakeAddictionSmoking => 'धूम्रपान / सिगरेट';
+
+  @override
+  String get intakeAddictionVaping => 'वेपिंग / ई-सिगरेट';
+
+  @override
+  String get intakeAddictionAlcohol => 'शराब / मदिरापान';
+
+  @override
+  String get intakeAddictionPhone => 'फोन / स्क्रीन की लत';
+
+  @override
+  String get intakeAddictionGambling => 'जुआ / सट्टेबाजी';
+
+  @override
+  String get intakeAddictionOther => 'अन्य पदार्थ';
+
+  @override
+  String get intakeDurationRecent => '6 महीने से कम';
+
+  @override
+  String get intakeDurationRecentSub => 'हाल की आदत';
+
+  @override
+  String get intakeDurationUnderYear => '6 - 12 महीने';
+
+  @override
+  String get intakeDurationUnderYearSub => 'एक साल से कम';
+
+  @override
+  String get intakeDurationDeveloping => '1 - 3 वर्ष';
+
+  @override
+  String get intakeDurationDevelopingSub => 'बढ़ती हुई आदत';
+
+  @override
+  String get intakeDurationLongTerm => '3 वर्ष से अधिक';
+
+  @override
+  String get intakeDurationLongTermSub => 'लंबे समय की आदत';
+
+  @override
+  String get intakeHobbyPushups => 'पुश-अप्स और फिटनेस';
+
+  @override
+  String get intakeHobbyReading => 'पढ़ना और सीखना';
+
+  @override
+  String get intakeHobbyMusic => 'संगीत और रचनात्मक कला';
+
+  @override
+  String get intakeHobbyMeditation => 'ध्यान और श्वास';
+
+  @override
+  String get intakeHobbySports => 'बाहरी खेल';
 
   @override
   String get intakeAddictionHint =>

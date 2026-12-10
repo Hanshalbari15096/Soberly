@@ -48,7 +48,7 @@ class _NewPledgeScreenState extends ConsumerState<NewPledgeScreen> {
       context.pop();
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Pledge added to the wall! 💪'),
+          content: Text(l10n.pledgeAddedToWall),
           behavior: SnackBarBehavior.floating,
         ),
       );
@@ -100,7 +100,7 @@ class _NewPledgeScreenState extends ConsumerState<NewPledgeScreen> {
                 focusNode: _focusNode,
                 maxLines: 6,
                 minLines: 4,
-                hint: 'I promise to...',
+                hint: l10n.newPledgeHint,
                 textInputAction: TextInputAction.newline,
               ),
 
@@ -108,7 +108,7 @@ class _NewPledgeScreenState extends ConsumerState<NewPledgeScreen> {
 
               // Quick suggestions
               Text(
-                'Or start with one of these:',
+                l10n.pledgeSuggestionsHeading,
                 style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.w600,
                 ),
@@ -119,27 +119,27 @@ class _NewPledgeScreenState extends ConsumerState<NewPledgeScreen> {
                 runSpacing: 8,
                 children: [
                   _SuggestionChip(
-                    label: 'One day at a time',
+                    label: l10n.pledgeSuggestionOneDay,
                     onTap: () {
-                      _controller.text = 'One day at a time. I choose recovery today.';
+                      _controller.text = l10n.pledgeSuggestionOneDayText;
                     },
                   ),
                   _SuggestionChip(
-                    label: 'I choose recovery',
+                    label: l10n.pledgeSuggestionRecovery,
                     onTap: () {
-                      _controller.text = 'I choose recovery today and every day after.';
+                      _controller.text = l10n.pledgeSuggestionRecoveryText;
                     },
                   ),
                   _SuggestionChip(
-                    label: 'For my family',
+                    label: l10n.pledgeSuggestionFamily,
                     onTap: () {
-                      _controller.text = 'My family deserves the real me. Today I choose them.';
+                      _controller.text = l10n.pledgeSuggestionFamilyText;
                     },
                   ),
                   _SuggestionChip(
-                    label: 'I forgive myself',
+                    label: l10n.pledgeSuggestionForgive,
                     onTap: () {
-                      _controller.text = 'I forgive myself for yesterday. Today is a new chance.';
+                      _controller.text = l10n.pledgeSuggestionForgiveText;
                     },
                   ),
                 ],
@@ -154,7 +154,7 @@ class _NewPledgeScreenState extends ConsumerState<NewPledgeScreen> {
                 variant: ClayButtonVariant.primary,
                 size: ClayButtonSize.large,
                 isFullWidth: true,
-                child: Text('Add to Wall'),
+                child: Text(l10n.addToWall),
               ),
               const SizedBox(height: 12),
 
@@ -165,7 +165,7 @@ class _NewPledgeScreenState extends ConsumerState<NewPledgeScreen> {
                 variant: ClayButtonVariant.ghost,
                 size: ClayButtonSize.large,
                 isFullWidth: true,
-                child: const Text('Cancel'),
+                child: Text(l10n.cancel),
               ),
             ],
           ),

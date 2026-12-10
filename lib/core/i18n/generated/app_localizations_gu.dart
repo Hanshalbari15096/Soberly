@@ -196,6 +196,91 @@ class AppLocalizationsGu extends AppLocalizations {
   String get shareCertificate => 'પ્રમાણપત્ર શેર કરો';
 
   @override
+  String get certificateSaved =>
+      'પ્રમાણપત્ર સાચવાયું! તમારી ગેલેરીમાં નિકાસ કરવા શેર પર ટેપ કરો.';
+
+  @override
+  String get certificateSaveToDevice => 'ડિવાઇસમાં સાચવો';
+
+  @override
+  String get goToHomeLabel => 'હોમ પર જાઓ';
+
+  @override
+  String certificateFailedShare(String error) {
+    return 'શેર કરવામાં નિષ્ફળ: $error';
+  }
+
+  @override
+  String certificateFailedSave(String error) {
+    return 'સાચવવામાં નિષ્ફળ: $error';
+  }
+
+  @override
+  String get certificateShareText => 'મારું Soberly પ્રમાણપત્ર';
+
+  @override
+  String get certificateShareSubject => 'Soberly — મારો નશા-મુક્તિ સંકલ્પ';
+
+  @override
+  String get pledgeAddedToWall => 'સંકલ્પ દીવાલમાં ઉમેરાયો! 💪';
+
+  @override
+  String get addToWall => 'દીવાલમાં ઉમેરો';
+
+  @override
+  String get newPledgeHint => 'હું સંકલ્પ લઉં છું...';
+
+  @override
+  String get pledgeSuggestionsHeading => 'અથવા આમાંથી એકથી શરૂઆત કરો:';
+
+  @override
+  String get pledgeSuggestionOneDay => 'એક સમયે એક દિવસ';
+
+  @override
+  String get pledgeSuggestionOneDayText =>
+      'એક સમયે એક દિવસ. આજે હું સ્વસ્થતા પસંદ કરું છું.';
+
+  @override
+  String get pledgeSuggestionRecovery => 'હું સ્વસ્થતા પસંદ કરું છું';
+
+  @override
+  String get pledgeSuggestionRecoveryText =>
+      'આજે અને આવનારા દરેક દિવસે હું સ્વસ્થતા પસંદ કરું છું.';
+
+  @override
+  String get pledgeSuggestionFamily => 'મારા પરિવાર માટે';
+
+  @override
+  String get pledgeSuggestionFamilyText =>
+      'મારો પરિવાર સાચા મને પામવા હકદાર છે. આજે હું તેમને પસંદ કરું છું.';
+
+  @override
+  String get pledgeSuggestionForgive => 'હું મને માફ કરું છું';
+
+  @override
+  String get pledgeSuggestionForgiveText =>
+      'ગઈકાલ માટે હું મને માફ કરું છું. આજે નવી તક છે.';
+
+  @override
+  String get wisdomUpvotes => 'અપવોટ્સ';
+
+  @override
+  String get wisdomCleanTime => 'સ્વચ્છ સમય';
+
+  @override
+  String get shareStory => 'વાર્તા શેર કરો';
+
+  @override
+  String shareWisdomText(String text, String author, int days) {
+    return '$text\n\n— $author, $days દિવસ સ્વચ્છ\nSoberly પરથી શેર કર્યું';
+  }
+
+  @override
+  String shareStoryText(String title, String content) {
+    return '$title\n\n$content\n\n— Soberly પરથી શેર કર્યું';
+  }
+
+  @override
   String get logCraving => 'તલાશ લૉગ કરો';
 
   @override
@@ -987,6 +1072,95 @@ class AppLocalizationsGu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String intakeStepOf(int current, int total) {
+    return 'પગલું $current / $total';
+  }
+
+  @override
+  String get intakeAcceptChallengeContinue => 'પડકાર સ્વીકારો અને આગળ વધો 💪';
+
+  @override
+  String get intakeAddictionQuestion => 'તમે કઈ ટેવોને જીતવા માંગો છો?';
+
+  @override
+  String get intakeDurationQuestion => 'તમે આ કેટલા સમયથી સહન કરી રહ્યા છો?';
+
+  @override
+  String get intakeDurationHint =>
+      'તમારો સમયક્રમ સમજવાથી અમને પાછા પડવાના જોખમના સંકેતો બહેતર બનાવવામાં મદદ મળે છે.';
+
+  @override
+  String get intakeHobbyQuestion => 'તમને કયા તંદુરસ્ત શોખ કે ટેવો ગમે છે?';
+
+  @override
+  String get intakeChallengeTitle => '10 પુશ-અપ્સ ક્રેવિંગ ક્રશર પડકાર 💪';
+
+  @override
+  String get intakeChallengeBody =>
+      'જ્યારે પણ તલાશ થાય, નીચે બેસીને તેના બદલે 10 પુશ-અપ્સ કરો. શારીરિક મહેનત તમારા નર્વસ સિસ્ટમમાં કુદરતી એન્ડોર્ફિન ભરી દે છે અને 60 સેકન્ડથી પણ ઓછામાં તલાશ મારી નાખે છે.';
+
+  @override
+  String get intakeChallengeAccept =>
+      'હું 10 પુશ-અપ્સ ક્રેવિંગ ક્રશર પડકાર સ્વીકારું છું!';
+
+  @override
+  String get intakeAddictionSmoking => 'ધૂમ્રપાન / સિગારેટ';
+
+  @override
+  String get intakeAddictionVaping => 'વેપિંગ / ઈ-સિગારેટ';
+
+  @override
+  String get intakeAddictionAlcohol => 'આલ્કોહોલ / દારૂ';
+
+  @override
+  String get intakeAddictionPhone => 'ફોન / સ્ક્રીન વ્યસન';
+
+  @override
+  String get intakeAddictionGambling => 'જુગાર / સટ્ટો';
+
+  @override
+  String get intakeAddictionOther => 'અન્ય પદાર્થ';
+
+  @override
+  String get intakeDurationRecent => '6 મહિનાથી ઓછું';
+
+  @override
+  String get intakeDurationRecentSub => 'તાજેતરની ટેવ';
+
+  @override
+  String get intakeDurationUnderYear => '6 - 12 મહિના';
+
+  @override
+  String get intakeDurationUnderYearSub => 'એક વર્ષથી ઓછું';
+
+  @override
+  String get intakeDurationDeveloping => '1 - 3 વર્ષ';
+
+  @override
+  String get intakeDurationDevelopingSub => 'વિકસતી ટેવ';
+
+  @override
+  String get intakeDurationLongTerm => '3 વર્ષથી વધુ';
+
+  @override
+  String get intakeDurationLongTermSub => 'લાંબા ગાળાની ટેવ';
+
+  @override
+  String get intakeHobbyPushups => 'પુશ-અપ્સ અને ફિટનેસ';
+
+  @override
+  String get intakeHobbyReading => 'વાંચન અને શિક્ષણ';
+
+  @override
+  String get intakeHobbyMusic => 'સંગીત અને સર્જનાત્મક કલા';
+
+  @override
+  String get intakeHobbyMeditation => 'ધ્યાન અને શ્વાસ';
+
+  @override
+  String get intakeHobbySports => 'બહારના ખેલકૂદ';
 
   @override
   String get intakeAddictionHint =>

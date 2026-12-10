@@ -99,7 +99,28 @@ class RecoveryStory {
     }
   }
 
-  String getCategoryLabel(String locale) => locale == 'hi' ? categoryLabelHi : categoryLabel;
+  String get categoryLabelGu {
+    switch (category) {
+      case StoryCategory.earlyRecovery:
+        return 'પ્રારંભિક સ્વસ્થતા';
+      case StoryCategory.longTerm:
+        return 'લાંબા ગાળાની સ્વસ્થતા';
+      case StoryCategory.familySupport:
+        return 'પરિવાર સહાય';
+      case StoryCategory.professionalHelp:
+        return 'વ્યાવસાયિક મદદ';
+      case StoryCategory.spiritual:
+        return 'આધ્યાત્મિક માર્ગ';
+      case StoryCategory.other:
+        return 'અન્ય';
+    }
+  }
+
+  String getCategoryLabel(String locale) => switch (locale) {
+        'hi' => categoryLabelHi,
+        'gu' => categoryLabelGu,
+        _ => categoryLabel,
+      };
 
   String get formattedCleanTime {
     if (cleanDays < 30) {
@@ -125,8 +146,23 @@ class RecoveryStory {
     }
   }
 
-  String getFormattedCleanTime(String locale) =>
-      locale == 'hi' ? formattedCleanTimeHi : formattedCleanTime;
+  String get formattedCleanTimeGu {
+    if (cleanDays < 30) {
+      return '$cleanDays દિવસ';
+    } else if (cleanDays < 365) {
+      final months = cleanDays ~/ 30;
+      return '$months ${months == 1 ? 'મહિનો' : 'મહિના'}';
+    } else {
+      final years = cleanDays ~/ 365;
+      return '$years વર્ષ';
+    }
+  }
+
+  String getFormattedCleanTime(String locale) => switch (locale) {
+        'hi' => formattedCleanTimeHi,
+        'gu' => formattedCleanTimeGu,
+        _ => formattedCleanTime,
+      };
 }
 
 @immutable
@@ -193,8 +229,23 @@ class PeerWisdom {
     }
   }
 
-  String getFormattedCleanTime(String locale) =>
-      locale == 'hi' ? formattedCleanTimeHi : formattedCleanTime;
+  String get formattedCleanTimeGu {
+    if (cleanDays < 30) {
+      return '$cleanDays દિવસ સ્વચ્છ';
+    } else if (cleanDays < 365) {
+      final months = cleanDays ~/ 30;
+      return '$months ${months == 1 ? 'મહિનો' : 'મહિના'} સ્વચ્છ';
+    } else {
+      final years = cleanDays ~/ 365;
+      return '$years વર્ષ સ્વચ્છ';
+    }
+  }
+
+  String getFormattedCleanTime(String locale) => switch (locale) {
+        'hi' => formattedCleanTimeHi,
+        'gu' => formattedCleanTimeGu,
+        _ => formattedCleanTime,
+      };
 }
 
 @immutable
@@ -247,5 +298,17 @@ class AnonymousPledge {
     return '${diff.inDays} दिन पहले';
   }
 
-  String getTimeAgo(String locale) => locale == 'hi' ? timeAgoHi : timeAgo;
+  String get timeAgoGu {
+    final now = DateTime.now();
+    final diff = now.difference(createdAt ?? now);
+    if (diff.inMinutes < 60) return '${diff.inMinutes} મિનિટ પહેલાં';
+    if (diff.inHours < 24) return '${diff.inHours} કલાક પહેલાં';
+    return '${diff.inDays} દિવસ પહેલાં';
+  }
+
+  String getTimeAgo(String locale) => switch (locale) {
+        'hi' => timeAgoHi,
+        'gu' => timeAgoGu,
+        _ => timeAgo,
+      };
 }

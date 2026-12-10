@@ -6,6 +6,7 @@ import '../../../app/theme/design.dart';
 import '../../../core/i18n/generated/app_localizations.dart';
 import '../../../core/prefs.dart';
 import '../../../shared/widgets/clay_widgets.dart';
+import '../../onboarding/intake_labels.dart';
 import '../../onboarding/screens/persona_screen.dart';
 import '../../pledge/screens/pledge_screen.dart';
 import '../../security/lock_providers.dart';
@@ -255,7 +256,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         runSpacing: 8,
                         children: [
                           for (final item in addictions)
-                            GlassChip(label: item, tone: AccentTone.sand),
+                            GlassChip(
+                              label: intakeAddictionDisplay(l10n, item),
+                              tone: AccentTone.sand,
+                            ),
                         ],
                       ),
                     ],
@@ -272,7 +276,10 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         runSpacing: 8,
                         children: [
                           for (final item in hobbies)
-                            GlassChip(label: item, tone: AccentTone.teal),
+                            GlassChip(
+                              label: intakeHabitDisplay(l10n, item),
+                              tone: AccentTone.teal,
+                            ),
                         ],
                       ),
                     ],

@@ -234,13 +234,13 @@ class StoryDetailScreen extends ConsumerWidget {
               ClayButton(
                 icon: const Icon(Icons.share_rounded, size: 20),
                 onPressed: () => Share.share(
-                  '${story.title}\n\n${story.content}\n\n— Shared from Soberly',
+                  l10n.shareStoryText(story.title, story.content),
                   subject: story.title,
                 ),
                 variant: ClayButtonVariant.outline,
                 size: ClayButtonSize.large,
                 isFullWidth: true,
-                child: const Text('Share Story'),
+                child: Text(l10n.shareStory),
               ),
 
               const SizedBox(height: 32),

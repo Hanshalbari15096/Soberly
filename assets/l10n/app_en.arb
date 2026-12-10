@@ -55,6 +55,53 @@
   "pledgeSubtitle": "Anonymous commitments. Share yours, inspire others.",
   "takePledge": "Take the Pledge",
   "shareCertificate": "Share Certificate",
+  "certificateSaved": "Certificate saved! Tap Share to export to your gallery.",
+  "certificateSaveToDevice": "Save to Device",
+  "goToHomeLabel": "Go to Home",
+  "certificateFailedShare": "Failed to share: {error}",
+  "@certificateFailedShare": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "certificateFailedSave": "Failed to save: {error}",
+  "@certificateFailedSave": {
+    "placeholders": {
+      "error": { "type": "String" }
+    }
+  },
+  "certificateShareText": "My Soberly Certificate",
+  "certificateShareSubject": "Soberly — My Drug-Free Pledge",
+  "pledgeAddedToWall": "Pledge added to the wall! 💪",
+  "addToWall": "Add to Wall",
+  "newPledgeHint": "I promise to...",
+  "pledgeSuggestionsHeading": "Or start with one of these:",
+  "pledgeSuggestionOneDay": "One day at a time",
+  "pledgeSuggestionOneDayText": "One day at a time. I choose recovery today.",
+  "pledgeSuggestionRecovery": "I choose recovery",
+  "pledgeSuggestionRecoveryText": "I choose recovery today and every day after.",
+  "pledgeSuggestionFamily": "For my family",
+  "pledgeSuggestionFamilyText": "My family deserves the real me. Today I choose them.",
+  "pledgeSuggestionForgive": "I forgive myself",
+  "pledgeSuggestionForgiveText": "I forgive myself for yesterday. Today is a new chance.",
+  "wisdomUpvotes": "Upvotes",
+  "wisdomCleanTime": "Clean Time",
+  "shareStory": "Share Story",
+  "shareWisdomText": "{text}\n\n— {author}, {days} days clean\nShared from Soberly",
+  "@shareWisdomText": {
+    "placeholders": {
+      "text": { "type": "String" },
+      "author": { "type": "String" },
+      "days": { "type": "int" }
+    }
+  },
+  "shareStoryText": "{title}\n\n{content}\n\n— Shared from Soberly",
+  "@shareStoryText": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "content": { "type": "String" }
+    }
+  },
   "logCraving": "Log Craving",
   "cravingsToday": "Cravings Today",
   "copingExercise": "60-sec Breathing",
@@ -415,6 +462,40 @@
       "count": { "type": "int" }
     }
   },
+  "intakeStepOf": "Step {current} of {total}",
+  "@intakeStepOf": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "intakeAcceptChallengeContinue": "Accept Challenge & Continue 💪",
+  "intakeAddictionQuestion": "Which habits do you want to conquer?",
+  "intakeDurationQuestion": "How long have you been dealing with this?",
+  "intakeDurationHint": "Understanding your timeline helps us tune relapse risk nudges.",
+  "intakeHobbyQuestion": "What healthy hobbies or habits do you like?",
+  "intakeChallengeTitle": "10 Push-ups Craving Crusher Challenge 💪",
+  "intakeChallengeBody": "Whenever a craving strikes, drop and do 10 push-ups instead. Physical exertion floods your nervous system with natural endorphins, killing urges in under 60 seconds.",
+  "intakeChallengeAccept": "I accept the 10 Push-ups Craving Crusher Challenge!",
+  "intakeAddictionSmoking": "Smoking / Cigarettes",
+  "intakeAddictionVaping": "Vaping / E-Cigarettes",
+  "intakeAddictionAlcohol": "Alcohol / Drinking",
+  "intakeAddictionPhone": "Phone / Screen Addiction",
+  "intakeAddictionGambling": "Gambling / Betting",
+  "intakeAddictionOther": "Other Substance",
+  "intakeDurationRecent": "Less than 6 months",
+  "intakeDurationRecentSub": "Recent habit",
+  "intakeDurationUnderYear": "6 - 12 months",
+  "intakeDurationUnderYearSub": "Under a year",
+  "intakeDurationDeveloping": "1 - 3 years",
+  "intakeDurationDevelopingSub": "Developing habit",
+  "intakeDurationLongTerm": "More than 3 years",
+  "intakeDurationLongTermSub": "Long-term pattern",
+  "intakeHobbyPushups": "Push-ups & Fitness",
+  "intakeHobbyReading": "Reading & Learning",
+  "intakeHobbyMusic": "Music & Creative Arts",
+  "intakeHobbyMeditation": "Meditation & Breathing",
+  "intakeHobbySports": "Outdoor Sports",
   "intakeAddictionHint": "Select one or more habits or add your own.",
   "intakeHobbyHint": "Pick or add hobbies you enjoy instead.",
   "intakeAddCustomAddiction": "Add another habit...",

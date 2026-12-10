@@ -196,6 +196,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareCertificate => 'Share Certificate';
 
   @override
+  String get certificateSaved =>
+      'Certificate saved! Tap Share to export to your gallery.';
+
+  @override
+  String get certificateSaveToDevice => 'Save to Device';
+
+  @override
+  String get goToHomeLabel => 'Go to Home';
+
+  @override
+  String certificateFailedShare(String error) {
+    return 'Failed to share: $error';
+  }
+
+  @override
+  String certificateFailedSave(String error) {
+    return 'Failed to save: $error';
+  }
+
+  @override
+  String get certificateShareText => 'My Soberly Certificate';
+
+  @override
+  String get certificateShareSubject => 'Soberly — My Drug-Free Pledge';
+
+  @override
+  String get pledgeAddedToWall => 'Pledge added to the wall! 💪';
+
+  @override
+  String get addToWall => 'Add to Wall';
+
+  @override
+  String get newPledgeHint => 'I promise to...';
+
+  @override
+  String get pledgeSuggestionsHeading => 'Or start with one of these:';
+
+  @override
+  String get pledgeSuggestionOneDay => 'One day at a time';
+
+  @override
+  String get pledgeSuggestionOneDayText =>
+      'One day at a time. I choose recovery today.';
+
+  @override
+  String get pledgeSuggestionRecovery => 'I choose recovery';
+
+  @override
+  String get pledgeSuggestionRecoveryText =>
+      'I choose recovery today and every day after.';
+
+  @override
+  String get pledgeSuggestionFamily => 'For my family';
+
+  @override
+  String get pledgeSuggestionFamilyText =>
+      'My family deserves the real me. Today I choose them.';
+
+  @override
+  String get pledgeSuggestionForgive => 'I forgive myself';
+
+  @override
+  String get pledgeSuggestionForgiveText =>
+      'I forgive myself for yesterday. Today is a new chance.';
+
+  @override
+  String get wisdomUpvotes => 'Upvotes';
+
+  @override
+  String get wisdomCleanTime => 'Clean Time';
+
+  @override
+  String get shareStory => 'Share Story';
+
+  @override
+  String shareWisdomText(String text, String author, int days) {
+    return '$text\n\n— $author, $days days clean\nShared from Soberly';
+  }
+
+  @override
+  String shareStoryText(String title, String content) {
+    return '$title\n\n$content\n\n— Shared from Soberly';
+  }
+
+  @override
   String get logCraving => 'Log Craving';
 
   @override
@@ -989,6 +1074,97 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String intakeStepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get intakeAcceptChallengeContinue => 'Accept Challenge & Continue 💪';
+
+  @override
+  String get intakeAddictionQuestion => 'Which habits do you want to conquer?';
+
+  @override
+  String get intakeDurationQuestion =>
+      'How long have you been dealing with this?';
+
+  @override
+  String get intakeDurationHint =>
+      'Understanding your timeline helps us tune relapse risk nudges.';
+
+  @override
+  String get intakeHobbyQuestion =>
+      'What healthy hobbies or habits do you like?';
+
+  @override
+  String get intakeChallengeTitle => '10 Push-ups Craving Crusher Challenge 💪';
+
+  @override
+  String get intakeChallengeBody =>
+      'Whenever a craving strikes, drop and do 10 push-ups instead. Physical exertion floods your nervous system with natural endorphins, killing urges in under 60 seconds.';
+
+  @override
+  String get intakeChallengeAccept =>
+      'I accept the 10 Push-ups Craving Crusher Challenge!';
+
+  @override
+  String get intakeAddictionSmoking => 'Smoking / Cigarettes';
+
+  @override
+  String get intakeAddictionVaping => 'Vaping / E-Cigarettes';
+
+  @override
+  String get intakeAddictionAlcohol => 'Alcohol / Drinking';
+
+  @override
+  String get intakeAddictionPhone => 'Phone / Screen Addiction';
+
+  @override
+  String get intakeAddictionGambling => 'Gambling / Betting';
+
+  @override
+  String get intakeAddictionOther => 'Other Substance';
+
+  @override
+  String get intakeDurationRecent => 'Less than 6 months';
+
+  @override
+  String get intakeDurationRecentSub => 'Recent habit';
+
+  @override
+  String get intakeDurationUnderYear => '6 - 12 months';
+
+  @override
+  String get intakeDurationUnderYearSub => 'Under a year';
+
+  @override
+  String get intakeDurationDeveloping => '1 - 3 years';
+
+  @override
+  String get intakeDurationDevelopingSub => 'Developing habit';
+
+  @override
+  String get intakeDurationLongTerm => 'More than 3 years';
+
+  @override
+  String get intakeDurationLongTermSub => 'Long-term pattern';
+
+  @override
+  String get intakeHobbyPushups => 'Push-ups & Fitness';
+
+  @override
+  String get intakeHobbyReading => 'Reading & Learning';
+
+  @override
+  String get intakeHobbyMusic => 'Music & Creative Arts';
+
+  @override
+  String get intakeHobbyMeditation => 'Meditation & Breathing';
+
+  @override
+  String get intakeHobbySports => 'Outdoor Sports';
 
   @override
   String get intakeAddictionHint =>

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/i18n/generated/app_localizations.dart';
 import '../../../core/prefs.dart';
+import '../intake_labels.dart';
 import '../../../shared/widgets/clay_widgets.dart';
 
 class IntakeScreen extends ConsumerStatefulWidget {
@@ -36,28 +37,26 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
     super.dispose();
   }
 
+  // Presets are stable ids; labels come from intake_labels.dart so the
+  // screen renders in the selected language. Custom entries are stored
+  // as the raw text the user typed.
   final _addictions = const [
-    ('Smoking / Cigarettes', Icons.smoking_rooms_rounded),
-    ('Vaping / E-Cigarettes', Icons.air_rounded),
-    ('Alcohol / Drinking', Icons.local_bar_rounded),
-    ('Phone / Screen Addiction', Icons.phone_android_rounded),
-    ('Gambling / Betting', Icons.casino_rounded),
-    ('Other Substance', Icons.medical_services_rounded),
+    ('smoking', Icons.smoking_rooms_rounded),
+    ('vaping', Icons.air_rounded),
+    ('alcohol', Icons.local_bar_rounded),
+    ('phone', Icons.phone_android_rounded),
+    ('gambling', Icons.casino_rounded),
+    ('other', Icons.medical_services_rounded),
   ];
 
-  final _durations = const [
-    ('Less than 6 months', 'Recent habit'),
-    ('6 - 12 months', 'Under a year'),
-    ('1 - 3 years', 'Developing habit'),
-    ('More than 3 years', 'Long-term pattern'),
-  ];
+  final _durations = kIntakeDurationIds;
 
   final _habits = const [
-    ('Push-ups & Fitness', Icons.fitness_center_rounded),
-    ('Reading & Learning', Icons.menu_book_rounded),
-    ('Music & Creative Arts', Icons.music_note_rounded),
-    ('Meditation & Breathing', Icons.self_improvement_rounded),
-    ('Outdoor Sports', Icons.sports_soccer_rounded),
+    ('pushups', Icons.fitness_center_rounded),
+    ('reading', Icons.menu_book_rounded),
+    ('music', Icons.music_note_rounded),
+    ('meditation', Icons.self_improvement_rounded),
+    ('sports', Icons.sports_soccer_rounded),
   ];
 
   void _nextStep() {
@@ -76,16 +75,23 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
 
   Future<void> _saveAndProceed() async {
     final prefs = ref.read(sharedPreferencesProvider);
+    // Persist canonical English labels (custom entries verbatim) so the
+    // profile screen can re-localize them in whatever language is active.
     final addictions = _selectedAddictions.isEmpty
         ? const ['Smoking / Cigarettes']
-        : _selectedAddictions.toList();
+        : _selectedAddictions.map(intakeAddictionCanonical).toList();
     final habits = _selectedHabits.isEmpty
         ? const ['Push-ups & Fitness']
-        : _selectedHabits.toList();
+        : _selectedHabits.map(intakeHabitCanonical).toList();
 
     await prefs.setString(PrefKeys.addictionType, addictions.join(', '));
     await prefs.setStringList(PrefKeys.addictionTypesList, addictions);
-    await prefs.setString(PrefKeys.startedDuration, _startedDuration ?? '1-3 years');
+    await prefs.setString(
+      PrefKeys.startedDuration,
+      _startedDuration == null
+          ? '1-3 years'
+          : intakeDurationCanonical(_startedDuration!),
+    );
     await prefs.setString(PrefKeys.preferredHabit, habits.join(', '));
     await prefs.setStringList(PrefKeys.preferredHabitsList, habits);
 
@@ -105,24 +111,21 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
     required TextEditingController controller,
     required List<String> customList,
     required Set<String> selectedSet,
-    required Iterable<String> presetLabels,
+    required Map<String, String> presetLookup,
   }) {
     final value = controller.text.trim();
     if (value.isEmpty) return;
 
     final lower = value.toLowerCase();
-    final existingPreset = presetLabels.cast<String?>().firstWhere(
-          (p) => p!.toLowerCase() == lower,
-          orElse: () => null,
-        );
+    final existingPresetId = presetLookup[lower];
     final existingCustom = customList.cast<String?>().firstWhere(
           (c) => c!.toLowerCase() == lower,
           orElse: () => null,
         );
 
     setState(() {
-      if (existingPreset != null) {
-        selectedSet.add(existingPreset);
+      if (existingPresetId != null) {
+        selectedSet.add(existingPresetId);
       } else if (existingCustom != null) {
         selectedSet.add(existingCustom);
       } else {
@@ -136,6 +139,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       appBar: AppBar(
@@ -146,7 +150,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
                 onPressed: _previousStep,
               )
             : null,
-        title: Text('Step ${_step + 1} of 4'),
+        title: Text(l10n.intakeStepOf(_step + 1, 4)),
         centerTitle: true,
       ),
       body: SafeArea(
@@ -177,7 +181,11 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
                 variant: ClayButtonVariant.primary,
                 size: ClayButtonSize.large,
                 isFullWidth: true,
-                child: Text(_step == 3 ? 'Accept Challenge & Continue 💪' : 'Next'),
+                child: Text(
+                  _step == 3
+                      ? l10n.intakeAcceptChallengeContinue
+                      : l10n.nextLabel,
+                ),
               ),
 
               const SizedBox(height: 16),
@@ -230,7 +238,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Which habits do you want to conquer?',
+          l10n.intakeAddictionQuestion,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -270,7 +278,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
                   const SizedBox(width: 14),
                   Expanded(
                     child: Text(
-                      item.$1,
+                      intakeAddictionLabel(l10n, item.$1),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight:
                             isSelected ? FontWeight.w700 : FontWeight.w500,
@@ -300,7 +308,12 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
             controller: _customAddictionController,
             customList: _customAddictions,
             selectedSet: _selectedAddictions,
-            presetLabels: _addictions.map((e) => e.$1),
+            presetLookup: intakePresetLookup(
+              l10n,
+              kIntakeAddictionIds,
+              intakeAddictionLabel,
+              kIntakeAddictionCanonical,
+            ),
           ),
         ),
       ],
@@ -308,30 +321,31 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
   }
 
   Widget _buildDurationStep(ThemeData theme) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'How long have you been dealing with this?',
+          l10n.intakeDurationQuestion,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
         ),
         const SizedBox(height: 8),
         Text(
-          'Understanding your timeline helps us tune relapse risk nudges.',
+          l10n.intakeDurationHint,
           style: theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
           ),
         ),
         const SizedBox(height: 20),
-        ..._durations.map((item) {
-          final isSelected = _startedDuration == item.$1;
+        ..._durations.map((durationId) {
+          final isSelected = _startedDuration == durationId;
           return Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: ClayCard(
               depth: isSelected ? ClayDepth.level2 : ClayDepth.level1,
-              onTap: () => setState(() => _startedDuration = item.$1),
+              onTap: () => setState(() => _startedDuration = durationId),
               padding: const EdgeInsets.all(16),
               color: isSelected ? theme.colorScheme.primaryContainer.withValues(alpha: 0.5) : null,
               child: Row(
@@ -341,14 +355,14 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          item.$1,
+                          intakeDurationLabel(l10n, durationId),
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500,
                             color: isSelected ? theme.colorScheme.primary : null,
                           ),
                         ),
                         Text(
-                          item.$2,
+                          intakeDurationSubLabel(l10n, durationId),
                           style: theme.textTheme.bodySmall?.copyWith(
                             color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                           ),
@@ -378,7 +392,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'What healthy hobbies or habits do you like?',
+          l10n.intakeHobbyQuestion,
           style: theme.textTheme.headlineSmall?.copyWith(
             fontWeight: FontWeight.w800,
           ),
@@ -418,7 +432,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
                   const SizedBox(width: 14),
                   Expanded(
                     child: Text(
-                      item.$1,
+                      intakeHabitLabel(l10n, item.$1),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight:
                             isSelected ? FontWeight.w700 : FontWeight.w500,
@@ -448,7 +462,12 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
             controller: _customHabitController,
             customList: _customHabits,
             selectedSet: _selectedHabits,
-            presetLabels: _habits.map((e) => e.$1),
+            presetLookup: intakePresetLookup(
+              l10n,
+              kIntakeHabitIds,
+              intakeHabitLabel,
+              kIntakeHabitCanonical,
+            ),
           ),
         ),
       ],
@@ -456,6 +475,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
   }
 
   Widget _buildChallengeStep(ThemeData theme) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -479,7 +499,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
               ),
               const SizedBox(height: 16),
               Text(
-                '10 Push-ups Craving Crusher Challenge 💪',
+                l10n.intakeChallengeTitle,
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.w800,
                 ),
@@ -487,7 +507,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
               ),
               const SizedBox(height: 12),
               Text(
-                'Whenever a craving strikes, drop and do 10 push-ups instead. Physical exertion floods your nervous system with natural endorphins, killing urges in under 60 seconds.',
+                l10n.intakeChallengeBody,
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
                   height: 1.5,
@@ -513,7 +533,7 @@ class _IntakeScreenState extends ConsumerState<IntakeScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'I accept the 10 Push-ups Craving Crusher Challenge!',
+                  l10n.intakeChallengeAccept,
                   style: theme.textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w700,
                     color: _challengeAccepted ? theme.colorScheme.primary : null,

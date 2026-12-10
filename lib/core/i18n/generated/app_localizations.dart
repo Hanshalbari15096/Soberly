@@ -427,6 +427,150 @@ abstract class AppLocalizations {
   /// **'Share Certificate'**
   String get shareCertificate;
 
+  /// No description provided for @certificateSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Certificate saved! Tap Share to export to your gallery.'**
+  String get certificateSaved;
+
+  /// No description provided for @certificateSaveToDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to Device'**
+  String get certificateSaveToDevice;
+
+  /// No description provided for @goToHomeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Home'**
+  String get goToHomeLabel;
+
+  /// No description provided for @certificateFailedShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to share: {error}'**
+  String certificateFailedShare(String error);
+
+  /// No description provided for @certificateFailedSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save: {error}'**
+  String certificateFailedSave(String error);
+
+  /// No description provided for @certificateShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'My Soberly Certificate'**
+  String get certificateShareText;
+
+  /// No description provided for @certificateShareSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Soberly — My Drug-Free Pledge'**
+  String get certificateShareSubject;
+
+  /// No description provided for @pledgeAddedToWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Pledge added to the wall! 💪'**
+  String get pledgeAddedToWall;
+
+  /// No description provided for @addToWall.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to Wall'**
+  String get addToWall;
+
+  /// No description provided for @newPledgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'I promise to...'**
+  String get newPledgeHint;
+
+  /// No description provided for @pledgeSuggestionsHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with one of these:'**
+  String get pledgeSuggestionsHeading;
+
+  /// No description provided for @pledgeSuggestionOneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'One day at a time'**
+  String get pledgeSuggestionOneDay;
+
+  /// No description provided for @pledgeSuggestionOneDayText.
+  ///
+  /// In en, this message translates to:
+  /// **'One day at a time. I choose recovery today.'**
+  String get pledgeSuggestionOneDayText;
+
+  /// No description provided for @pledgeSuggestionRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'I choose recovery'**
+  String get pledgeSuggestionRecovery;
+
+  /// No description provided for @pledgeSuggestionRecoveryText.
+  ///
+  /// In en, this message translates to:
+  /// **'I choose recovery today and every day after.'**
+  String get pledgeSuggestionRecoveryText;
+
+  /// No description provided for @pledgeSuggestionFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'For my family'**
+  String get pledgeSuggestionFamily;
+
+  /// No description provided for @pledgeSuggestionFamilyText.
+  ///
+  /// In en, this message translates to:
+  /// **'My family deserves the real me. Today I choose them.'**
+  String get pledgeSuggestionFamilyText;
+
+  /// No description provided for @pledgeSuggestionForgive.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgive myself'**
+  String get pledgeSuggestionForgive;
+
+  /// No description provided for @pledgeSuggestionForgiveText.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgive myself for yesterday. Today is a new chance.'**
+  String get pledgeSuggestionForgiveText;
+
+  /// No description provided for @wisdomUpvotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Upvotes'**
+  String get wisdomUpvotes;
+
+  /// No description provided for @wisdomCleanTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean Time'**
+  String get wisdomCleanTime;
+
+  /// No description provided for @shareStory.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Story'**
+  String get shareStory;
+
+  /// No description provided for @shareWisdomText.
+  ///
+  /// In en, this message translates to:
+  /// **'{text}\n\n— {author}, {days} days clean\nShared from Soberly'**
+  String shareWisdomText(String text, String author, int days);
+
+  /// No description provided for @shareStoryText.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}\n\n{content}\n\n— Shared from Soberly'**
+  String shareStoryText(String title, String content);
+
   /// No description provided for @logCraving.
   ///
   /// In en, this message translates to:
@@ -1854,6 +1998,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No logs this week} =1{1 log this week} other{{count} logs this week}}'**
   String cravingEntriesWeek(int count);
+
+  /// No description provided for @intakeStepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String intakeStepOf(int current, int total);
+
+  /// No description provided for @intakeAcceptChallengeContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept Challenge & Continue 💪'**
+  String get intakeAcceptChallengeContinue;
+
+  /// No description provided for @intakeAddictionQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Which habits do you want to conquer?'**
+  String get intakeAddictionQuestion;
+
+  /// No description provided for @intakeDurationQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'How long have you been dealing with this?'**
+  String get intakeDurationQuestion;
+
+  /// No description provided for @intakeDurationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Understanding your timeline helps us tune relapse risk nudges.'**
+  String get intakeDurationHint;
+
+  /// No description provided for @intakeHobbyQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What healthy hobbies or habits do you like?'**
+  String get intakeHobbyQuestion;
+
+  /// No description provided for @intakeChallengeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'10 Push-ups Craving Crusher Challenge 💪'**
+  String get intakeChallengeTitle;
+
+  /// No description provided for @intakeChallengeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Whenever a craving strikes, drop and do 10 push-ups instead. Physical exertion floods your nervous system with natural endorphins, killing urges in under 60 seconds.'**
+  String get intakeChallengeBody;
+
+  /// No description provided for @intakeChallengeAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'I accept the 10 Push-ups Craving Crusher Challenge!'**
+  String get intakeChallengeAccept;
+
+  /// No description provided for @intakeAddictionSmoking.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoking / Cigarettes'**
+  String get intakeAddictionSmoking;
+
+  /// No description provided for @intakeAddictionVaping.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaping / E-Cigarettes'**
+  String get intakeAddictionVaping;
+
+  /// No description provided for @intakeAddictionAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol / Drinking'**
+  String get intakeAddictionAlcohol;
+
+  /// No description provided for @intakeAddictionPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone / Screen Addiction'**
+  String get intakeAddictionPhone;
+
+  /// No description provided for @intakeAddictionGambling.
+  ///
+  /// In en, this message translates to:
+  /// **'Gambling / Betting'**
+  String get intakeAddictionGambling;
+
+  /// No description provided for @intakeAddictionOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other Substance'**
+  String get intakeAddictionOther;
+
+  /// No description provided for @intakeDurationRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Less than 6 months'**
+  String get intakeDurationRecent;
+
+  /// No description provided for @intakeDurationRecentSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent habit'**
+  String get intakeDurationRecentSub;
+
+  /// No description provided for @intakeDurationUnderYear.
+  ///
+  /// In en, this message translates to:
+  /// **'6 - 12 months'**
+  String get intakeDurationUnderYear;
+
+  /// No description provided for @intakeDurationUnderYearSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Under a year'**
+  String get intakeDurationUnderYearSub;
+
+  /// No description provided for @intakeDurationDeveloping.
+  ///
+  /// In en, this message translates to:
+  /// **'1 - 3 years'**
+  String get intakeDurationDeveloping;
+
+  /// No description provided for @intakeDurationDevelopingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Developing habit'**
+  String get intakeDurationDevelopingSub;
+
+  /// No description provided for @intakeDurationLongTerm.
+  ///
+  /// In en, this message translates to:
+  /// **'More than 3 years'**
+  String get intakeDurationLongTerm;
+
+  /// No description provided for @intakeDurationLongTermSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-term pattern'**
+  String get intakeDurationLongTermSub;
+
+  /// No description provided for @intakeHobbyPushups.
+  ///
+  /// In en, this message translates to:
+  /// **'Push-ups & Fitness'**
+  String get intakeHobbyPushups;
+
+  /// No description provided for @intakeHobbyReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading & Learning'**
+  String get intakeHobbyReading;
+
+  /// No description provided for @intakeHobbyMusic.
+  ///
+  /// In en, this message translates to:
+  /// **'Music & Creative Arts'**
+  String get intakeHobbyMusic;
+
+  /// No description provided for @intakeHobbyMeditation.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditation & Breathing'**
+  String get intakeHobbyMeditation;
+
+  /// No description provided for @intakeHobbySports.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoor Sports'**
+  String get intakeHobbySports;
 
   /// No description provided for @intakeAddictionHint.
   ///

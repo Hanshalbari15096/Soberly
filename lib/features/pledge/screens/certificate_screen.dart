@@ -41,15 +41,20 @@ class _CertificateScreenState extends ConsumerState<CertificateScreen> {
       final file = File('${directory.path}/soberly_certificate_${DateTime.now().millisecondsSinceEpoch}.png');
       await file.writeAsBytes(pngBytes);
 
+      final l10n = AppLocalizations.of(context)!;
       await Share.shareXFiles(
         [XFile(file.path)],
-        text: 'My Soberly Certificate',
-        subject: 'Soberly — My Drug-Free Pledge',
+        text: l10n.certificateShareText,
+        subject: l10n.certificateShareSubject,
       );
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to share: $e')),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.certificateFailedShare('$e'),
+            ),
+          ),
         );
       }
     } finally {
@@ -72,11 +77,12 @@ class _CertificateScreenState extends ConsumerState<CertificateScreen> {
       await file.writeAsBytes(pngBytes);
 
       if (mounted) {
+        final l10n = AppLocalizations.of(context)!;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: const Text('Certificate saved! Tap Share to export to your gallery.'),
+            content: Text(l10n.certificateSaved),
             action: SnackBarAction(
-              label: 'Share',
+              label: l10n.shareLabel,
               onPressed: _shareCertificate,
             ),
           ),
@@ -85,7 +91,11 @@ class _CertificateScreenState extends ConsumerState<CertificateScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to save: $e')),
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.certificateFailedSave('$e'),
+            ),
+          ),
         );
       }
     } finally {
@@ -180,7 +190,7 @@ class _CertificateScreenState extends ConsumerState<CertificateScreen> {
                     variant: ClayButtonVariant.outline,
                     size: ClayButtonSize.large,
                     isFullWidth: true,
-                    child: Text('Save to Device'),
+                    child: Text(l10n.certificateSaveToDevice),
                   ),
                   const SizedBox(height: 12),
                   ClayButton(
@@ -189,7 +199,7 @@ class _CertificateScreenState extends ConsumerState<CertificateScreen> {
                     variant: ClayButtonVariant.ghost,
                     size: ClayButtonSize.medium,
                     isFullWidth: true,
-                    child: Text('Go to Home'),
+                    child: Text(l10n.goToHomeLabel),
                   ),
                 ],
               ),

@@ -140,7 +140,7 @@ class WisdomDetailScreen extends ConsumerWidget {
                   children: [
                     Expanded(
                       child: _StatItem(
-                        label: 'Upvotes',
+                        label: l10n.wisdomUpvotes,
                         value: wisdom.upvotes.toString(),
                         icon: Icons.thumb_up_alt_rounded,
                         color: ClayTokens.accent,
@@ -153,7 +153,7 @@ class WisdomDetailScreen extends ConsumerWidget {
                     ),
                     Expanded(
                       child: _StatItem(
-                        label: 'Clean Time',
+                        label: l10n.wisdomCleanTime,
                         value: wisdom.getFormattedCleanTime(locale),
                         icon: Icons.local_fire_department_rounded,
                         color: ClayTokens.accent,
@@ -169,12 +169,16 @@ class WisdomDetailScreen extends ConsumerWidget {
               ClayButton(
                 icon: const Icon(Icons.share_rounded, size: 20),
                 onPressed: () => Share.share(
-                  '${wisdom.text}\n\n— ${wisdom.authorAlias}, ${wisdom.cleanDays} days clean\nShared from Soberly',
+                  l10n.shareWisdomText(
+                    wisdom.text,
+                    wisdom.authorAlias,
+                    wisdom.cleanDays,
+                  ),
                 ),
                 variant: ClayButtonVariant.outline,
                 size: ClayButtonSize.large,
                 isFullWidth: true,
-                child: const Text('Share'),
+                child: Text(l10n.shareLabel),
               ),
 
               const SizedBox(height: 32),
