@@ -5,28 +5,87 @@ import 'package:flutter/material.dart';
 
 import '../../../core/i18n/generated/app_localizations.dart';
 
-/// Growth stage of the bear companion driven by the user's clean streak.
+/// Ten gradual growth stages of the bear companion driven by the user's streak.
 enum BearGrowthStage {
-  cub(
-    bodyAsset: 'assets/images/mascot/bear_cub_body.png',
-    armAsset: 'assets/images/mascot/bear_cub_arm.png',
-    aspectRatio: 374 / 512,
-    pivotX: 0.7351,
-    pivotY: 0.4977,
+  stage01(
+    bodyAsset: 'assets/images/mascot/bear_stage_01_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_01_arm.png',
+    aspectRatio: 294 / 384,
+    pivotX: 0.7395,
+    pivotY: 0.4856,
+    tier: BearTier.cub,
   ),
-  young(
-    bodyAsset: 'assets/images/mascot/bear_young_body.png',
-    armAsset: 'assets/images/mascot/bear_young_arm.png',
-    aspectRatio: 385 / 512,
-    pivotX: 0.7318,
-    pivotY: 0.4585,
+  stage02(
+    bodyAsset: 'assets/images/mascot/bear_stage_02_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_02_arm.png',
+    aspectRatio: 283 / 384,
+    pivotX: 0.715,
+    pivotY: 0.4828,
+    tier: BearTier.cub,
   ),
-  grown(
-    bodyAsset: 'assets/images/mascot/bear_grown_body.png',
-    armAsset: 'assets/images/mascot/bear_grown_arm.png',
-    aspectRatio: 340 / 512,
-    pivotX: 0.691,
-    pivotY: 0.4198,
+  stage03(
+    bodyAsset: 'assets/images/mascot/bear_stage_03_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_03_arm.png',
+    aspectRatio: 274 / 384,
+    pivotX: 0.7027,
+    pivotY: 0.4805,
+    tier: BearTier.cub,
+  ),
+  stage04(
+    bodyAsset: 'assets/images/mascot/bear_stage_04_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_04_arm.png',
+    aspectRatio: 265 / 384,
+    pivotX: 0.695,
+    pivotY: 0.4674,
+    tier: BearTier.young,
+  ),
+  stage05(
+    bodyAsset: 'assets/images/mascot/bear_stage_05_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_05_arm.png',
+    aspectRatio: 258 / 384,
+    pivotX: 0.6984,
+    pivotY: 0.454,
+    tier: BearTier.young,
+  ),
+  stage06(
+    bodyAsset: 'assets/images/mascot/bear_stage_06_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_06_arm.png',
+    aspectRatio: 260 / 384,
+    pivotX: 0.7,
+    pivotY: 0.4516,
+    tier: BearTier.young,
+  ),
+  stage07(
+    bodyAsset: 'assets/images/mascot/bear_stage_07_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_07_arm.png',
+    aspectRatio: 254 / 384,
+    pivotX: 0.728,
+    pivotY: 0.4757,
+    tier: BearTier.young,
+  ),
+  stage08(
+    bodyAsset: 'assets/images/mascot/bear_stage_08_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_08_arm.png',
+    aspectRatio: 249 / 384,
+    pivotX: 0.7924,
+    pivotY: 0.4749,
+    tier: BearTier.grown,
+  ),
+  stage09(
+    bodyAsset: 'assets/images/mascot/bear_stage_09_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_09_arm.png',
+    aspectRatio: 253 / 384,
+    pivotX: 0.692,
+    pivotY: 0.4269,
+    tier: BearTier.grown,
+  ),
+  stage10(
+    bodyAsset: 'assets/images/mascot/bear_stage_10_body.png',
+    armAsset: 'assets/images/mascot/bear_stage_10_arm.png',
+    aspectRatio: 248 / 384,
+    pivotX: 0.7008,
+    pivotY: 0.4196,
+    tier: BearTier.grown,
   );
 
   const BearGrowthStage({
@@ -35,6 +94,7 @@ enum BearGrowthStage {
     required this.aspectRatio,
     required this.pivotX,
     required this.pivotY,
+    required this.tier,
   });
 
   final String bodyAsset;
@@ -42,34 +102,41 @@ enum BearGrowthStage {
   final double aspectRatio;
   final double pivotX;
   final double pivotY;
+  final BearTier tier;
 
-  /// Resolves the growth stage for [streakDays].
+  /// Resolves the 1-of-10 gradual stage for [streakDays].
   static BearGrowthStage forStreak(int streakDays) {
-    if (streakDays >= 30) return BearGrowthStage.grown;
-    if (streakDays >= 7) return BearGrowthStage.young;
-    return BearGrowthStage.cub;
+    if (streakDays >= 80) return BearGrowthStage.stage10;
+    if (streakDays >= 60) return BearGrowthStage.stage09;
+    if (streakDays >= 50) return BearGrowthStage.stage08;
+    if (streakDays >= 40) return BearGrowthStage.stage07;
+    if (streakDays >= 30) return BearGrowthStage.stage06;
+    if (streakDays >= 21) return BearGrowthStage.stage05;
+    if (streakDays >= 14) return BearGrowthStage.stage04;
+    if (streakDays >= 7) return BearGrowthStage.stage03;
+    if (streakDays >= 3) return BearGrowthStage.stage02;
+    return BearGrowthStage.stage01;
   }
 
-  /// Target mascot height in logical pixels so the bear noticeably grows both
-  /// within each stage and as it evolves across milestones (scaled 1.5x).
+  /// Target mascot height in logical pixels scaling continuously from 90 dp
+  /// (Day 0) to 141 dp (Day 90+).
   static double heightForStreak(int streakDays) {
     final days = streakDays < 0 ? 0 : streakDays;
-    if (days < 7) {
-      return 90.0 + (days / 6.0) * 12.0; // 90 -> 102
-    }
-    if (days < 30) {
-      return 105.0 + ((days - 7) / 22.0) * 15.0; // 105 -> 120
-    }
-    final bonus = ((days - 30).clamp(0, 60)) / 60.0 * 18.0;
-    return 123.0 + bonus; // 123 -> 141
+    final progress = (days.clamp(0, 90)) / 90.0;
+    // Slight ease-out curve gives noticeable early-week encouragement too.
+    final curved = 1.0 - math.pow(1.0 - progress, 1.25);
+    return 90.0 + curved * 51.0; // 90.0 -> 141.0
   }
 }
 
+/// Broad life-phase grouping used for localized accessibility/tooltip copy.
+enum BearTier { cub, young, grown }
+
 /// Companion bear shown beside the Home greeting.
 ///
-/// Evolves from a cub (0-6 days) to a young bear (7-29 days) to a strong grown
-/// grizzly (30+ days) while scaling smoothly with streak length, and gently
-/// waves its left hand every 4 seconds (or when tapped).
+/// Transforms smoothly across 10 illustrated stages from tiny cub to strong
+/// adult bear while growing steadily with streak length, and gently waves its
+/// left hand every 4 seconds (or when tapped).
 class StreakBearMascot extends StatefulWidget {
   const StreakBearMascot({
     super.key,
@@ -126,10 +193,10 @@ class _StreakBearMascotState extends State<StreakBearMascot>
   }
 
   String _stageName(AppLocalizations l10n, BearGrowthStage stage) =>
-      switch (stage) {
-        BearGrowthStage.cub => l10n.mascotStageCub,
-        BearGrowthStage.young => l10n.mascotStageYoung,
-        BearGrowthStage.grown => l10n.mascotStageStrong,
+      switch (stage.tier) {
+        BearTier.cub => l10n.mascotStageCub,
+        BearTier.young => l10n.mascotStageYoung,
+        BearTier.grown => l10n.mascotStageStrong,
       };
 
   @override

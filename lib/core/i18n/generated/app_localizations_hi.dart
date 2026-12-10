@@ -27,6 +27,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get langEnglish => 'English';
 
   @override
+  String get langGujarati => 'ગુજરાતી';
+
+  @override
   String get selectLanguage => 'अपनी भाषा चुनें';
 
   @override
@@ -1720,6 +1723,33 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mascotStageStrong => 'मजबूत भालू';
+
+  @override
+  String get mascotGrowthTitle => 'भालू के विकास चरण (दिन 1 → दिन 60)';
+
+  @override
+  String get mascotGrowthSubtitle =>
+      'जैसे-जैसे नशा नियंत्रण में रहता है, भालू कैसे मजबूत होता है';
+
+  @override
+  String mascotDayLabel(int day) {
+    return 'दिन $day';
+  }
+
+  @override
+  String get mascotMilestoneBaby => 'शावक भालू';
+
+  @override
+  String get mascotMilestoneTeen => 'किशोर भालू';
+
+  @override
+  String get mascotMilestoneYoung => 'युवा भालू';
+
+  @override
+  String get mascotMilestoneGrown => 'वयस्क भालू';
+
+  @override
+  String get mascotMilestoneFighting => 'लड़ाकू भालू';
 
   @override
   String mascotSemanticLabel(String stage, int days) {

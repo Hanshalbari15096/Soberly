@@ -361,7 +361,7 @@ class BrandCoral {
 
 const String _serifFamily = 'PlayfairDisplay';
 const String _sansFamily = 'Inter';
-const List<String> _fontFallback = ['NotoSansDevanagari'];
+const List<String> _fontFallback = ['NotoSansDevanagari', 'NotoSansGujarati'];
 
 TextStyle _serif({
   required double fontSize,

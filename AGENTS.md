@@ -15,7 +15,7 @@ This repo is **MuktiPath**, a Flutter app for the VMSBUTU Nasha Mukti (Drug-Free
 - **Crisis safety first.** In any Mitr code path, the crisis detector runs before anything else and its behavior (surface SOS card + helpline 14446, stop the loop) must never be bypassed, weakened, or made model-dependent.
 - **Skills are the only action layer.** All user-facing actions go through the `SkillRegistry`/dispatcher (`core/skills/`). Mitr tools resolve through the same dispatcher — never duplicate action logic in the agent layer.
 - **Local DB is the source of truth.** UI reads/writes via drift DAOs. The network branch is enhancement-only with offline fallbacks.
-- **Hindi + English everywhere.** Every user-visible string goes in ARB files for both locales. No hardcoded strings in widgets.
+- **Hindi + English + Gujarati everywhere.** Every user-visible string goes in ARB files for all three locales (`app_en.arb`, `app_hi.arb`, `app_gu.arb`). No hardcoded strings in widgets.
 - **Respect the scope guardrails** in `spec/00-overview.md` and the cut line in `spec/08-milestones.md`. When a request would expand scope before the 15 Dec deadline, say so and suggest deferring it.
 - **Non-clinical stance.** The app never diagnoses, prescribes, or gives medical advice. Guidance text defers to professionals and offers locator/SOS.
 

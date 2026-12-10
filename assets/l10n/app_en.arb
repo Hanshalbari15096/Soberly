@@ -6,6 +6,7 @@
   "onlineChip": "Online Mode Active",
   "langHindi": "हिन्दी",
   "langEnglish": "English",
+  "langGujarati": "ગુજરાતી",
   "selectLanguage": "Choose Your Language",
   "continueButton": "Continue",
   "personaTitle": "Who are you here for?",
@@ -742,6 +743,19 @@
   "mascotStageCub": "Bear cub",
   "mascotStageYoung": "Growing bear",
   "mascotStageStrong": "Strong bear",
+  "mascotGrowthTitle": "Bear Growth Stages (Day 1 → Day 60)",
+  "mascotGrowthSubtitle": "How the bear grows stronger as the addiction stays under control",
+  "mascotDayLabel": "Day {day}",
+  "@mascotDayLabel": {
+    "placeholders": {
+      "day": { "type": "int" }
+    }
+  },
+  "mascotMilestoneBaby": "Baby Bear",
+  "mascotMilestoneTeen": "Teen Bear",
+  "mascotMilestoneYoung": "Young Bear",
+  "mascotMilestoneGrown": "Grown Bear",
+  "mascotMilestoneFighting": "Fighting Bear",
   "mascotSemanticLabel": "Your Soberly bear companion ({stage}), {days, plural, =1{1 day clean} other{{days} days clean}}",
   "@mascotSemanticLabel": {
     "placeholders": {

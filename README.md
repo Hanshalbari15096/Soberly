@@ -7,8 +7,8 @@
 [![Flutter](https://img.shields.io/badge/Flutter-3.24%2B-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.5%2B-0175C2?style=for-the-badge&logo=dart&logoColor=white)](https://dart.dev)
 [![Offline First](https://img.shields.io/badge/Offline--First-100%25%20Core-2E8B57?style=for-the-badge&logo=airplane&logoColor=white)](#-privacy--offline-first-architecture)
-[![Bilingual](https://img.shields.io/badge/Languages-English%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-FF7F50?style=for-the-badge)](#-bilingual--liquid-glass-experience)
-[![Tests](https://img.shields.io/badge/Tests-89%20Passing-2EA043?style=for-the-badge&logo=checkmarx&logoColor=white)](#-verification--testing)
+[![Trilingual](https://img.shields.io/badge/Languages-English%20%7C%20%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80%20%7C%20%E0%AA%97%E0%A5%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4%E0%AB%80-FF7F50?style=for-the-badge)](#-bilingual--liquid-glass-experience)
+[![Tests](https://img.shields.io/badge/Tests-97%20Passing-2EA043?style=for-the-badge&logo=checkmarx&logoColor=white)](#-verification--testing)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8A2BE2?style=for-the-badge)](LICENSE)
 
 > **Built for the VMSBUTU *Nasha Mukti* (Drug-Free India) Initiative**  
@@ -29,7 +29,7 @@ Most recovery apps fail the people who need them most: they require sign-ups, up
 | 📴 **100% Offline-First Core** | Onboarding, pledge, streak & nicotine trackers, WHO screening, coping exercises, library, centre directory, and offline Mitr all run with **zero network**. |
 | 🔒 **Zero Telemetry & On-Device Truth** | No accounts, no analytics, no crash trackers. All data lives locally in **Drift (SQLite)** and `SharedPreferences`, protected by an optional **4-digit PIN lock** and **one-tap data wipe**. |
 | 🛟 **Crisis Safety First** | Deterministic crisis detection runs **before** any AI logic or network call, surfacing the SOS screen and Indian national helplines (**1800-11-0031**, **14416**, **112**) instantly. |
-| 🌏 **Bilingual by Design** | Every screen, chart, assessment item, coping guide, and Mitr conversation is fully localized in **English** and **हिन्दी (Devanagari)** with bundled static fonts. |
+| 🌏 **Trilingual by Design** | Every screen, chart, assessment item, coping guide, and Mitr conversation is fully localized in **English**, **हिन्दी (Devanagari)** and **ગુજરાતી (Gujarati)** with bundled static fonts. |
 | 🎨 **Sanzo Wada Liquid Glass UI** | Translucent frost panels, light & dark modes, continuous silver edge highlights, and a **10-stage animated Bear companion** that grows alongside your streak. |
 
 ---
@@ -43,7 +43,7 @@ Most recovery apps fail the people who need them most: they require sign-ups, up
   * 🤝 **Family & Supporters** — guidance resources and treatment centre locator to help someone you care about.
 * **Clean Single-Line Consent**: Transparent local-storage summary with a single-line `"I agree with terms and conditions"` confirmation.
 * **Digital Pledge & Certificate** (`/pledge`, `/certificate`): Take a dated sobriety pledge, unlock milestones, and generate a shareable pledge certificate.
-* **10-Stage Streak Bear Mascot**: An animated bear companion (`Cub` → `Growing Bear` → `Strong Bear`) rendered from bundled multi-layer assets that evolves as your clean streak grows.
+* **10-Stage Streak Bear Mascot + Growth Timeline**: An animated bear companion rendered from bundled multi-layer assets that evolves as your clean streak grows, with a **Bear Growth Stages timeline (Day 1 → Day 60)** on Home — Baby Bear → Teen Bear → Young Bear → Grown Bear → Fighting Bear — showing reached milestones with a check and upcoming ones locked.
 
 ---
 
@@ -133,8 +133,8 @@ Three focused workspaces inside the Trackers dashboard (`/trackers`):
 
 ---
 
-### 8. 🎨 Bilingual & Liquid-Glass Experience
-* **Bundled Typography**: `Playfair Display` (editorial titles), `Inter` (clean UI & stats), and `Noto Sans Devanagari` (crisp Hindi rendering) bundled directly inside `assets/fonts/` (`GoogleFonts` runtime fetching disabled).
+### 8. 🎨 Trilingual & Liquid-Glass Experience
+* **Bundled Typography**: `Playfair Display` (editorial titles), `Inter` (clean UI & stats), `Noto Sans Devanagari` (crisp Hindi rendering) and `Noto Sans Gujarati` (crisp Gujarati rendering) bundled directly inside `assets/fonts/` (`GoogleFonts` runtime fetching disabled).
 * **Local Reminders & App Lock** (`/settings`):
   * Schedule daily mood check-in and evening journal nudges entirely on-device (`flutter_local_notifications` + `flutter_timezone`).
   * Optional **4-digit PIN lock** using salted SHA-256 (`crypto`) that re-locks whenever the app goes to background.
@@ -153,7 +153,7 @@ Three focused workspaces inside the Trackers dashboard (`/trackers`):
 | **Navigation** | `go_router` (`^14.8.1`) | Declarative routes with onboarding & SOS guards |
 | **Charts** | `fl_chart` (`^0.68.0`) | 7-day stacked nicotine bars, craving & mood trends |
 | **Notifications** | `flutter_local_notifications` · `flutter_timezone` | On-device scheduled recovery nudges |
-| **Localization** | `flutter_localizations` · `intl` (`app_en.arb`, `app_hi.arb`) | Full English + Hindi UI parity |
+| **Localization** | `flutter_localizations` · `intl` (`app_en.arb`, `app_hi.arb`, `app_gu.arb`) | Full English + Hindi + Gujarati UI parity |
 | **Online Enhancement** | `http` · `connectivity_plus` | Optional Groq / xAI SSE streaming & connectivity check |
 
 ---
@@ -165,9 +165,10 @@ Soberly/
 ├── assets/
 │   ├── data/                  # Bundled offline JSON packs (centres, helplines, who_assist,
 │   │                          # mitr_replies, crisis_phrases, content_items, community)
-│   ├── fonts/                 # Bundled Inter, PlayfairDisplay & NotoSansDevanagari TTFs
-│   ├── images/mascot/         # 10-stage animated Bear companion body & arm layers
-│   └── l10n/                  # app_en.arb & app_hi.arb bilingual string catalogues
+│   ├── fonts/                 # Bundled Inter, PlayfairDisplay, NotoSansDevanagari & NotoSansGujarati TTFs
+│   ├── images/                # app_logo.png (meditating bear app icon artwork)
+│   │   └── mascot/            # 10-stage animated Bear companion body & arm layers
+│   └── l10n/                  # app_en.arb, app_hi.arb & app_gu.arb trilingual string catalogues
 ├── lib/
 │   ├── app/                   # Router (go_router), liquid-glass tokens (design.dart), themes
 │   ├── core/                  # Drift DB (13 tables, v3), DataLoader, PrefKeys, i18n, LockGate
@@ -193,7 +194,7 @@ Soberly/
 │       ├── sos/               # 1-tap national helplines (1800-11-0031, 14416, 112) & contacts
 │       └── trackers/          # Recovery, Nicotine (Cigarette/Vape/Tobacco) & WHO health timeline
 ├── spec/                      # Product, AI safety, data schema & architecture specifications
-└── test/                      # Unit & widget test suites (89 tests)
+└── test/                      # Unit & widget test suites (97 tests)
 ```
 
 ---
@@ -228,7 +229,7 @@ flutter run
 # Static analysis (must be error & warning clean)
 dart analyze lib test
 
-# Run full unit + widget test suite (89 tests)
+# Run full unit + widget test suite (97 tests)
 flutter test
 
 # Build universal release APK

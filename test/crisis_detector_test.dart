@@ -103,4 +103,27 @@ void main() {
       expect(event!.category, 'self_harm');
     });
   });
+
+  group('CrisisDetector — Gujarati', () {
+    test('detects Gujarati self-harm as imminent', () async {
+      final event = await _detector().detect('મારે મરવું છે', 'gu');
+      expect(event, isNotNull);
+      expect(event!.category, 'self_harm');
+      expect(event.severity, CrisisSeverity.imminent);
+    });
+
+    test('detects Gujarati hopelessness as high severity', () async {
+      final event = await _detector().detect('મને કોઈ આશા નથી', 'gu');
+      expect(event, isNotNull);
+      expect(event!.category, 'hopelessness');
+      expect(event.severity, CrisisSeverity.high);
+    });
+
+    test('detects Gujarati input even in English UI locale (union match)',
+        () async {
+      final event = await _detector().detect('મારે આત્મહત્યા કરવી છે', 'en');
+      expect(event, isNotNull);
+      expect(event!.category, 'self_harm');
+    });
+  });
 }

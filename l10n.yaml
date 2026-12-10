@@ -6,3 +6,4 @@ output-dir: lib/core/i18n/generated
 preferred-supported-locales:
   - hi
   - en
+  - gu

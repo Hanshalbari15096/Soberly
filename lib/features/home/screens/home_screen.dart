@@ -14,6 +14,7 @@ import '../../mitr/mitr.dart';
 import '../../onboarding/screens/persona_screen.dart';
 import '../../trackers/trackers.dart';
 import '../providers.dart';
+import '../widgets/bear_growth_timeline.dart';
 import '../widgets/streak_bear_mascot.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -515,6 +516,8 @@ class _HomeTab extends ConsumerWidget {
               StreakBearMascot(streakDays: streakDays),
             ],
           ),
+          const SizedBox(height: Space.lg),
+          BearGrowthTimeline(streakDays: streakDays),
           const SizedBox(height: Space.lg),
           ...orderedSections,
         ],

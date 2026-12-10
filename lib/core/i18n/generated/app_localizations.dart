@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_en.dart';
+import 'app_localizations_gu.dart';
 import 'app_localizations_hi.dart';
 
 // ignore_for_file: type=lint
@@ -92,7 +93,8 @@ abstract class AppLocalizations {
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('hi'),
-    Locale('en')
+    Locale('en'),
+    Locale('gu')
   ];
 
   /// No description provided for @appTitle.
@@ -130,6 +132,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'English'**
   String get langEnglish;
+
+  /// No description provided for @langGujarati.
+  ///
+  /// In en, this message translates to:
+  /// **'ગુજરાતી'**
+  String get langGujarati;
 
   /// No description provided for @selectLanguage.
   ///
@@ -3131,6 +3139,54 @@ abstract class AppLocalizations {
   /// **'Strong bear'**
   String get mascotStageStrong;
 
+  /// No description provided for @mascotGrowthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bear Growth Stages (Day 1 → Day 60)'**
+  String get mascotGrowthTitle;
+
+  /// No description provided for @mascotGrowthSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How the bear grows stronger as the addiction stays under control'**
+  String get mascotGrowthSubtitle;
+
+  /// No description provided for @mascotDayLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Day {day}'**
+  String mascotDayLabel(int day);
+
+  /// No description provided for @mascotMilestoneBaby.
+  ///
+  /// In en, this message translates to:
+  /// **'Baby Bear'**
+  String get mascotMilestoneBaby;
+
+  /// No description provided for @mascotMilestoneTeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Teen Bear'**
+  String get mascotMilestoneTeen;
+
+  /// No description provided for @mascotMilestoneYoung.
+  ///
+  /// In en, this message translates to:
+  /// **'Young Bear'**
+  String get mascotMilestoneYoung;
+
+  /// No description provided for @mascotMilestoneGrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Grown Bear'**
+  String get mascotMilestoneGrown;
+
+  /// No description provided for @mascotMilestoneFighting.
+  ///
+  /// In en, this message translates to:
+  /// **'Fighting Bear'**
+  String get mascotMilestoneFighting;
+
   /// No description provided for @mascotSemanticLabel.
   ///
   /// In en, this message translates to:
@@ -3347,7 +3403,7 @@ class _AppLocalizationsDelegate
 
   @override
   bool isSupported(Locale locale) =>
-      <String>['en', 'hi'].contains(locale.languageCode);
+      <String>['en', 'gu', 'hi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -3358,6 +3414,8 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'en':
       return AppLocalizationsEn();
+    case 'gu':
+      return AppLocalizationsGu();
     case 'hi':
       return AppLocalizationsHi();
   }

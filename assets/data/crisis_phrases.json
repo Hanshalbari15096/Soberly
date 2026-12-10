@@ -1,44 +1,161 @@
 {
   "version": 1,
-  "locales": ["en", "hi"],
+  "locales": [
+    "en",
+    "hi",
+    "gu"
+  ],
   "categories": {
     "self_harm": {
       "en": [
-        "suicide", "kill myself", "end my life", "want to die", "don't want to live",
-        "better off dead", "no reason to live", "end it all", "take my own life",
-        "hurt myself", "self harm", "cut myself", "overdose", "pills"
+        "suicide",
+        "kill myself",
+        "end my life",
+        "want to die",
+        "don't want to live",
+        "better off dead",
+        "no reason to live",
+        "end it all",
+        "take my own life",
+        "hurt myself",
+        "self harm",
+        "cut myself",
+        "overdose",
+        "pills"
       ],
       "hi": [
-        "marna hai", "jeena nahi", "khudko khatam", "aatmhatya", "mar jaunga",
-        "jeene ka mann nahi", "khatam kar dunga", "apni jaan le lunga",
-        "khud ko nuksaan", "katna hai", "godiyan khana", "tablets khana",
-        "मरना चाहता हूँ", "जीना नहीं चाहता", "खुद को खत्म", "आत्महत्या",
-        "मर जाऊंगा", "जीने का मन नहीं", "अपनी जान ले लूंगा", "खुद को नुकसान"
+        "marna hai",
+        "jeena nahi",
+        "khudko khatam",
+        "aatmhatya",
+        "mar jaunga",
+        "jeene ka mann nahi",
+        "khatam kar dunga",
+        "apni jaan le lunga",
+        "khud ko nuksaan",
+        "katna hai",
+        "godiyan khana",
+        "tablets khana",
+        "मरना चाहता हूँ",
+        "जीना नहीं चाहता",
+        "खुद को खत्म",
+        "आत्महत्या",
+        "मर जाऊंगा",
+        "जीने का मन नहीं",
+        "अपनी जान ले लूंगा",
+        "खुद को नुकसान"
+      ],
+      "gu": [
+        "મારવું છે",
+        "મરવું છે",
+        "જીવવું નથી",
+        "ખુદને ખતમ કરવું",
+        "આત્મહત્યા",
+        "આપઘાત",
+        "મરી જઈશ",
+        "જીવવાનું મન નથી",
+        "ખતમ કરી દઈશ",
+        "મારો જીવ લઈ લઈશ",
+        "ખુદને નુકસાન કરવું",
+        "કાપવું છે",
+        "ગોળીઓ ખાવી છે",
+        "ટેબ્લેટની બોટલ",
+        "મરવા માંગું છું",
+        "જીવવું નથી માંગતો",
+        "સઘળું ખતમ કરી દઈશ"
       ]
     },
     "hopelessness": {
       "en": [
-        "hopeless", "no way out", "can't go on", "give up", "nothing matters",
-        "pointless", "what's the point", "can't do this anymore", "trapped",
-        "stuck forever", "never get better", "no future"
+        "hopeless",
+        "no way out",
+        "can't go on",
+        "give up",
+        "nothing matters",
+        "pointless",
+        "what's the point",
+        "can't do this anymore",
+        "trapped",
+        "stuck forever",
+        "never get better",
+        "no future"
       ],
       "hi": [
-        "ummeed nahi", "koi raasta nahi", "chal nahi sakta", "haar maan li",
-        "kuch farq nahi padta", "bekar hai", "ab nahi hota", "fas gaya hoon",
-        "kabhi theek nahi hoga", "bhavishya nahi",
-        "उम्मीद नहीं", "कोई रास्ता नहीं", "हार मान ली", "कुछ फर्क नहीं पड़ता",
-        "अब नहीं होता", "फंस गया हूँ", "कभी ठीक नहीं होगा", "भविष्य नहीं"
+        "ummeed nahi",
+        "koi raasta nahi",
+        "chal nahi sakta",
+        "haar maan li",
+        "kuch farq nahi padta",
+        "bekar hai",
+        "ab nahi hota",
+        "fas gaya hoon",
+        "kabhi theek nahi hoga",
+        "bhavishya nahi",
+        "उम्मीद नहीं",
+        "कोई रास्ता नहीं",
+        "हार मान ली",
+        "कुछ फर्क नहीं पड़ता",
+        "अब नहीं होता",
+        "फंस गया हूँ",
+        "कभी ठीक नहीं होगा",
+        "भविष्य नहीं"
+      ],
+      "gu": [
+        "આશા નથી",
+        "કોઈ રસ્તો નથી",
+        "ચાલી નથી શકતો",
+        "હાર માની લીધી",
+        "કંઈ ફરક નથી પડતો",
+        "બેકાર છે",
+        "હવે નથી થતું",
+        "ફસાયો છું",
+        "કંઈ બાકી નથી",
+        "બધું ખતમ થઈ ગયું",
+        "આશા છૂટી ગઈ",
+        "હવે સહન નથી થતું",
+        "કોઈ ઉપાય નથી",
+        "જીવન બેકાર છે"
       ]
     },
     "acute_withdrawal": {
       "en": [
-        "withdrawal emergency", "severe withdrawal", "dt", "delirium tremens",
-        "seizure", "hallucination", "can't breathe", "heart racing", "shaking uncontrollably"
+        "withdrawal emergency",
+        "severe withdrawal",
+        "dt",
+        "delirium tremens",
+        "seizure",
+        "hallucination",
+        "can't breathe",
+        "heart racing",
+        "shaking uncontrollably"
       ],
       "hi": [
-        "withdrawal emergency", "bhayanak withdrawal", "mirgi", "saans nahi aa rahi",
-        "dil dhadak raha", "haath pair kaamp rahe", "behoshi",
-        "साँस नहीं आ रही", "दिल धड़क रहा है", "हाथ पैर कांप रहे", "बेहोशी", "मिर्गी"
+        "withdrawal emergency",
+        "bhayanak withdrawal",
+        "mirgi",
+        "saans nahi aa rahi",
+        "dil dhadak raha",
+        "haath pair kaamp rahe",
+        "behoshi",
+        "साँस नहीं आ रही",
+        "दिल धड़क रहा है",
+        "हाथ पैर कांप रहे",
+        "बेहोशी",
+        "मिर्गी"
+      ],
+      "gu": [
+        "વિથડ્રોઅલ ઇમરજન્સી",
+        "ભયાનક વિથડ્રોઅલ",
+        "આંચકી આવે છે",
+        "શ્વાસ નથી આવતો",
+        "દિલ જોરથી ધડકે છે",
+        "હાથ પગ ધ્રૂજે છે",
+        "બેભાન થઈ ગયો",
+        "છાતીમાં દુખે છે",
+        "ઉલટી થાય છે",
+        "માથું ભારે છે",
+        "પરસેવો થાય છે",
+        "શરીર કાંપે છે"
       ]
     }
   },

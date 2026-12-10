@@ -133,12 +133,18 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           _SectionLabel(text: l10n.settingsLanguage),
           ClaySegmentedControl<String>(
-            segments: {'hi': l10n.langHindi, 'en': l10n.langEnglish},
+            segments: {
+              'hi': l10n.langHindi,
+              'en': l10n.langEnglish,
+              'gu': l10n.langGujarati,
+            },
             selectedValue: locale.languageCode,
             onChanged: (code) {
-              ref.read(localeProvider.notifier).state = code == 'en'
-                  ? const Locale('en', 'US')
-                  : const Locale('hi', 'IN');
+              ref.read(localeProvider.notifier).state = switch (code) {
+                'en' => const Locale('en', 'US'),
+                'gu' => const Locale('gu', 'IN'),
+                _ => const Locale('hi', 'IN'),
+              };
               unawaited(
                 ref.read(sharedPreferencesProvider).setString(
                       PrefKeys.localeCode,

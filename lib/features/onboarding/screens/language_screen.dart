@@ -48,10 +48,15 @@ class LanguageScreen extends ConsumerWidget {
                     ClayAvatar(
                       radius: 48,
                       backgroundColor: theme.colorScheme.primaryContainer,
-                      child: Icon(
-                        Icons.route_rounded,
-                        size: 40,
-                        color: theme.colorScheme.primary,
+                      child: ClipOval(
+                        child: Image.asset(
+                          'assets/images/app_logo.png',
+                          width: 96,
+                          height: 96,
+                          fit: BoxFit.cover,
+                          filterQuality: FilterQuality.medium,
+                          semanticLabel: l10n.appTitle,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -88,7 +93,7 @@ class LanguageScreen extends ConsumerWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'अपनी भाषा चुनें / Choose your language',
+                'अपनी भाषा चुनें / Choose your language / તમારી ભાષા પસંદ કરો',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                 ),
@@ -114,6 +119,15 @@ class LanguageScreen extends ConsumerWidget {
                 flag: '🇺🇸',
                 isSelected: ref.watch(localeProvider).languageCode == 'en',
                 onTap: () => _select(ref, const Locale('en', 'US')),
+              ),
+              const SizedBox(height: 16),
+              _LanguageCard(
+                code: 'gu',
+                name: l10n.langGujarati,
+                nativeName: 'ગુજરાતી',
+                flag: '🇮🇳',
+                isSelected: ref.watch(localeProvider).languageCode == 'gu',
+                onTap: () => _select(ref, const Locale('gu', 'IN')),
               ),
 
               const Spacer(),

@@ -27,6 +27,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get langEnglish => 'English';
 
   @override
+  String get langGujarati => 'ગુજરાતી';
+
+  @override
   String get selectLanguage => 'Choose Your Language';
 
   @override
@@ -1734,6 +1737,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mascotStageStrong => 'Strong bear';
+
+  @override
+  String get mascotGrowthTitle => 'Bear Growth Stages (Day 1 → Day 60)';
+
+  @override
+  String get mascotGrowthSubtitle =>
+      'How the bear grows stronger as the addiction stays under control';
+
+  @override
+  String mascotDayLabel(int day) {
+    return 'Day $day';
+  }
+
+  @override
+  String get mascotMilestoneBaby => 'Baby Bear';
+
+  @override
+  String get mascotMilestoneTeen => 'Teen Bear';
+
+  @override
+  String get mascotMilestoneYoung => 'Young Bear';
+
+  @override
+  String get mascotMilestoneGrown => 'Grown Bear';
+
+  @override
+  String get mascotMilestoneFighting => 'Fighting Bear';
 
   @override
   String mascotSemanticLabel(String stage, int days) {

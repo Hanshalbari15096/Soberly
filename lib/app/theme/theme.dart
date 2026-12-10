@@ -214,6 +214,7 @@ final localeProvider = StateProvider<Locale>((ref) {
   final prefs = ref.read(sharedPreferencesProvider);
   return switch (prefs.getString(PrefKeys.localeCode)) {
     'en' => const Locale('en', 'US'),
+    'gu' => const Locale('gu', 'IN'),
     _ => const Locale('hi', 'IN'),
   };
 });
@@ -291,7 +292,7 @@ ThemeData buildThemeData(AppThemePalette palette) {
     scaffoldBackgroundColor: Colors.transparent,
     canvasColor: Colors.transparent,
     fontFamily: _sansFamily,
-    fontFamilyFallback: const ['NotoSansDevanagari'],
+    fontFamilyFallback: const ['NotoSansDevanagari', 'NotoSansGujarati'],
     textTheme: _textTheme(isDark ? Brightness.dark : Brightness.light),
     cardTheme: CardThemeData(
       color: surface.withValues(alpha: isDark ? 0.45 : 0.65),
@@ -641,7 +642,7 @@ TextTheme _textTheme(Brightness brightness) {
 /// first-frame flash, no pending font callback to race with a disposed tree.
 const String _sansFamily = 'Inter';
 const String _serifFamily = 'PlayfairDisplay';
-const List<String> _fontFallback = ['NotoSansDevanagari'];
+const List<String> _fontFallback = ['NotoSansDevanagari', 'NotoSansGujarati'];
 
 TextStyle _sans({
   Color? color,
