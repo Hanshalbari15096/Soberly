@@ -173,6 +173,28 @@ void main() {
     // Day 1 + Day 15 unlocked at streak 20; later milestones locked.
     expect(find.byIcon(Icons.check_circle_rounded), findsNWidgets(2));
     expect(find.byIcon(Icons.lock_rounded), findsNWidgets(3));
+
+    // Every bear — locked ones included — composites body + arm layers so
+    // no hand is chopped off.
+    for (final day in [1, 15, 30, 45, 60]) {
+      expect(
+        find.byKey(ValueKey('bear_milestone_arm_day$day')),
+        findsOneWidget,
+        reason: 'arm layer for Day $day',
+      );
+    }
+
+    // Locked bears wave too: advance past the Day 60 bear's staggered
+    // initial wave (350ms + 4 * 450ms) and into its wave burst.
+    await tester.pump(const Duration(milliseconds: 2250));
+    await tester.pump(const Duration(milliseconds: 170));
+    final lockedArmRotation = tester
+        .widget<Transform>(
+          find.byKey(const ValueKey('bear_milestone_arm_day60')),
+        )
+        .transform
+        .storage[1];
+    expect(lockedArmRotation.abs(), greaterThan(0.03));
   });
 
   testWidgets('BearGrowthTimeline renders in Gujarati', (tester) async {

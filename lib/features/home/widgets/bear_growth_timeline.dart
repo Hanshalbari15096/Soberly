@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../../../app/theme/design.dart';
@@ -115,13 +118,15 @@ class BearGrowthTimeline extends StatelessWidget {
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
-              for (final milestone in BearGrowthMilestone.values)
+              for (final (index, milestone) in
+                  BearGrowthMilestone.values.indexed)
                 Expanded(
                   child: _MilestoneBear(
                     milestone: milestone,
                     unlocked: milestone.isUnlockedAt(streakDays),
                     isCurrent: milestone == current,
                     bearHeight: _bearHeightFor(milestone),
+                    waveDelay: Duration(milliseconds: 350 + index * 450),
                   ),
                 ),
             ],
@@ -148,12 +153,17 @@ class BearGrowthTimeline extends StatelessWidget {
   }
 }
 
-class _MilestoneBear extends StatelessWidget {
+/// One mini bear on the timeline. The waving arm is a separate asset
+/// layer, so the body and arm are composited here and the arm waves on a
+/// staggered timer — for locked bears too, so every stage greets the user
+/// with a raised hand instead of a chopped-off one.
+class _MilestoneBear extends StatefulWidget {
   const _MilestoneBear({
     required this.milestone,
     required this.unlocked,
     required this.isCurrent,
     required this.bearHeight,
+    required this.waveDelay,
   });
 
   final BearGrowthMilestone milestone;
@@ -161,34 +171,122 @@ class _MilestoneBear extends StatelessWidget {
   final bool isCurrent;
   final double bearHeight;
 
+  /// Per-bear stagger so the five waves ripple instead of firing together.
+  final Duration waveDelay;
+
+  @override
+  State<_MilestoneBear> createState() => _MilestoneBearState();
+}
+
+class _MilestoneBearState extends State<_MilestoneBear>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _waveController;
+  Timer? _initialWaveTimer;
+  Timer? _periodicWaveTimer;
+
+  static const Duration _waveInterval = Duration(seconds: 4);
+
+  @override
+  void initState() {
+    super.initState();
+    _waveController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1350),
+    );
+    _initialWaveTimer = Timer(widget.waveDelay, _triggerWave);
+    _periodicWaveTimer = Timer.periodic(
+      _waveInterval,
+      (_) => _triggerWave(),
+    );
+  }
+
+  @override
+  void dispose() {
+    _initialWaveTimer?.cancel();
+    _periodicWaveTimer?.cancel();
+    _waveController.dispose();
+    super.dispose();
+  }
+
+  void _triggerWave() {
+    if (!mounted) return;
+    if (MediaQuery.maybeDisableAnimationsOf(context) ?? false) return;
+    _waveController.forward(from: 0);
+  }
+
+  /// Damped two-beat wave envelope, matching the Home mascot's wave.
+  double _waveAngle(double t) {
+    if (t <= 0 || t >= 1) return 0;
+    final envelope = math.sin(math.pi * t);
+    return envelope * math.sin(t * math.pi * 4.0) * 0.19;
+  }
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final l10n = AppLocalizations.of(context)!;
+    final stage = widget.milestone.stage;
+    final reduceMotion =
+        MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final alignment = Alignment(
+      stage.pivotX * 2 - 1,
+      stage.pivotY * 2 - 1,
+    );
 
-    final bear = Image.asset(
-      milestone.stage.bodyAsset,
-      height: bearHeight,
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
+    // Body + raised-arm layers share one canvas; compositing both is what
+    // gives the bear a hand to wave with.
+    final bear = SizedBox(
+      width: widget.bearHeight * stage.aspectRatio,
+      height: widget.bearHeight,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          Image.asset(
+            stage.bodyAsset,
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+          ),
+          AnimatedBuilder(
+            animation: _waveController,
+            builder: (context, child) {
+              final angle =
+                  reduceMotion ? 0.0 : _waveAngle(_waveController.value);
+              return Transform.rotate(
+                key: ValueKey('bear_milestone_arm_day${widget.milestone.day}'),
+                alignment: alignment,
+                angle: angle,
+                child: child,
+              );
+            },
+            child: Image.asset(
+              stage.armAsset,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.medium,
+            ),
+          ),
+        ],
+      ),
     );
 
     return Semantics(
-      label: '${l10n.mascotDayLabel(milestone.day)} · ${milestone.name(l10n)}',
+      label:
+          '${l10n.mascotDayLabel(widget.milestone.day)} · ${widget.milestone.name(l10n)}',
       child: SizedBox(
-        key: ValueKey('bear_milestone_day${milestone.day}'),
+        key: ValueKey('bear_milestone_day${widget.milestone.day}'),
         height: BearGrowthTimeline._bearAreaHeight,
         child: Align(
           alignment: Alignment.bottomCenter,
           child: Container(
-            padding: isCurrent ? const EdgeInsets.all(3) : EdgeInsets.zero,
-            decoration: isCurrent
+            padding: widget.isCurrent
+                ? const EdgeInsets.all(3)
+                : EdgeInsets.zero,
+            decoration: widget.isCurrent
                 ? BoxDecoration(
                     shape: BoxShape.circle,
                     border: Border.all(color: cs.primary, width: 1.6),
                   )
                 : null,
-            child: unlocked
+            child: widget.unlocked
                 ? bear
                 : Opacity(
                     opacity: 0.35,
