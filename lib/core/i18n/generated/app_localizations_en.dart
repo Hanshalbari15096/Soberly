@@ -70,6 +70,90 @@ class AppLocalizationsEn extends AppLocalizations {
   String get privacyAcknowledge => 'I agree with terms and conditions';
 
   @override
+  String get slideCompanionTitle => 'All-in-One Recovery Companion';
+
+  @override
+  String get slideCompanionBody =>
+      'Track your sobriety streak, money saved, cravings, and nicotine-free milestones — all in one place, completely offline.';
+
+  @override
+  String get slideWhoTitle => 'WHO-Standard Self Assessment';
+
+  @override
+  String get slideWhoBody =>
+      'Take the ASSIST or AUDIT screening to understand your risk level. Get clear guidance on next steps — no diagnosis, just facts.';
+
+  @override
+  String get slidePrivacyBody =>
+      'Everything stays on your phone. No accounts, no cloud sync, no analytics. Your health data never leaves your device.';
+
+  @override
+  String get slideMitrTitle => 'AI Companion \"Mitr\"';
+
+  @override
+  String get slideMitrBody =>
+      'Chat with Mitr for craving support, motivation, and coping strategies. Works offline with smart responses, gets smarter online.';
+
+  @override
+  String get slideSosTitle => 'Emergency Help in One Tap';
+
+  @override
+  String get slideSosBody =>
+      'Persistent SOS button calls national helplines (1800-11-0031, 14416) instantly. Pre-load emergency contacts too.';
+
+  @override
+  String get privacyOfflineTitle => '100% Offline';
+
+  @override
+  String get privacyOfflineBody =>
+      'The app works without internet. No data leaves your device.';
+
+  @override
+  String get privacyNoAccountsTitle => 'No Accounts';
+
+  @override
+  String get privacyNoAccountsBody =>
+      'No login, no email, no phone number required. Ever.';
+
+  @override
+  String get privacyZeroAnalyticsTitle => 'Zero Analytics';
+
+  @override
+  String get privacyZeroAnalyticsBody =>
+      'No tracking, no crash reporting, no usage statistics.';
+
+  @override
+  String get privacyDeleteTitle => 'Delete Anytime';
+
+  @override
+  String get privacyDeleteBody =>
+      'One tap in Settings wipes all your data permanently.';
+
+  @override
+  String get privacyStaysHeading => 'What stays on your phone:';
+
+  @override
+  String get privacyDataStreak => 'Sobriety streak & money saved';
+
+  @override
+  String get privacyDataCravings => 'Craving logs, triggers, moods';
+
+  @override
+  String get privacyDataWho => 'WHO ASSIST/AUDIT answers';
+
+  @override
+  String get privacyDataMitr => 'Chat with Mitr (AI companion)';
+
+  @override
+  String get privacyDataPledge => 'Pledge text & date';
+
+  @override
+  String get privacyDataPrefs => 'Language & notification preferences';
+
+  @override
+  String get privacyScrollHint => 'Scroll to read all';
+
+  @override
   String get tabHome => 'Home';
 
   @override

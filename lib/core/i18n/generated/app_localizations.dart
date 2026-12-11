@@ -211,6 +211,156 @@ abstract class AppLocalizations {
   /// **'I agree with terms and conditions'**
   String get privacyAcknowledge;
 
+  /// No description provided for @slideCompanionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'All-in-One Recovery Companion'**
+  String get slideCompanionTitle;
+
+  /// No description provided for @slideCompanionBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your sobriety streak, money saved, cravings, and nicotine-free milestones — all in one place, completely offline.'**
+  String get slideCompanionBody;
+
+  /// No description provided for @slideWhoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'WHO-Standard Self Assessment'**
+  String get slideWhoTitle;
+
+  /// No description provided for @slideWhoBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the ASSIST or AUDIT screening to understand your risk level. Get clear guidance on next steps — no diagnosis, just facts.'**
+  String get slideWhoBody;
+
+  /// No description provided for @slidePrivacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything stays on your phone. No accounts, no cloud sync, no analytics. Your health data never leaves your device.'**
+  String get slidePrivacyBody;
+
+  /// No description provided for @slideMitrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Companion \"Mitr\"'**
+  String get slideMitrTitle;
+
+  /// No description provided for @slideMitrBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with Mitr for craving support, motivation, and coping strategies. Works offline with smart responses, gets smarter online.'**
+  String get slideMitrBody;
+
+  /// No description provided for @slideSosTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency Help in One Tap'**
+  String get slideSosTitle;
+
+  /// No description provided for @slideSosBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Persistent SOS button calls national helplines (1800-11-0031, 14416) instantly. Pre-load emergency contacts too.'**
+  String get slideSosBody;
+
+  /// No description provided for @privacyOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Offline'**
+  String get privacyOfflineTitle;
+
+  /// No description provided for @privacyOfflineBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app works without internet. No data leaves your device.'**
+  String get privacyOfflineBody;
+
+  /// No description provided for @privacyNoAccountsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Accounts'**
+  String get privacyNoAccountsTitle;
+
+  /// No description provided for @privacyNoAccountsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No login, no email, no phone number required. Ever.'**
+  String get privacyNoAccountsBody;
+
+  /// No description provided for @privacyZeroAnalyticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero Analytics'**
+  String get privacyZeroAnalyticsTitle;
+
+  /// No description provided for @privacyZeroAnalyticsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'No tracking, no crash reporting, no usage statistics.'**
+  String get privacyZeroAnalyticsBody;
+
+  /// No description provided for @privacyDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Anytime'**
+  String get privacyDeleteTitle;
+
+  /// No description provided for @privacyDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap in Settings wipes all your data permanently.'**
+  String get privacyDeleteBody;
+
+  /// No description provided for @privacyStaysHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays on your phone:'**
+  String get privacyStaysHeading;
+
+  /// No description provided for @privacyDataStreak.
+  ///
+  /// In en, this message translates to:
+  /// **'Sobriety streak & money saved'**
+  String get privacyDataStreak;
+
+  /// No description provided for @privacyDataCravings.
+  ///
+  /// In en, this message translates to:
+  /// **'Craving logs, triggers, moods'**
+  String get privacyDataCravings;
+
+  /// No description provided for @privacyDataWho.
+  ///
+  /// In en, this message translates to:
+  /// **'WHO ASSIST/AUDIT answers'**
+  String get privacyDataWho;
+
+  /// No description provided for @privacyDataMitr.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with Mitr (AI companion)'**
+  String get privacyDataMitr;
+
+  /// No description provided for @privacyDataPledge.
+  ///
+  /// In en, this message translates to:
+  /// **'Pledge text & date'**
+  String get privacyDataPledge;
+
+  /// No description provided for @privacyDataPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'Language & notification preferences'**
+  String get privacyDataPrefs;
+
+  /// No description provided for @privacyScrollHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll to read all'**
+  String get privacyScrollHint;
+
   /// No description provided for @tabHome.
   ///
   /// In en, this message translates to:

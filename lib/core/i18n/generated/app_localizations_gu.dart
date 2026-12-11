@@ -70,6 +70,90 @@ class AppLocalizationsGu extends AppLocalizations {
   String get privacyAcknowledge => 'હું નિયમો અને શરતો સાથે સહમત છું';
 
   @override
+  String get slideCompanionTitle => 'ઓલ-ઇન-વન સ્વસ્થતા સાથી';
+
+  @override
+  String get slideCompanionBody =>
+      'તમારી સ્વચ્છ સ્ટ્રીક, બચાવેલા પૈસા, તલાશો અને નિકોટિન-મુક્ત સીમાચિહ્નો એક જ જગ્યાએ ટ્રેક કરો — સંપૂર્ણ ઓફલાઇન.';
+
+  @override
+  String get slideWhoTitle => 'WHO-માનક આત્મ-મૂલ્યાંકન';
+
+  @override
+  String get slideWhoBody =>
+      'તમારું જોખમ સ્તર સમજવા ASSIST અથવા AUDIT સ્ક્રીનિંગ લો. આગળનાં પગલાં અંગે સ્પષ્ટ માર્ગદર્શન મેળવો — કોઈ નિદાન નહીં, ફક્ત હકીકતો.';
+
+  @override
+  String get slidePrivacyBody =>
+      'બધું તમારા ફોનમાં જ રહે છે. કોઈ એકાઉન્ટ નહીં, કોઈ ક્લાઉડ સિંક નહીં, કોઈ એનાલિટિક્સ નહીં. તમારો આરોગ્ય ડેટા ક્યારેય તમારા ઉપકરણમાંથી બહાર જતો નથી.';
+
+  @override
+  String get slideMitrTitle => 'AI સાથી \"મિત્ર\"';
+
+  @override
+  String get slideMitrBody =>
+      'તલાશ સહાય, પ્રેરણા અને સામનો કરવાની વ્યૂહરચનાઓ માટે મિત્ર સાથે ચેટ કરો. સ્માર્ટ જવાબો સાથે ઓફલાઇન કામ કરે છે, ઓનલાઇન વધુ સ્માર્ટ બને છે.';
+
+  @override
+  String get slideSosTitle => 'એક ટેપમાં કટોકટી મદદ';
+
+  @override
+  String get slideSosBody =>
+      'કાયમી SOS બટન રાષ્ટ્રીય હેલ્પલાઇન્સ (1800-11-0031, 14416) તરત ડાયલ કરે છે. કટોકટી સંપર્કો પણ અગાઉથી ઉમેરો.';
+
+  @override
+  String get privacyOfflineTitle => '100% ઓફલાઇન';
+
+  @override
+  String get privacyOfflineBody =>
+      'એપ ઇન્ટરનેટ વગર કામ કરે છે. કોઈ ડેટા તમારા ઉપકરણમાંથી બહાર જતો નથી.';
+
+  @override
+  String get privacyNoAccountsTitle => 'કોઈ એકાઉન્ટ નહીં';
+
+  @override
+  String get privacyNoAccountsBody =>
+      'કોઈ લોગિન નહીં, કોઈ ઈમેઈલ નહીં, કોઈ ફોન નંબર જરૂરી નહીં. ક્યારેય નહીં.';
+
+  @override
+  String get privacyZeroAnalyticsTitle => 'શૂન્ય એનાલિટિક્સ';
+
+  @override
+  String get privacyZeroAnalyticsBody =>
+      'કોઈ ટ્રેકિંગ નહીં, કોઈ ક્રેશ રિપોર્ટિંગ નહીં, કોઈ ઉપયોગ આંકડા નહીં.';
+
+  @override
+  String get privacyDeleteTitle => 'ગમે ત્યારે ડિલીટ કરો';
+
+  @override
+  String get privacyDeleteBody =>
+      'સેટિંગ્સમાં એક ટેપ તમારો બધો ડેટા કાયમી રીતે ભૂંસી નાખે છે.';
+
+  @override
+  String get privacyStaysHeading => 'તમારા ફોનમાં શું રહે છે:';
+
+  @override
+  String get privacyDataStreak => 'સ્વચ્છ સ્ટ્રીક અને બચાવેલા પૈસા';
+
+  @override
+  String get privacyDataCravings => 'તલાશ લોગ્સ, કારણો, મૂડ';
+
+  @override
+  String get privacyDataWho => 'WHO ASSIST/AUDIT જવાબો';
+
+  @override
+  String get privacyDataMitr => 'મિત્ર સાથે ચેટ (AI સાથી)';
+
+  @override
+  String get privacyDataPledge => 'સંકલ્પ પાઠ અને તારીખ';
+
+  @override
+  String get privacyDataPrefs => 'ભાષા અને સૂચના પસંદગીઓ';
+
+  @override
+  String get privacyScrollHint => 'બધું વાંચવા સ્ક્રોલ કરો';
+
+  @override
   String get tabHome => 'હોમ';
 
   @override

@@ -17,38 +17,40 @@ class _OnboardingSlidesScreenState extends ConsumerState<OnboardingSlidesScreen>
   final PageController _pageController = PageController();
   int _currentPage = 0;
 
-  final List<_SlideData> _slides = [
-    _SlideData(
-      title: 'All-in-One Recovery Companion',
-      description: 'Track your sobriety streak, money saved, cravings, and nicotine-free milestones — all in one place, completely offline.',
-      icon: Icons.track_changes_rounded,
-      color: ClayTokens.primary,
-    ),
-    _SlideData(
-      title: 'WHO-Standard Self Assessment',
-      description: 'Take the ASSIST or AUDIT screening to understand your risk level. Get clear guidance on next steps — no diagnosis, just facts.',
-      icon: Icons.assignment_rounded,
-      color: ClayTokens.accent,
-    ),
-    _SlideData(
-      title: 'Your Privacy is Absolute',
-      description: 'Everything stays on your phone. No accounts, no cloud sync, no analytics. Your health data never leaves your device.',
-      icon: Icons.lock_rounded,
-      color: ClayTokens.success,
-    ),
-    _SlideData(
-      title: 'AI Companion "Mitr"',
-      description: 'Chat with Mitr for craving support, motivation, and coping strategies. Works offline with smart responses, gets smarter online.',
-      icon: Icons.psychology_rounded,
-      color: ClayTokens.primary,
-    ),
-    _SlideData(
-      title: 'Emergency Help in One Tap',
-      description: 'Persistent SOS button calls national helplines (1800-11-0031, 14416) instantly. Pre-load emergency contacts too.',
-      icon: Icons.emergency_rounded,
-      color: ClayTokens.sos,
-    ),
-  ];
+  /// Slide copy is resolved from [AppLocalizations] in `build` so every
+  /// panel renders in the language the user picked.
+  List<_SlideData> _slidesFor(AppLocalizations l10n) => [
+        _SlideData(
+          title: l10n.slideCompanionTitle,
+          description: l10n.slideCompanionBody,
+          icon: Icons.track_changes_rounded,
+          color: ClayTokens.primary,
+        ),
+        _SlideData(
+          title: l10n.slideWhoTitle,
+          description: l10n.slideWhoBody,
+          icon: Icons.assignment_rounded,
+          color: ClayTokens.accent,
+        ),
+        _SlideData(
+          title: l10n.privacyTitle,
+          description: l10n.slidePrivacyBody,
+          icon: Icons.lock_rounded,
+          color: ClayTokens.success,
+        ),
+        _SlideData(
+          title: l10n.slideMitrTitle,
+          description: l10n.slideMitrBody,
+          icon: Icons.psychology_rounded,
+          color: ClayTokens.primary,
+        ),
+        _SlideData(
+          title: l10n.slideSosTitle,
+          description: l10n.slideSosBody,
+          icon: Icons.emergency_rounded,
+          color: ClayTokens.sos,
+        ),
+      ];
 
   @override
   void dispose() {
@@ -57,7 +59,7 @@ class _OnboardingSlidesScreenState extends ConsumerState<OnboardingSlidesScreen>
   }
 
   void _nextPage() {
-    if (_currentPage < _slides.length - 1) {
+    if (_currentPage < 4) {
       _pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeOut,
@@ -71,6 +73,7 @@ class _OnboardingSlidesScreenState extends ConsumerState<OnboardingSlidesScreen>
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final slides = _slidesFor(l10n);
 
     return Scaffold(
       body: SafeArea(
@@ -85,7 +88,7 @@ class _OnboardingSlidesScreenState extends ConsumerState<OnboardingSlidesScreen>
                   TextButton(
                     onPressed: () => context.go('/intake'),
                     child: Text(
-                      'Skip',
+                      l10n.skipLabel,
                       style: theme.textTheme.labelLarge?.copyWith(
                         color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
                       ),
@@ -99,10 +102,10 @@ class _OnboardingSlidesScreenState extends ConsumerState<OnboardingSlidesScreen>
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: _slides.length,
+                itemCount: slides.length,
                 onPageChanged: (index) => setState(() => _currentPage = index),
                 itemBuilder: (context, index) {
-                  final slide = _slides[index];
+                  final slide = slides[index];
                   return _SlideWidget(slide: slide);
                 },
               ),
@@ -111,7 +114,7 @@ class _OnboardingSlidesScreenState extends ConsumerState<OnboardingSlidesScreen>
             // Progress indicator
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_slides.length, (index) {
+              children: List.generate(slides.length, (index) {
                 final isActive = index == _currentPage;
                 final reduceMotion =
                     MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -142,9 +145,9 @@ class _OnboardingSlidesScreenState extends ConsumerState<OnboardingSlidesScreen>
                 variant: ClayButtonVariant.primary,
                 size: ClayButtonSize.large,
                 isFullWidth: true,
-                child: Text(_currentPage == _slides.length - 1
+                child: Text(_currentPage == slides.length - 1
                     ? l10n.continueButton
-                    : 'Next'),
+                    : l10n.nextLabel),
               ),
             ),
 

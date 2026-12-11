@@ -133,26 +133,26 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
                     // Key privacy points
                     _PrivacyPoint(
                       icon: Icons.phone_android_rounded,
-                      title: '100% Offline',
-                      description: 'The app works without internet. No data leaves your device.',
+                      title: l10n.privacyOfflineTitle,
+                      description: l10n.privacyOfflineBody,
                       color: ClayTokens.primary,
                     ),
                     _PrivacyPoint(
                       icon: Icons.no_accounts_rounded,
-                      title: 'No Accounts',
-                      description: 'No login, no email, no phone number required. Ever.',
+                      title: l10n.privacyNoAccountsTitle,
+                      description: l10n.privacyNoAccountsBody,
                       color: ClayTokens.accent,
                     ),
                     _PrivacyPoint(
                       icon: Icons.analytics_outlined,
-                      title: 'Zero Analytics',
-                      description: 'No tracking, no crash reporting, no usage statistics.',
+                      title: l10n.privacyZeroAnalyticsTitle,
+                      description: l10n.privacyZeroAnalyticsBody,
                       color: ClayTokens.success,
                     ),
                     _PrivacyPoint(
                       icon: Icons.delete_forever_rounded,
-                      title: 'Delete Anytime',
-                      description: 'One tap in Settings wipes all your data permanently.',
+                      title: l10n.privacyDeleteTitle,
+                      description: l10n.privacyDeleteBody,
                       color: ClayTokens.sos,
                     ),
 
@@ -160,34 +160,34 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
 
                     // What we store locally
                     Text(
-                      'What stays on your phone:',
+                      l10n.privacyStaysHeading,
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 12),
                     _DataPoint(
-                      'Sobriety streak & money saved',
+                      l10n.privacyDataStreak,
                       Icons.monetization_on_rounded,
                     ),
                     _DataPoint(
-                      'Craving logs, triggers, moods',
+                      l10n.privacyDataCravings,
                       Icons.psychology_rounded,
                     ),
                     _DataPoint(
-                      'WHO ASSIST/AUDIT answers',
+                      l10n.privacyDataWho,
                       Icons.assignment_rounded,
                     ),
                     _DataPoint(
-                      'Chat with Mitr (AI companion)',
+                      l10n.privacyDataMitr,
                       Icons.chat_rounded,
                     ),
                     _DataPoint(
-                      'Pledge text & date',
+                      l10n.privacyDataPledge,
                       Icons.description_rounded,
                     ),
                     _DataPoint(
-                      'Language & notification preferences',
+                      l10n.privacyDataPrefs,
                       Icons.settings_rounded,
                     ),
 
@@ -272,7 +272,7 @@ class _PrivacyScreenState extends ConsumerState<PrivacyScreen> {
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                'Scroll to read all',
+                                l10n.privacyScrollHint,
                                 style: theme.textTheme.bodySmall?.copyWith(
                                   color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
                                 ),
