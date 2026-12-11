@@ -166,7 +166,7 @@ Soberly/
 │   ├── data/                  # Bundled offline JSON packs (centres, helplines, who_assist,
 │   │                          # mitr_replies, crisis_phrases, content_items, community)
 │   ├── fonts/                 # Bundled Inter, PlayfairDisplay, NotoSansDevanagari & NotoSansGujarati TTFs
-│   ├── images/                # app_logo.png (purple lotus app icon artwork)
+│   ├── images/                # app_logo.png (embracing-curves heart app icon artwork)
 │   │   └── mascot/            # 10-stage animated Bear companion body & arm layers
 │   └── l10n/                  # app_en.arb, app_hi.arb & app_gu.arb trilingual string catalogues
 ├── lib/
