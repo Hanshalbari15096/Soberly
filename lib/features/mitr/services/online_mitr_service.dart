@@ -115,43 +115,52 @@ class OnlineMitrService {
       return null;
     }
 
-    try {
-      final response = await _client
-          .post(
-            _endpoint(apiKey),
-            headers: _headers(apiKey),
-            body: jsonEncode({
-              'model': MitrConfig.resolveModel(apiKey),
-              'messages': _messages(
-                userMessage: userMessage,
-                locale: locale,
-                recentMessages: recentMessages,
-              ),
-              'temperature': 0.65,
-              'max_tokens': 220,
-            }),
-          )
-          .timeout(_timeout);
+    // Try each configured model in turn: providers retire model ids
+    // (404 model_not_found), and one dead model must not silently
+    // downgrade Mitr to canned offline replies for every message.
+    for (final model in MitrConfig.resolveModels(apiKey)) {
+      try {
+        final response = await _client
+            .post(
+              _endpoint(apiKey),
+              headers: _headers(apiKey),
+              body: jsonEncode({
+                'model': model,
+                'messages': _messages(
+                  userMessage: userMessage,
+                  locale: locale,
+                  recentMessages: recentMessages,
+                ),
+                'temperature': 0.65,
+                'max_tokens': 220,
+              }),
+            )
+            .timeout(_timeout);
 
-      if (response.statusCode < 200 || response.statusCode >= 300) {
+        if (response.statusCode == 401 || response.statusCode == 403) {
+          return null; // Bad key: retrying other models cannot help.
+        }
+        if (response.statusCode < 200 || response.statusCode >= 300) {
+          continue; // e.g. retired model: try the next one in the chain.
+        }
+
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is! Map<String, dynamic>) return null;
+        final choices = decoded['choices'];
+        if (choices is! List || choices.isEmpty) return null;
+        final first = choices.first;
+        if (first is! Map<String, dynamic>) return null;
+        final message = first['message'];
+        if (message is! Map<String, dynamic>) return null;
+        final content = message['content'];
+        if (content is! String) return null;
+        final trimmed = content.trim();
+        return trimmed.isEmpty ? null : trimmed;
+      } catch (_) {
         return null;
       }
-
-      final decoded = jsonDecode(utf8.decode(response.bodyBytes));
-      if (decoded is! Map<String, dynamic>) return null;
-      final choices = decoded['choices'];
-      if (choices is! List || choices.isEmpty) return null;
-      final first = choices.first;
-      if (first is! Map<String, dynamic>) return null;
-      final message = first['message'];
-      if (message is! Map<String, dynamic>) return null;
-      final content = message['content'];
-      if (content is! String) return null;
-      final trimmed = content.trim();
-      return trimmed.isEmpty ? null : trimmed;
-    } catch (_) {
-      return null;
     }
+    return null;
   }
 
   /// Streams a reply token by token (server-sent events).
@@ -169,46 +178,57 @@ class OnlineMitrService {
 
     if (!await _connectivityCheck()) return;
 
-    try {
-      final request = http.Request('POST', _endpoint(apiKey))
-        ..headers.addAll(_headers(apiKey))
-        ..body = jsonEncode({
-          'model': MitrConfig.resolveModel(apiKey),
-          'messages': _messages(
-            userMessage: userMessage,
-            locale: locale,
-            recentMessages: recentMessages,
-          ),
-          'temperature': 0.65,
-          'max_tokens': 220,
-          'stream': true,
-        });
-
-      final response = await _client.send(request).timeout(_timeout);
-      if (response.statusCode < 200 || response.statusCode >= 300) return;
-
+    // Same model-chain retry as generateReply: if a model errors before
+    // producing anything (e.g. retired id → 404), fall through to the
+    // next model instead of emitting an empty stream.
+    for (final model in MitrConfig.resolveModels(apiKey)) {
       var emitted = 0;
-      final lines = response.stream
-          .transform(utf8.decoder)
-          .transform(const LineSplitter())
-          .timeout(_timeout);
+      try {
+        final request = http.Request('POST', _endpoint(apiKey))
+          ..headers.addAll(_headers(apiKey))
+          ..body = jsonEncode({
+            'model': model,
+            'messages': _messages(
+              userMessage: userMessage,
+              locale: locale,
+              recentMessages: recentMessages,
+            ),
+            'temperature': 0.65,
+            'max_tokens': 220,
+            'stream': true,
+          });
 
-      await for (final line in lines) {
-        final trimmed = line.trim();
-        if (trimmed.isEmpty || !trimmed.startsWith('data:')) continue;
-        final payload = trimmed.substring(5).trim();
-        if (payload == '[DONE]') break;
+        final response = await _client.send(request).timeout(_timeout);
+        if (response.statusCode == 401 || response.statusCode == 403) {
+          return; // Bad key: retrying other models cannot help.
+        }
+        if (response.statusCode < 200 || response.statusCode >= 300) {
+          continue;
+        }
 
-        final delta = _extractDelta(payload);
-        if (delta == null || delta.isEmpty) continue;
+        final lines = response.stream
+            .transform(utf8.decoder)
+            .transform(const LineSplitter())
+            .timeout(_timeout);
 
-        emitted += delta.length;
-        yield delta;
-        if (emitted >= maxReplyChars) break;
+        await for (final line in lines) {
+          final trimmed = line.trim();
+          if (trimmed.isEmpty || !trimmed.startsWith('data:')) continue;
+          final payload = trimmed.substring(5).trim();
+          if (payload == '[DONE]') break;
+
+          final delta = _extractDelta(payload);
+          if (delta == null || delta.isEmpty) continue;
+
+          emitted += delta.length;
+          yield delta;
+          if (emitted >= maxReplyChars) break;
+        }
+      } catch (_) {
+        // Swallow: a partial reply is still better than an error bubble.
+        // An empty one falls through to the next model / offline engine.
       }
-    } catch (_) {
-      // Swallow: a partial reply is still better than an error bubble, and an
-      // empty one falls back to the offline engine.
+      if (emitted > 0) return;
     }
   }
 

@@ -25,15 +25,28 @@ class MitrConfig {
     return 'https://api.groq.com/openai/v1';
   }
 
-  /// Resolves model automatically from key prefix unless overridden.
-  static String resolveModel([String? apiKey]) {
-    if (_envModel.trim().isNotEmpty) return _envModel.trim();
+  /// Ordered model chain for [apiKey], unless overridden via
+  /// `--dart-define=GROQ_MODEL=...`.
+  ///
+  /// Providers retire model ids over time (Groq removed
+  /// `llama-3.3-70b-versatile` — every call then 404s with
+  /// `model_not_found`). Trying the next model in the chain keeps Mitr
+  /// online instead of silently degrading to canned offline replies.
+  static List<String> resolveModels([String? apiKey]) {
+    if (_envModel.trim().isNotEmpty) return [_envModel.trim()];
     final key = (apiKey ?? groqApiKey).trim();
     if (key.startsWith('xai-')) {
-      return 'grok-3-mini';
+      return const ['grok-3-mini'];
     }
-    return 'llama-3.3-70b-versatile';
+    return const [
+      'openai/gpt-oss-20b',
+      'openai/gpt-oss-120b',
+      'qwen/qwen3.8-27b',
+    ];
   }
+
+  /// Primary model for [apiKey] (first of [resolveModels]).
+  static String resolveModel([String? apiKey]) => resolveModels(apiKey).first;
 
   static String get groqBaseUrl => resolveBaseUrl();
   static String get groqModel => resolveModel();

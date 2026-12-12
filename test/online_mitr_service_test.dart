@@ -125,7 +125,17 @@ void main() {
         MitrConfig.resolveBaseUrl('gsk_test123'),
         'https://api.groq.com/openai/v1',
       );
-      expect(MitrConfig.resolveModel('gsk_test123'), 'llama-3.3-70b-versatile');
+      // Groq retired llama-3.3-70b-versatile (404 model_not_found broke
+      // every online reply); the chain tries live models in order.
+      expect(MitrConfig.resolveModel('gsk_test123'), 'openai/gpt-oss-20b');
+      expect(
+        MitrConfig.resolveModels('gsk_test123'),
+        [
+          'openai/gpt-oss-20b',
+          'openai/gpt-oss-120b',
+          'qwen/qwen3.8-27b',
+        ],
+      );
 
       expect(MitrConfig.resolveBaseUrl('xai-test123'), 'https://api.x.ai/v1');
       expect(MitrConfig.resolveModel('xai-test123'), 'grok-3-mini');
@@ -218,6 +228,79 @@ void main() {
         await errorService.generateReply(userMessage: 'hi', locale: 'en'),
         isNull,
       );
+    });
+
+    test('retries next model when the primary model is retired (404)',
+        () async {
+      final seenModels = <String>[];
+      final service = OnlineMitrService(
+        apiKeyOverride: 'gsk_unit_test_key',
+        connectivityCheck: () async => true,
+        client: MockClient((request) async {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          seenModels.add(body['model'] as String);
+          if (seenModels.length == 1) {
+            return http.Response(
+              jsonEncode({
+                'error': {'code': 'model_not_found'},
+              }),
+              404,
+            );
+          }
+          return http.Response(
+            jsonEncode({
+              'choices': [
+                {
+                  'message': {'content': 'Recovered on the second model.'},
+                }
+              ],
+            }),
+            200,
+          );
+        }),
+      );
+
+      final reply = await service.generateReply(
+        userMessage: 'whats 2+2',
+        locale: 'en',
+      );
+      expect(reply, 'Recovered on the second model.');
+      expect(
+        seenModels,
+        ['openai/gpt-oss-20b', 'openai/gpt-oss-120b'],
+      );
+    });
+
+    test('streamReply retries next model when the primary model 404s',
+        () async {
+      var calls = 0;
+      final service = OnlineMitrService(
+        apiKeyOverride: 'gsk_unit_test_key',
+        connectivityCheck: () async => true,
+        client: MockClient.streaming((request, byteStream) async {
+          calls++;
+          if (calls == 1) {
+            return http.StreamedResponse(
+              Stream.value(utf8.encode('{"error":{"code":"model_not_found"}}')),
+              404,
+            );
+          }
+          const sse =
+              'data: {"choices":[{"delta":{"content":"Hello "}}]}\n'
+              'data: {"choices":[{"delta":{"content":"there"}}]}\n'
+              'data: [DONE]\n';
+          return http.StreamedResponse(
+            Stream.value(utf8.encode(sse)),
+            200,
+          );
+        }),
+      );
+
+      final text = await service
+          .streamReply(userMessage: 'whats 2+2', locale: 'en')
+          .join();
+      expect(text, 'Hello there');
+      expect(calls, 2);
     });
   });
 
